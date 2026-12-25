@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上海《明日方舟：终末地》元旦 5天4晚旅行计划</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --surface: #171c23;
+      --surface-2: #1f2630;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef2f6;
+      --muted: #94a3b8;
+      --accent: #f5b700;
+      --accent-soft: rgba(245, 183, 0, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -5%, rgba(245, 183, 0, 0.10), transparent 60%),
+        radial-gradient(800px 420px at 95% 0%, rgba(56, 189, 248, 0.09), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 64px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(31,38,48,0.95), rgba(20,24,30,0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero::after {
+      content: "ENDFIELD · SHANGHAI 2027";
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.12);
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .countdown-box {
+      background: rgba(15,18,22,0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 140px;
+      text-align: center;
+    }
+    .countdown-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .countdown-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d6dde6;
+    }
+    .pill.accent { border-color: rgba(245,183,0,0.35); color: var(--accent); }
+    .pill.cyan { border-color: rgba(56,189,248,0.35); color: var(--cyan); }
+
+    /* Cards & Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
+    }
+    .grid-2 .card { margin-bottom: 0; }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.gold { background: var(--accent-soft); color: var(--accent); }
+    .badge.cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.red { background: var(--red-soft); color: var(--red); }
+
+    /* Hotel Switcher */
+    .hotel-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .switch-btn {
+      flex: 1;
+      min-width: 120px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .switch-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+    .switch-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .kv-list { display: grid; gap: 8px; font-size: 13.5px; }
+    .kv { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed rgba(255,255,255,0.06); padding-bottom: 6px; }
+    .kv:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv .k { color: var(--muted); flex-shrink: 0; }
+    .kv .v { text-align: right; font-weight: 600; }
+    .hotel-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.18s;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #111; }
+
+    /* Budget Calculator */
+    .budget-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      background: #10141a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--cyan); }
+    .budget-summary {
+      background: #10141a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .budget-row.big {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .progress-wrap {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--accent));
+      transition: width 0.25s ease;
+    }
+    .budget-note { font-size: 12px; color: var(--muted); }
+
+    /* Day Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .day-block {
+      margin-bottom: 18px;
+      animation: fadeIn 0.22s ease;
+    }
+    .day-block:last-child { margin-bottom: 0; }
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .day-header h3 { font-size: 16px; font-weight: 800; }
+    .day-date { color: var(--muted); font-size: 12.5px; }
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: rgba(255,255,255,0.09);
+    }
+    .t-item {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .t-item.gold::before { background: var(--accent); }
+    .t-item.green::before { background: var(--green); }
+    .t-item.muted::before { background: #64748b; }
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .t-time { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .t-title { font-size: 14.5px; font-weight: 700; }
+    .t-desc { font-size: 13px; color: #b8c2cf; margin-top: 3px; }
+    .todo-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Metro Table */
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .alert {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245,183,0,0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #f8dfa0;
+    }
+
+    /* Checklist */
+    .check-list { display: grid; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .check-item:hover { border-color: rgba(255,255,255,0.2); }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+    .check-item.done { opacity: 0.55; text-decoration: line-through; }
+    .add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .add-row input {
+      flex: 1;
+      background: #10141a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .add-row input:focus { border-color: var(--cyan); }
+    .del-btn {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+    }
+    .del-btn:hover { color: var(--red); }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">✦ 终末地演出之旅 · 可离线动态预览</div>
+          <h1>上海 5 天 4 晚旅行计划</h1>
+          <p class="subtitle">2027年1月2日（周六）— 1月6日（周三） · 深圳 ⇄ 上海 · 2 位大学生</p>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="countdownNum">--</div>
+          <div class="countdown-label" id="countdownLabel">距离出发</div>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill accent">🎯 机酒目标 ≤ ¥2,000/人</span>
+        <span class="pill cyan">🚇 8号线西藏北路 350m</span>
+        <span class="pill">🏨 4晚连住 · 0次搬行李</span>
+        <span class="pill">😌 松弛不特种兵</span>
+      </div>
+    </section>
+
+    <!-- Hotel & Budget -->
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-title">
+          <span>🏨 住宿方案（一键切换对比）</span>
+          <span class="badge gold" id="hotelBadge">推荐首选</span>
+        </div>
+        <div class="hotel-switch">
+          <button class="switch-btn active" data-hotel="jinglai">景莱·臻选 (¥1,206)</button>
+          <button class="switch-btn" data-hotel="kyriad">凯里亚德 (¥1,147)</button>
+        </div>
+        <div class="kv-list" id="hotelDetails"></div>
+        <div class="hotel-actions" id="hotelActions"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>💰 实时人均预算计算器</span>
+          <span class="badge green" id="budgetStatus">稳在预算内</span>
+        </div>
+        <div class="budget-inputs">
+          <div class="field">
+            <label>去程机票（元/人）</label>
+            <input type="number" id="flightGo" value="550" min="0" />
+          </div>
+          <div class="field">
+            <label>回程机票（元/人）</label>
+            <input type="number" id="flightBack" value="550" min="0" />
+          </div>
+          <div class="field">
+            <label>4晚住宿总价（元/间）</label>
+            <input type="number" id="hotelTotal" value="1206" min="0" />
+          </div>
+          <div class="field">
+            <label>其他花销预估（元/人）</label>
+            <input type="number" id="otherCost" value="600" min="0" />
+          </div>
+        </div>
+        <div class="budget-summary">
+          <div class="budget-row">
+            <span>人均住宿（4晚÷2）</span>
+            <strong id="perHotel">¥603</strong>
+          </div>
+          <div class="budget-row">
+            <span>人均机酒合计（目标 ≤ ¥2,000）</span>
+            <strong id="perFlightHotel">¥1,703</strong>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="budgetBar" style="width:85%"></div></div>
+          <div class="budget-note" id="budgetNote">距离 ¥2,000 机酒红线还有 ¥297 余量</div>
+          <div class="budget-row big">
+            <span>总花销预估（元/人）</span>
+            <span id="grandTotal" style="color:var(--accent)">¥2,303</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Itinerary -->
+    <section class="card">
+      <div class="card-title">
+        <span>🗓️ 5 天 4 晚动态行程</span>
+        <span class="badge cyan">点击切换天数</span>
+      </div>
+      <div class="tabs" id="dayTabs"></div>
+      <div id="itineraryContent"></div>
+    </section>
+
+    <!-- Metro -->
+    <section class="card">
+      <div class="card-title">
+        <span>🚇 地铁出行速查（从景莱·臻选 俞泾港路6号）</span>
+        <span class="badge cyan">距8号线 350m</span>
+      </div>
+      <div class="filter-row">
+        <button class="btn primary" data-mfilter="all">全部路线</button>
+        <button class="btn" data-mfilter="direct">只看直达免换乘</button>
+        <button class="btn" data-mfilter="transfer">只看需换乘</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>目的地</th>
+              <th>地铁路线</th>
+              <th>纯车程 / 门到门</th>
+              <th>骑单车</th>
+            </tr>
+          </thead>
+          <tbody id="metroBody"></tbody>
+        </table>
+      </div>
+      <div class="alert">
+        ⚠️ <strong>2027-01-03（周日）散场提醒</strong>：8 号线「中华艺术宫 → 市光路方向」常态末班车为 <strong>22:55</strong>（请当天用 Metro大都会 App 复核元旦是否延时）。若散场挤爆，可步行 10 分钟去 <strong>13 号线世博大道站</strong>，或先坐 <strong>1 站过江至西藏南路</strong> 再扫共享单车回酒店。
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="card">
+      <div class="card-title">
+        <span>✅ 待补充 & 行前清单（进度自动保存）</span>
+        <span class="badge green" id="checkProgress">0 / 0</span>
+      </div>
+      <div class="check-list" id="checkList"></div>
+      <div class="add-row">
+        <input type="text" id="newCheckInput" placeholder="新增想吃的店 / 二次元打卡点 / 要带的东西..." />
+        <button class="btn primary" id="addCheckBtn">添加</button>
+      </div>
+    </section>
+
+    <p class="footer">纯单文件离线 HTML · 数据来自桌面《上海终末地元旦5天4晚旅行计划.md》 · 勾选与自定义清单保存在本地浏览器</p>
+  </div>
+
+  <script>
+    // Countdown to 2027-01-02
+    (function updateCountdown() {
+      const target = new Date("2027-01-02T11:00:00+08:00");
+      const now = new Date();
+      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      const numEl = document.getElementById("countdownNum");
+      const lblEl = document.getElementById("countdownLabel");
+      if (diff > 0) {
+        numEl.textContent = diff + " 天";
+        lblEl.textContent = "距离 1/2 起飞";
+      } else if (diff === 0) {
+        numEl.textContent = "今天";
+        lblEl.textContent = "准备出发！";
+      } else {
+        numEl.textContent = "已出发";
+        lblEl.textContent = "祝玩得开心";
+      }
+    })();
+
+    // Hotels Data
+    const HOTELS = {
+      jinglai: {
+        badge: "推荐首选",
+        badgeClass: "gold",
+        price: 1206,
+        rows: [
+          ["酒店名称", "景莱酒店·臻选（西藏北路地铁站店）"],
+          ["地址", "静安区俞泾港路 6 号"],
+          ["房型", "行政双床房 · 21–22㎡ · 2×1.2m · 5–7楼城景有窗"],
+          ["评分 / 卫生", "综合 9.3 / 卫生 9.3（1,781评）"],
+          ["距地铁", "8号线西藏北路站 350m（走 ~4 分钟）"],
+          ["4晚含税", "¥1,206（人均 ¥603 · ¥150.8/人/晚）"],
+          ["免费取消", "2027-01-02 18:00 前"],
+          ["状态", "余量紧张（仅剩 2 间）"]
+        ],
+        links: [
+          { label: "Trip.com 预订", url: "https://www.trip.com/hotels/detail/?cityId=2&hotelId=83214026&checkIn=2027-01-02&checkOut=2027-01-06&adult=2&children=0&crn=1&curr=CNY", primary: true },
+          { label: "携程国内", url: "https://hotels.ctrip.com/hotels/83214026.html?checkIn=2027-01-02&checkOut=2027-01-06", primary: false }
+        ]
+      },
+      kyriad: {
+        badge: "商圈备选",
+        badgeClass: "cyan",
+        price: 1147,
+        rows: [
+          ["酒店名称", "凯里亚德酒店（大宁国际广场店）"],
+          ["地址", "静安区共和新路 1418 号"],
+          ["房型", "高级双床房 · 20–22㎡ · 有窗 · 2–9楼"],
+          ["评分 / 卫生", "锦江中端连锁 · 卫生 9.5（2021装修）"],
+          ["距地铁", "1号线延长路站 800m（走 ~10 分 / 骑车 3 分）"],
+          ["4晚含税", "¥1,147（人均 ¥573.5 · ¥143.4/人/晚）"],
+          ["免费取消", "2027-01-01 12:00 前"],
+          ["取舍", "街区最现代，1/3 看演出需人广换 8 号线"]
+        ],
+        links: [
+          { label: "Trip.com 预订", url: "https://www.trip.com/hotels/detail/?hotelId=643453&checkIn=2027-01-02&checkOut=2027-01-06&adult=2&crn=1&curr=CNY", primary: true },
+          { label: "携程国内", url: "https://hotels.ctrip.com/hotels/643453.html?checkIn=2027-01-02&checkOut=2027-01-06", primary: false }
+        ]
+      }
+    };
+
+    function renderHotel(key) {
+      const h = HOTELS[key];
+      const badge = document.getElementById("hotelBadge");
+      badge.textContent = h.badge;
+      badge.className = "badge " + h.badgeClass;
+      document.getElementById("hotelDetails").innerHTML = h.rows
+        .map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`)
+        .join("");
+      document.getElementById("hotelActions").innerHTML = h.links
+        .map(l => `<a class="btn ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
+        .join("");
+      document.getElementById("hotelTotal").value = h.price;
+      calcBudget();
+    }
+
+    document.querySelectorAll(".switch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".switch-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderHotel(btn.dataset.hotel);
+      });
+    });
+
+    // Budget Calculator
+    function calcBudget() {
+      const go = Number(document.getElementById("flightGo").value) || 0;
+      const back = Number(document.getElementById("flightBack").value) || 0;
+      const hotel = Number(document.getElementById("hotelTotal").value) || 0;
+      const other = Number(document.getElementById("otherCost").value) || 0;
+
+      const perHotel = hotel / 2;
+      const perFH = go + back + perHotel;
+      const grand = perFH + other;
+      const pct = Math.min(100, (perFH / 2000) * 100);
+
+      document.getElementById("perHotel").textContent = `¥${perHotel.toFixed(1).replace(/\.0$/, "")}`;
+      document.getElementById("perFlightHotel").textContent = `¥${perFH.toFixed(1).replace(/\.0$/, "")}`;
+      document.getElementById("grandTotal").textContent = `¥${grand.toFixed(1).replace(/\.0$/, "")}`;
+      const bar = document.getElementById("budgetBar");
+      bar.style.width = pct + "%";
+
+      const status = document.getElementById("budgetStatus");
+      const note = document.getElementById("budgetNote");
+      if (perFH <= 2000) {
+        status.textContent = "稳在预算内";
+        status.className = "badge green";
+        bar.style.background = "linear-gradient(90deg, var(--green), var(--accent))";
+        note.textContent = `距离 ¥2,000 机酒红线还有 ¥${(2000 - perFH).toFixed(0)} 余量`;
+      } else {
+        status.textContent = "已超机酒目标";
+        status.className = "badge red";
+        bar.style.background = "linear-gradient(90deg, var(--accent), var(--red))";
+        note.textContent = `超出 ¥2,000 机酒目标 ¥${(perFH - 2000).toFixed(0)}`;
+      }
+    }
+    ["flightGo", "flightBack", "hotelTotal", "otherCost"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcBudget);
+    });
+
+    // Itinerary Data
+    const DAYS = [
+      {
+        id: "d1", label: "D1 · 1/2", title: "Day 1 · 抵达上海 + 终末地快闪", date: "2027年1月2日（周六）",
+        items: [
+          { time: "11:00 – 13:55", tag: "航班", color: "gold", title: "深圳 → 上海虹桥机场（吉祥航空 HO1882）", desc: "已出票；抵达后乘 2 号线 → 人民广场换 8 号线至西藏北路站。" },
+          { time: "14:50 左右", tag: "入住", color: "green", title: "景莱·臻选 办理入住放行李", desc: "距 8 号线西藏北路站 350m，步行 4 分钟轻松抵达。确认退掉旧的 1/2 景莱·轻奢单。" },
+          { time: "下午", tag: "快闪", color: "gold", title: "《明日方舟：终末地》快闪活动", desc: "轻装出发，记得提前确认预约时段和入场码。", todo: "待补充：快闪具体地点与时段" },
+          { time: "晚上", tag: "餐饮", color: "muted", title: "周边晚餐 + 自由休息", desc: "第一天飞过来不排满，养精蓄锐准备明天演出。", todo: "待补充：想吃的小店" }
+        ]
+      },
+      {
+        id: "d2", label: "D2 · 1/3", title: "Day 2 · 终末地演出日", date: "2027年1月3日（周日）",
+        items: [
+          { time: "上午 / 中午", tag: "放松", color: "green", title: "睡到自然醒 + 午餐", desc: "保存体力不暴走，顺便检查充电宝、身份证、电子票。" },
+          { time: "下午 / 晚上", tag: "重头戏", color: "gold", title: "世博附近 · 终末地演出（中华艺术宫/梅奔）", desc: "8 号线西藏北路站零换乘直达 8 站 → 中华艺术宫站 4 号口（门到门 ~22–25 分钟）。", todo: "待补充：场馆、开场时间、座位号" },
+          { time: "散场返程", tag: "交通", color: "", title: "8 号线直达回酒店（或错峰过江）", desc: "留意 22:55 常态末班车；若人太多可步行去 13 号线世博大道站，或坐 1 站到浦西西藏南路再骑车。" }
+        ]
+      },
+      {
+        id: "d3", label: "D3 · 1/4", title: "Day 3 · 人民广场 → 南京东路二次元 → 外滩", date: "2027年1月4日（周一 · 错峰）",
+        items: [
+          { time: "上午", tag: "二次元", color: "", title: "人民广场 → 百米香榭", desc: "8 号线 3 站直达人民广场站，从西往东顺逛不走回头路。" },
+          { time: "中午 / 下午", tag: "二次元", color: "gold", title: "南京东路步行街 → 百联 ZX 创趣场", desc: "逛街、吃上海小吃、打卡二次元旗舰店。", todo: "待补充：莱莱小笼 / 国际饭店蝴蝶酥 / 谷子店" },
+          { time: "傍晚 / 晚上", tag: "夜景", color: "cyan", title: "外滩 → 可选陆家嘴三件套", desc: "外滩看江景灯光；体力够就 2 号线 1 站过江拍陆家嘴三件套。" },
+          { time: "备选", tag: "可选", color: "muted", title: "豫园 / 城隍庙", desc: "视当天体力决定，不想走就不强求。" }
+        ]
+      },
+      {
+        id: "d4", label: "D4 · 1/5", title: "Day 4 · 静安大悦城 + 自由游玩", date: "2027年1月5日（周二）",
+        items: [
+          { time: "上午 / 下午", tag: "二次元", color: "gold", title: "静安大悦城（曲阜路站）", desc: "8 号线 2 站直达（或骑车 ~10 分钟），二次元氛围浓、快闪多。" },
+          { time: "自由安排", tag: "灵活", color: "green", title: "补漏打卡 / 咖啡店 / 买伴手礼", desc: "想去的其他二次元景点或网红小吃全放今天。", todo: "待补充：自由游玩清单" }
+        ]
+      },
+      {
+        id: "d5", label: "D5 · 1/6", title: "Day 5 · 返程深圳", date: "2027年1月6日（周三）",
+        items: [
+          { time: "上午", tag: "退房", color: "muted", title: "睡懒觉 · 整理行李 · 12:00 前退房", desc: "可顺手把周边最后一顿上海早午餐/小吃补上。" },
+          { time: "下午", tag: "航班", color: "gold", title: "前往虹桥机场 → 飞回深圳", desc: "8 号线 → 人民广场换 2 号线直达虹桥 T2（预留 ~50 分钟车程）。", todo: "待补充：回程航班（倾向海南航空）" }
+        ]
+      }
+    ];
+
+    let activeTab = "all";
+    function renderTabs() {
+      const tabsEl = document.getElementById("dayTabs");
+      const allBtn = `<button class="tab ${activeTab === "all" ? "active" : ""}" data-tab="all">全部 5 天</button>`;
+      const dayBtns = DAYS.map(d => `<button class="tab ${activeTab === d.id ? "active" : ""}" data-tab="${d.id}">${d.label}</button>`).join("");
+      tabsEl.innerHTML = allBtn + dayBtns;
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          renderTabs();
+          renderItinerary();
+        });
+      });
+    }
+    function renderItinerary() {
+      const list = activeTab === "all" ? DAYS : DAYS.filter(d => d.id === activeTab);
+      document.getElementById("itineraryContent").innerHTML = list.map(d => `
+        <div class="day-block">
+          <div class="day-header">
+            <h3>${d.title}</h3>
+            <span class="day-date">${d.date}</span>
+          </div>
+          <div class="timeline">
+            ${d.items.map(it => `
+              <div class="t-item ${it.color}">
+                <div class="t-top">
+                  <span class="t-time">${it.time}</span>
+                  <span class="badge ${it.color === "gold" ? "gold" : it.color === "green" ? "green" : "cyan"}">${it.tag}</span>
+                </div>
+                <div class="t-title">${it.title}</div>
+                <div class="t-desc">${it.desc}</div>
+                ${it.todo ? `<span class="todo-chip">${it.todo}</span>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Metro Data
+    const METRO = [
+      { dest: "静安大悦城（曲阜路）", route: "8 号线直达 2 站", direct: true, time: "4–5 分 / ~12 分", bike: "~10 分钟" },
+      { dest: "人民广场（步行街西头）", route: "8 号线直达 3 站", direct: true, time: "7 分 / ~15–20 分", bike: "~20–25 分钟" },
+      { dest: "世博演出（中华艺术宫/梅奔）", route: "8 号线直达 8 站（4号口）", direct: true, time: "16–18 分 / ~22–25 分", bike: "跨江不便" },
+      { dest: "虹桥机场 T2", route: "2 号线 → 人民广场换 8 号线", direct: false, time: "35–40 分 / ~45–50 分", bike: "—" },
+      { dest: "南京东路 / 百联ZX / 外滩", route: "8 号线 → 人民广场换 2 号线", direct: false, time: "12 分 / ~20–25 分", bike: "~28–35 分钟" },
+      { dest: "陆家嘴三件套", route: "8 号线 → 人民广场换 2 号线 2 站", direct: false, time: "15 分 / ~25–30 分", bike: "—" },
+      { dest: "豫园 / 城隍庙", route: "8 号线 → 大世界换 14 号线", direct: false, time: "12–15 分 / ~25 分", bike: "—" }
+    ];
+    let metroFilter = "all";
+    function renderMetro() {
+      const rows = METRO.filter(m => metroFilter === "all" ? true : metroFilter === "direct" ? m.direct : !m.direct);
+      document.getElementById("metroBody").innerHTML = rows.map(m => `
+        <tr>
+          <td><strong>${m.dest}</strong></td>
+          <td>${m.direct ? `<span class="badge green">直达</span> ` : ""}${m.route}</td>
+          <td>${m.time}</td>
+          <td style="color:var(--muted)">${m.bike}</td>
+        </tr>
+      `).join("");
+    }
+    document.querySelectorAll("[data-mfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mfilter]").forEach(b => b.classList.remove("primary"));
+        btn.classList.add("primary");
+        metroFilter = btn.dataset.mfilter;
+        renderMetro();
+      });
+    });
+
+    // Checklist with localStorage
+    const DEFAULT_CHECKS = [
+      { text: "锁定 景莱·臻选 1/2–1/6（¥1,206），并退掉 1/2 轻奢旧单", done: false },
+      { text: "购买 1/6 回程机票（倾向海南航空，目标 ¥500–600 含税）", done: false },
+      { text: "补充 1/2 终末地快闪地点、预约时段与入场二维码", done: false },
+      { text: "补充 1/3 终末地演出场馆、入场时间、座位号", done: false },
+      { text: "列好上海特色小吃 & 二次元打卡清单", done: false },
+      { text: "行前准备：身份证、充电宝、耳塞、手套/防风外套、Metro大都会 App", done: false }
+    ];
+    const STORAGE_KEY = "sh_endfield_2027_checklist";
+    let checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_CHECKS;
+
+    function saveChecks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); }
+    function renderChecks() {
+      const doneCount = checks.filter(c => c.done).length;
+      document.getElementById("checkProgress").textContent = `${doneCount} / ${checks.length}`;
+      document.getElementById("checkList").innerHTML = checks.map((c, i) => `
+        <label class="check-item ${c.done ? "done" : ""}">
+          <input type="checkbox" data-idx="${i}" ${c.done ? "checked" : ""} />
+          <span>${c.text.replace(/</g, "&lt;")}</span>
+          <button type="button" class="del-btn" data-del="${i}" title="删除">✕</button>
+        </label>
+      `).join("");
+      document.querySelectorAll("[data-idx]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          checks[inp.dataset.idx].done = inp.checked;
+          saveChecks();
+          renderChecks();
+        });
+      });
+      document.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          checks.splice(btn.dataset.del, 1);
+          saveChecks();
+          renderChecks();
+        });
+      });
+    }
+    document.getElementById("addCheckBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newCheckInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      checks.push({ text: val, done: false });
+      inp.value = "";
+      saveChecks();
+      renderChecks();
+    });
+    document.getElementById("newCheckInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("addCheckBtn").click();
+    });
+
+    // Init
+    renderHotel("jinglai");
+    renderTabs();
+    renderItinerary();
+    renderMetro();
+    renderChecks();
+  </script>
+</body>
+</html>
