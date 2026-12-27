@@ -224,20 +224,43 @@
     .day-sheet.highlight {
       border-color: var(--accent-line);
     }
-    .day-sheet[data-day="d1"] .day-head { border-left: 3px solid #00a87e; }
-    .day-sheet[data-day="d2"] .day-head { border-left: 3px solid #f0b429; background: linear-gradient(90deg, rgba(240,180,41,0.06), transparent 45%); }
-    .day-sheet[data-day="d3"] .day-head { border-left: 3px solid #e4485c; }
-    .day-sheet[data-day="d4"] .day-head { border-left: 3px solid #29b6f6; }
-    .day-sheet[data-day="d5"] .day-head { border-left: 3px solid #bfa2e0; }
+    .day-sheet[data-day="d1"] .day-banner { border-left: 3px solid #00a87e; }
+    .day-sheet[data-day="d2"] .day-banner { border-left: 3px solid #f0b429; }
+    .day-sheet[data-day="d3"] .day-banner { border-left: 3px solid #e4485c; }
+    .day-sheet[data-day="d4"] .day-banner { border-left: 3px solid #29b6f6; }
+    .day-sheet[data-day="d5"] .day-banner { border-left: 3px solid #bfa2e0; }
 
     .day-sheet[data-day="d1"] .day-idx { color: #34d399; }
     .day-sheet[data-day="d2"] .day-idx { color: #f0b429; }
     .day-sheet[data-day="d3"] .day-idx { color: #fb7185; }
     .day-sheet[data-day="d4"] .day-idx { color: #38bdf8; }
     .day-sheet[data-day="d5"] .day-idx { color: #c4b5fd; }
-    .day-head {
-      padding: 15px 20px;
+    .day-banner {
+      position: relative;
+      height: 152px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
       border-bottom: 1px solid var(--line);
+    }
+    .day-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 12, 14, 0.14) 0%,
+        rgba(12, 12, 14, 0.42) 52%,
+        rgba(21, 21, 23, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+    .day-head {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -477,7 +500,8 @@
       .row { grid-template-columns: 74px 1fr; }
       .row-time { padding: 14px 11px 14px 12px; font-size: 12px; }
       .row-body { padding: 13px 14px; }
-      .day-head { padding: 14px; }
+      .day-banner { height: 128px; }
+      .day-head { padding: 13px 14px; }
       .d5-bar { padding: 10px 14px 0; }
       .notes { grid-template-columns: 1fr; }
       .note-cell:nth-child(odd) { border-right: none; }
@@ -825,9 +849,10 @@
         if (state.tab !== "all" && state.tab !== d.id) continue;
 
         html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '" data-day="' + d.id + '">' +
+                '<div class="day-banner" style="background-image:url(\'assets/' + d.id + '.jpg\')">' +
                 '<div class="day-head">' +
                 '<div class="day-head-left"><span class="day-idx">' + d.idx + '</span><h2>' + d.title + '</h2></div>' +
-                '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div>';
+                '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div></div>';
 
         if (d.isD5) {
           html += '<div class="d5-bar">' +
