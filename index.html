@@ -2,520 +2,536 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>上海自由路线 · 实时通行时间计算器</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>上海《明日方舟：终末地》元旦 5天4晚 · 全程地铁行程</title>
   <style>
+    :root {
+      --bg: #0f1216;
+      --surface: #171c23;
+      --surface-2: #1f2630;
+      --border: rgba(255, 255, 255, 0.085);
+      --text: #eef2f6;
+      --muted: #94a3b8;
+      --accent: #f5b700;
+      --accent-soft: rgba(245, 183, 0, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --orange: #fb923c;
+      --orange-soft: rgba(251, 146, 60, 0.15);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #0d1117;
-      color: #f0f6fc;
-      line-height: 1.5;
-      min-height: 100%;
-    }
-    body { padding: 14px 12px 60px; }
-    button, input, select { font-family: inherit; touch-action: manipulation; }
+    html { scroll-behavior: smooth; }
+    button { font-family: inherit; touch-action: manipulation; }
 
-    .wrap { max-width: 760px; margin: 0 auto; }
-
-    .header {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -5%, rgba(245, 183, 0, 0.11), transparent 60%),
+        radial-gradient(800px 420px at 95% 0%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px 14px 64px;
     }
-    .header h1 { font-size: 20px; font-weight: 800; color: #f5b700; }
-    .header p { font-size: 13px; color: #8b949e; margin-top: 4px; }
 
-    .card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .container { max-width: 920px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(31,38,48,0.96), rgba(18,22,28,0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      animation: fadeIn 0.35s ease;
     }
-    .card-title {
-      font-size: 15px;
+    .hero::after {
+      content: "ENDFIELD · SHANGHAI 2027";
+      position: absolute;
+      right: 18px;
+      bottom: 10px;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.11);
       font-weight: 700;
-      margin-bottom: 10px;
+      pointer-events: none;
+    }
+    .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .tag {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .tag-blue { background: rgba(56,189,248,0.16); color: #38bdf8; }
-    .tag-gold { background: rgba(245,183,0,0.16); color: #f5b700; }
-    .tag-green { background: rgba(52,211,153,0.16); color: #34d399; }
-    .tag-orange { background: rgba(251,146,60,0.16); color: #fb923c; }
-    .tag-red { background: rgba(251,113,133,0.16); color: #fb7185; }
-
-    /* Hotel Buttons */
-    .hotel-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
-    .hotel-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #30363d;
-      background: #21262d;
-      color: #f0f6fc;
-      cursor: pointer;
-    }
-    .hotel-btn.active {
-      border-color: #f5b700;
-      background: rgba(245,183,0,0.14);
-    }
-    .hotel-btn strong { display: block; font-size: 14px; }
-    .hotel-btn span { display: block; font-size: 11.5px; color: #8b949e; margin-top: 2px; }
-    .hotel-btn.active span { color: #f6dc8d; }
-
-    /* Mode Buttons */
-    .mode-row { display: flex; gap: 6px; margin-bottom: 12px; }
-    .mode-btn {
-      flex: 1;
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid #30363d;
-      background: #21262d;
-      color: #8b949e;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mode-btn.active {
-      background: #38bdf8;
-      border-color: #38bdf8;
-      color: #0d1117;
-    }
-
-    /* Summary Bar */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      background: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .stat-box b { display: block; font-size: 18px; color: #f5b700; }
-    .stat-box span { font-size: 11px; color: #8b949e; }
-
-    /* Route Chain */
-    .stop-box {
-      background: #21262d;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .stop-box.hotel {
-      background: rgba(245,183,0,0.09);
-      border-color: rgba(245,183,0,0.4);
-    }
-    .badge-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #30363d;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .stop-box.hotel .badge-num { background: #f5b700; color: #111; }
-    .stop-text { flex: 1; min-width: 0; }
-    .stop-name { font-size: 14px; font-weight: 700; word-break: break-all; }
-    .stop-meta { font-size: 11.5px; color: #8b949e; margin-top: 2px; }
-    .stop-btns { display: flex; gap: 5px; flex-shrink: 0; }
-    .op-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid #30363d;
-      background: #161b22;
-      color: #c9d1d9;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .op-btn.del { color: #fb7185; }
-
-    .leg-row {
-      margin-left: 24px;
-      padding: 9px 0 9px 14px;
-      border-left: 2px dashed rgba(56,189,248,0.5);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .leg-info { min-width: 0; }
-    .leg-title { font-size: 13px; font-weight: 700; color: #e6edf3; }
-    .leg-sub { font-size: 11.5px; color: #8b949e; margin-top: 2px; }
-    .leg-badge {
-      flex-shrink: 0;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56,189,248,0.18);
-      color: #38bdf8;
-      white-space: nowrap;
-    }
-    .leg-badge.fast { background: rgba(52,211,153,0.18); color: #34d399; }
-    .leg-badge.warn { background: rgba(245,183,0,0.18); color: #f5b700; }
-
-    .empty-hint {
-      text-align: center;
-      padding: 18px 10px;
-      color: #8b949e;
-      font-size: 13px;
-      border: 1px dashed #30363d;
-      border-radius: 12px;
-      margin: 10px 0;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .action-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid #30363d;
-      background: #21262d;
-      color: #f0f6fc;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .action-btn.primary {
-      background: #f5b700;
-      border-color: #f5b700;
-      color: #111;
-    }
-    .chk-label {
-      margin-left: auto;
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
-      color: #c9d1d9;
-      cursor: pointer;
-    }
-    .chk-label input { width: 17px; height: 17px; }
-
-    /* Picker Pool */
-    .cat-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .cat-btn {
-      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid #30363d;
-      background: #21262d;
-      color: #8b949e;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(21px, 4vw, 28px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 7px; }
+    .countdown-box {
+      background: rgba(15,18,22,0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      min-width: 122px;
+      text-align: center;
+    }
+    .countdown-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .countdown-label { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d6dde6;
+    }
+    .pill.accent { border-color: rgba(245,183,0,0.36); color: var(--accent); }
+    .pill.cyan { border-color: rgba(56,189,248,0.36); color: var(--cyan); }
+    .pill.green { border-color: rgba(52,211,153,0.36); color: var(--green); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+      margin-bottom: 16px;
+      animation: fadeIn 0.35s ease;
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.gold { background: var(--accent-soft); color: var(--accent); }
+    .badge.cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.orange { background: var(--orange-soft); color: var(--orange); }
+    .badge.red { background: var(--red-soft); color: var(--red); }
+
+    /* Info Grid (Flights & Hotel) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+    .mini-label { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .mini-main { font-size: 14.5px; font-weight: 800; }
+    .mini-sub { font-size: 12px; color: #b8c2cf; margin-top: 3px; }
+
+    /* Day Tabs */
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 12px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .cat-btn.active {
-      background: #f0f6fc;
-      border-color: #f0f6fc;
-      color: #0d1117;
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .tab small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; }
+
+    /* Day Timeline */
+    .day-block {
+      margin-bottom: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .day-block:last-child { margin-bottom: 0; }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .day-header h3 { font-size: 16px; font-weight: 800; color: #f8fafc; }
+    .day-date { font-size: 12px; color: var(--muted); }
+
+    .day5-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .opt-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #12171e;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+      text-align: left;
+    }
+    .opt-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .opt-btn small { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: grid;
+      gap: 10px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(245,183,0,0.45), rgba(56,189,248,0.35), rgba(52,211,153,0.35));
+    }
+    .t-item {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .t-item:hover { border-color: rgba(255,255,255,0.18); transform: translateX(2px); }
+    .t-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px var(--surface);
+    }
+    .t-item.gold::before { background: var(--accent); }
+    .t-item.green::before { background: var(--green); }
+    .t-item.orange::before { background: var(--orange); }
+    .t-item.red::before { background: var(--red); }
+
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .t-time { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .t-title { font-size: 14px; font-weight: 700; }
+    .t-desc { font-size: 12.5px; color: #b8c2cf; margin-top: 3px; }
+    .metro-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .warn-chip {
+      display: inline-block;
+      margin-top: 6px;
+      margin-left: 4px;
+      font-size: 11.5px;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 600;
     }
 
-    .pool-list {
+    /* Toolbar */
+    .toolbar { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
+    .btn.primary:hover { filter: brightness(1.06); color: #111; }
+
+    /* ACG Stamp Collector */
+    .progress-wrap {
+      height: 8px;
+      background: #0f141a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+    .stamp-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 8px;
     }
-    .pool-btn {
+    .stamp-btn {
       width: 100%;
       text-align: left;
-      padding: 11px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      border: 1px solid #30363d;
-      background: #21262d;
-      color: #f0f6fc;
+      padding: 10px 11px;
+      color: var(--text);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      transition: 0.18s;
     }
-    .pool-btn.added {
-      border-color: #34d399;
-      background: rgba(52,211,153,0.1);
+    .stamp-btn strong { display: block; font-size: 13px; }
+    .stamp-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stamp-btn.done {
+      border-color: var(--green);
+      background: var(--green-soft);
     }
-    .pool-btn strong { display: block; font-size: 13.5px; }
-    .pool-btn span { display: block; font-size: 11.5px; color: #8b949e; margin-top: 2px; }
-    .pool-plus {
-      flex-shrink: 0;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(56,189,248,0.18);
-      color: #38bdf8;
-    }
-    .pool-btn.added .pool-plus {
-      background: rgba(52,211,153,0.2);
-      color: #34d399;
-    }
+    .stamp-btn.done strong { color: var(--green); }
+    .stamp-mark { font-size: 16px; flex-shrink: 0; }
 
-    .custom-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #30363d;
-    }
-    .custom-row .full { grid-column: 1 / -1; }
-    .custom-row input, .custom-row select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #30363d;
-      background: #0d1117;
-      color: #f0f6fc;
-      font-size: 13.5px;
-    }
-
+    /* Alert */
     .alert {
-      margin-top: 10px;
-      background: rgba(245,183,0,0.12);
-      border: 1px solid rgba(245,183,0,0.3);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 183, 0, 0.28);
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #f6dc8d;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: #f8dfa0;
+      margin-top: 12px;
     }
+    .alert ul { margin-left: 16px; margin-top: 4px; }
+    .alert li { margin-bottom: 3px; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 22px;
       transform: translateX(-50%);
-      background: #34d399;
+      background: var(--green);
       color: #062118;
       font-size: 13px;
       font-weight: 800;
       padding: 9px 18px;
       border-radius: 999px;
       display: none;
-      z-index: 999;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    .footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <h1>上海自由路线 · 通行时间计算器</h1>
-      <p>不预设每天行程，你直接选酒店、点景点和饭店自由排列组合，自动算出每一段具体耗时。</p>
-    </div>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">✦ 全程地铁不打车 · 2027 元旦终末地之旅</div>
+          <h1>上海 5 天 4 晚动态行程</h1>
+          <p class="subtitle">2027年1月2日（周六）— 1月6日（周三） · 如家商旅（8号线成山路站）连住</p>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cdNum">--</div>
+          <div class="countdown-label" id="cdLbl">距离出发</div>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill accent">🎫 日场 + 夜场双刷</span>
+        <span class="pill cyan">🚇 8号线成山路直达世博 2 站</span>
+        <span class="pill green">🛍️ 二次元商场全套打卡</span>
+        <span class="pill">⚽ 申花主场 + B站总部</span>
+      </div>
+    </section>
 
-    <!-- Step 1: Hotel -->
-    <div class="card">
+    <!-- Core Base Info -->
+    <section class="card">
       <div class="card-title">
-        <span>1. 选出发酒店（点一下切换）</span>
-        <span class="tag tag-gold" id="hotelTag">距8号线 350m</span>
+        <span>✈️ 航班与大本营</span>
+        <span class="badge cyan">全程地铁</span>
       </div>
-      <div class="hotel-list" id="hotelList"></div>
-    </div>
+      <div class="info-grid">
+        <div class="mini-card">
+          <div class="mini-label"><span>去程航班 · 1/2（周六）</span><span class="badge green">已购</span></div>
+          <div class="mini-main">吉祥航空 HO1882</div>
+          <div class="mini-sub">深圳 11:00 → 上海虹桥 13:55</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label"><span>住宿大本营 · 4 晚连住</span><span class="badge gold">8号线</span></div>
+          <div class="mini-main">如家商旅（成山路站）</div>
+          <div class="mini-sub">距中华艺术宫仅 2 站 · 约 25 分钟</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label"><span>回程航班 · 1/6（周三）</span><span class="badge red">待购票</span></div>
+          <div class="mini-main">海航 HU7724 · 17:00</div>
+          <div class="mini-sub">浦东国际机场 → 深圳（目标含税 ¥500–600）</div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Step 2: Route Result -->
-    <div class="card">
+    <!-- Itinerary -->
+    <section class="card">
       <div class="card-title">
-        <span>2. 你的自由路线（实时算时间）</span>
-        <span class="tag tag-blue" id="routeCountTag">0 站</span>
+        <span>🗓️ 5 天 4 晚时间轴</span>
+        <span class="badge cyan">点击切换天数</span>
       </div>
-
-      <div class="mode-row" id="modeRow">
-        <button type="button" class="mode-btn active" onclick="setMode('smart')">智能</button>
-        <button type="button" class="mode-btn" onclick="setMode('metro')">地铁</button>
-        <button type="button" class="mode-btn" onclick="setMode('bike')">骑行</button>
-        <button type="button" class="mode-btn" onclick="setMode('walk')">步行</button>
-      </div>
-
-      <div class="stats">
-        <div class="stat-box"><b id="sumTime">0 分</b><span>总通行时间</span></div>
-        <div class="stat-box"><b id="sumStops">0 个</b><span>已选地点</span></div>
-        <div class="stat-box"><b id="sumKm">0 km</b><span>预估距离</span></div>
-      </div>
-
-      <div id="routeList"></div>
-
+      <div class="tabs" id="dayTabs"></div>
+      <div id="itineraryContent"></div>
       <div class="toolbar">
-        <button type="button" class="action-btn primary" onclick="copyRoute()">复制这段路线</button>
-        <button type="button" class="action-btn" onclick="clearRoute()">清空重排</button>
-        <label class="chk-label">
-          <input type="checkbox" id="returnChk" checked onchange="toggleReturn(this.checked)" />
-          末尾算回酒店
-        </label>
+        <button type="button" class="btn primary" onclick="copyCurrent()">📋 复制当前展示行程</button>
+        <button type="button" class="btn" onclick="copyAll()">复制完整 5 天行程</button>
       </div>
-
       <div class="alert">
-        提醒：1/3（周日）8号线「中华艺术宫 → 往市光路」常态末班 <strong>22:55</strong>（请用 Metro大都会 复核元旦延时）。跨黄浦江骑车不便，建议先坐 1 站地铁过江再扫单车。
+        <strong>关键提醒：</strong>
+        <ul>
+          <li><strong>1/2 北外滩来福士</strong>：咖喱狗快闪为<strong>最后一天</strong>，放完行李直接冲！</li>
+          <li><strong>1/3 演出散场</strong>：你记录的 8 号线末班为 <strong>23:10</strong>，但周日常态末班约 22:55（请当天用 <strong>Metro大都会 App</strong> 复核是否元旦延时）。</li>
+          <li><strong>1/6 返程浦东机场</strong>：13:30 从酒店出发约 1 小时 50 分（~15:20 抵达），17:00 起飞海航 HU7724 国际/国内值机留足缓冲，注意提前线上值机。</li>
+        </ul>
       </div>
-    </div>
+    </section>
 
-    <!-- Step 3: Place Pool -->
-    <div class="card">
+    <!-- ACG Stamp Checklist -->
+    <section class="card">
       <div class="card-title">
-        <span>3. 点击下面景点 / 吃饭加入路线</span>
-        <span class="tag tag-green">显示距上一站耗时</span>
+        <span>🛍️ 二次元商场全套打卡进度</span>
+        <span class="badge green" id="stampCount">0 / 8</span>
       </div>
+      <div class="progress-wrap"><div class="progress-bar" id="stampBar"></div></div>
+      <div class="stamp-grid" id="stampGrid"></div>
+    </section>
 
-      <div class="cat-row" id="catRow">
-        <button type="button" class="cat-btn active" onclick="setCat('all')">全部</button>
-        <button type="button" class="cat-btn" onclick="setCat('show')">演出/机场</button>
-        <button type="button" class="cat-btn" onclick="setCat('acg')">二次元/商圈</button>
-        <button type="button" class="cat-btn" onclick="setCat('sight')">地标景点</button>
-        <button type="button" class="cat-btn" onclick="setCat('food')">吃饭/小吃</button>
-      </div>
-
-      <div class="pool-list" id="poolList"></div>
-
-      <div class="custom-row">
-        <input type="text" class="full" id="cName" placeholder="自己加一个店名 / 景点（例：某拉面店）" />
-        <select id="cCat">
-          <option value="food">吃饭 / 小吃</option>
-          <option value="acg">二次元 / 逛街</option>
-          <option value="sight">景点</option>
-        </select>
-        <select id="cNear">
-          <option value="people_square">附近：人民广场</option>
-          <option value="nanjing_east">附近：南京东路</option>
-          <option value="joy_city">附近：静安大悦城</option>
-          <option value="bund">附近：外滩</option>
-          <option value="lujiazui">附近：陆家嘴</option>
-          <option value="yuyuan">附近：豫园</option>
-          <option value="xintiandi">附近：新天地</option>
-          <option value="expo">附近：世博 / 梅奔</option>
-          <option value="jing_an">附近：静安寺</option>
-          <option value="daning">附近：大宁国际</option>
-          <option value="xujiahui">附近：徐家汇</option>
-        </select>
-        <button type="button" class="action-btn primary full" onclick="addCustomPlace()">+ 添加并加入路线</button>
-      </div>
-    </div>
+    <p class="footer">纯单文件离线 HTML · 动效保留 · 打卡与 1/6 上午二选一状态自动保存在本地浏览器</p>
   </div>
 
-  <div class="toast" id="toast">已操作</div>
+  <div class="toast" id="toast">已复制</div>
 
   <script>
-    var HOTELS = {
-      jinglai_sel: {
-        id: "jinglai_sel",
-        name: "景莱·臻选（西藏北路站）",
-        short: "景莱·臻选",
-        addr: "俞泾港路 6 号",
-        lat: 31.2591, lng: 121.4694,
-        station: "西藏北路",
-        lines: [8],
-        walkMin: 4,
-        metroDesc: "距8号线 350m（走4分）",
-        pudong: false
-      },
-      kyriad: {
-        id: "kyriad",
-        name: "凯里亚德（大宁国际）",
-        short: "凯里亚德",
-        addr: "共和新路 1418 号",
-        lat: 31.2708, lng: 121.4547,
-        station: "延长路",
-        lines: [1],
-        walkMin: 10,
-        metroDesc: "距1号线 800m（走10分/骑3分）",
-        pudong: false
-      },
-      jinglai_lux: {
-        id: "jinglai_lux",
-        name: "景莱·轻奢（民和路220号）",
-        short: "景莱·轻奢",
-        addr: "民和路 220 号",
-        lat: 31.2633, lng: 121.4673,
-        station: "西藏北路",
-        lines: [8],
-        walkMin: 10,
-        metroDesc: "距8号线 720m（走10分/骑3分）",
-        pudong: false
+    // Countdown
+    (function () {
+      var target = new Date("2027-01-02T11:00:00+08:00");
+      var diff = Math.ceil((target - new Date()) / 86400000);
+      var num = document.getElementById("cdNum");
+      var lbl = document.getElementById("cdLbl");
+      if (diff > 0) {
+        num.innerHTML = diff + " 天";
+        lbl.innerHTML = "距离 1/2 起飞";
+      } else if (diff === 0) {
+        num.innerHTML = "今天";
+        lbl.innerHTML = "准备出发！";
+      } else {
+        num.innerHTML = "已出发";
+        lbl.innerHTML = "祝玩得开心";
       }
-    };
+    })();
 
-    var BASE_PLACES = [
-      { id: "hongqiao", name: "虹桥机场 T2", cat: "show", lat: 31.1947, lng: 121.3210, station: "虹桥2号航站楼", lines: [2, 10], walkMin: 4, pudong: false },
-      { id: "expo", name: "终末地演出 · 中华艺术宫/梅奔", cat: "show", lat: 31.1890, lng: 121.4945, station: "中华艺术宫", lines: [8], walkMin: 4, pudong: true },
-      { id: "expo_hall", name: "世博展览馆 / 世博源", cat: "show", lat: 31.1852, lng: 121.4885, station: "世博大道", lines: [8, 13], walkMin: 5, pudong: true },
-
-      { id: "people_square", name: "人民广场 / 百米香榭", cat: "acg", lat: 31.2304, lng: 121.4737, station: "人民广场", lines: [1, 2, 8], walkMin: 3, pudong: false },
-      { id: "nanjing_east", name: "南京东路步行街", cat: "acg", lat: 31.2356, lng: 121.4794, station: "南京东路", lines: [2, 10], walkMin: 3, pudong: false },
-      { id: "bailian_zx", name: "百联 ZX 创趣场", cat: "acg", lat: 31.2370, lng: 121.4832, station: "南京东路", lines: [2, 10], walkMin: 3, pudong: false },
-      { id: "joy_city", name: "静安大悦城", cat: "acg", lat: 31.2446, lng: 121.4701, station: "曲阜路", lines: [8, 12], walkMin: 2, pudong: false },
-      { id: "metro_city", name: "美罗城 / 徐家汇", cat: "acg", lat: 31.1955, lng: 121.4383, station: "徐家汇", lines: [1, 9, 11], walkMin: 3, pudong: false },
-      { id: "daning", name: "大宁国际商业广场", cat: "acg", lat: 31.2738, lng: 121.4543, station: "延长路", lines: [1], walkMin: 7, pudong: false },
-
-      { id: "bund", name: "外滩观景大道", cat: "sight", lat: 31.2389, lng: 121.4905, station: "南京东路", lines: [2, 10], walkMin: 7, pudong: false },
-      { id: "lujiazui", name: "陆家嘴三件套", cat: "sight", lat: 31.2353, lng: 121.5056, station: "陆家嘴", lines: [2, 14], walkMin: 5, pudong: true },
-      { id: "yuyuan", name: "豫园 / 城隍庙", cat: "sight", lat: 31.2272, lng: 121.4922, station: "豫园", lines: [10, 14], walkMin: 5, pudong: false },
-      { id: "jing_an", name: "静安寺商圈", cat: "sight", lat: 31.2232, lng: 121.4457, station: "静安寺", lines: [2, 7, 14], walkMin: 3, pudong: false },
-      { id: "xintiandi", name: "新天地", cat: "sight", lat: 31.2193, lng: 121.4751, station: "新天地", lines: [1, 10, 13, 14], walkMin: 4, pudong: false },
-      { id: "tianzifang", name: "田子坊", cat: "sight", lat: 31.2096, lng: 121.4694, station: "打浦桥", lines: [9], walkMin: 4, pudong: false },
-      { id: "sh_museum", name: "上海博物馆（人民广场馆）", cat: "sight", lat: 31.2286, lng: 121.4756, station: "人民广场", lines: [1, 2, 8], walkMin: 4, pudong: false },
-
-      { id: "food_park", name: "国际饭店西饼屋（蝴蝶酥）", cat: "food", lat: 31.2341, lng: 121.4712, station: "人民广场", lines: [1, 2, 8], walkMin: 4, pudong: false },
-      { id: "food_lailai", name: "莱莱小笼（蟹粉小笼）", cat: "food", lat: 31.2351, lng: 121.4763, station: "人民广场", lines: [1, 2, 8], walkMin: 5, pudong: false },
-      { id: "food_jiajia", name: "佳家汤包（黄河路店）", cat: "food", lat: 31.2337, lng: 121.4718, station: "人民广场", lines: [1, 2, 8], walkMin: 4, pudong: false },
-      { id: "food_dahuchun", name: "大壶春（生煎）", cat: "food", lat: 31.2367, lng: 121.4872, station: "南京东路", lines: [2, 10], walkMin: 4, pudong: false },
-      { id: "food_xiandelai", name: "鲜得来排骨年糕", cat: "food", lat: 31.2279, lng: 121.4796, station: "大世界", lines: [8, 14], walkMin: 3, pudong: false },
-      { id: "food_shendacheng", name: "沈大成（糕团）", cat: "food", lat: 31.2348, lng: 121.4774, station: "南京东路", lines: [2, 10], walkMin: 5, pudong: false },
-      { id: "food_yuxingji", name: "裕兴记（蟹黄面）", cat: "food", lat: 31.2360, lng: 121.4810, station: "南京东路", lines: [2, 10], walkMin: 3, pudong: false },
-      { id: "food_nanxiang", name: "南翔馒头店（豫园）", cat: "food", lat: 31.2268, lng: 121.4919, station: "豫园", lines: [10, 14], walkMin: 5, pudong: false },
-      { id: "food_xiaoyang", name: "小杨生煎（大悦城）", cat: "food", lat: 31.2448, lng: 121.4706, station: "曲阜路", lines: [8, 12], walkMin: 2, pudong: false },
-      { id: "food_huxi", name: "沪西老弄堂面馆", cat: "food", lat: 31.2262, lng: 121.4545, station: "南京西路", lines: [2, 12, 13], walkMin: 5, pudong: false }
-    ];
-
-    var STORE_KEY = "sh_free_route_v3";
+    var STORE_KEY = "sh_endfield_final_v1";
     var state = loadState();
     var toastTimer = null;
 
     function loadState() {
-      var def = {
-        hotelId: "jinglai_sel",
-        mode: "smart",
-        cat: "all",
-        returnHotel: true,
-        stops: ["people_square", "bailian_zx", "bund"],
-        customPlaces: []
-      };
+      var def = { activeTab: "all", day5Choice: "yuyuan", stamps: {} };
       try {
         var raw = window.localStorage.getItem(STORE_KEY);
         if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.hotelId && parsed.stops) return parsed;
+          var obj = JSON.parse(raw);
+          if (obj && obj.stamps) return obj;
         }
       } catch (e) {}
       return def;
@@ -534,416 +550,320 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
         el.style.display = "none";
-      }, 1400);
+      }, 1500);
     }
 
-    function allPlaces() {
-      return BASE_PLACES.concat(state.customPlaces || []);
+    var ACG_STAMPS = [
+      { id: "zx_chuangqu", name: "百联 ZX 创趣场", sub: "D3 · 南京东路" },
+      { id: "zx_zaoqu", name: "百联 ZX 造趣场", sub: "D4 · 五角场" },
+      { id: "joy_city", name: "静安大悦城", sub: "D4 · 曲阜路" },
+      { id: "dimei", name: "迪美购物中心", sub: "D3 · 人民广场地下" },
+      { id: "baimi", name: "百米香榭", sub: "D3 · 人民广场" },
+      { id: "no1_dept", name: "第一百货 C 馆", sub: "D3 · 南京东路" },
+      { id: "new_world", name: "新世界城", sub: "D3 · 人民广场" },
+      { id: "metro_tpy", name: "美罗城 + TPY 中心", sub: "D5 备选 · 徐家汇" }
+    ];
+
+    function getDays() {
+      var d5Morning = state.day5Choice === "yuyuan"
+        ? {
+            time: "上午",
+            tag: "备选 A",
+            color: "green",
+            title: "豫园 + 城隍庙",
+            desc: "逛古典园林与老街，吃小吃留意避开高价游客店。",
+            metro: "🚇 8号线4站换10号线2站 · 约 35 分钟"
+          }
+        : {
+            time: "上午",
+            tag: "备选 B",
+            color: "cyan",
+            title: "徐家汇美罗城 + TPY 中心",
+            desc: "补齐最后一块二次元拼图，逛 JUMP 三店综合体！",
+            metro: "🚇 8号线3站换4号线5站 · 约 45 分钟"
+          };
+
+      return [
+        {
+          id: "d1", tab: "D1 · 1/2", sub: "周六 抵达",
+          title: "1月2日（周六）· 抵达 + 北外滩",
+          date: "如家商旅（成山路）入住",
+          items: [
+            {
+              time: "13:55 – 15:30", tag: "抵达入住", color: "gold",
+              title: "虹桥落地 → 如家商旅（成山路站）放行李",
+              desc: "吉祥航空 HO1882 抵达虹桥后全程地铁前往酒店放行李。",
+              metro: "🚇 2号线10站→人民广场换8号线7站→成山路 · 约 80 分钟"
+            },
+            {
+              time: "15:30 – 17:00", tag: "出发", color: "cyan",
+              title: "前往北外滩来福士",
+              desc: "轻装直奔提篮桥。",
+              metro: "🚇 8号线8站→曲阜路换12号线3站→提篮桥 · 约 50 分钟"
+            },
+            {
+              time: "17:00 – 晚饭", tag: "快闪", color: "red",
+              title: "北外滩来福士 · 咖喱狗快闪 + 痛楼",
+              desc: "晚饭直接在来福士解决。",
+              metro: "",
+              warn: "⚠️ 快闪最后一天！"
+            },
+            {
+              time: "晚上", tag: "夜景", color: "cyan",
+              title: "北外滩滨江、外白渡桥看陆家嘴夜景",
+              desc: "欣赏黄浦江对岸三件套夜景后返回酒店。",
+              metro: "🚇 12号线3站换8号线8站回酒店 · 约 50 分钟"
+            }
+          ]
+        },
+        {
+          id: "d2", tab: "D2 · 1/3", sub: "周日 演出",
+          title: "1月3日（周日）· 演出日（日场 + 夜场）",
+          date: "终末地主战场",
+          items: [
+            {
+              time: "上午 · 10:40 出发", tag: "早餐", color: "green",
+              title: "睡懒觉，酒店附近早餐 → 前往中华艺术宫",
+              desc: "保存体力，轻装出门。",
+              metro: "🚇 8号线2站→中华艺术宫 · 约 25 分钟"
+            },
+            {
+              time: "12:00 – 14:00", tag: "日场", color: "gold",
+              title: "日场演出（和同学一起）",
+              desc: "记得提前备好电子票、身份证、充电宝。"
+            },
+            {
+              time: "下午", tag: "休息", color: "orange",
+              title: "前滩太古里吃午饭 + 逛茑屋书店休息",
+              desc: "两场演出间隙吹吹空调、吃顿好的回血。",
+              metro: "🚇 8号线4站→东方体育中心 · 约 25 分钟"
+            },
+            {
+              time: "17:50 – 18:30", tag: "回场馆", color: "cyan",
+              title: "返回中华艺术宫 · 18:30 入场",
+              desc: "卡点顺畅进场准备夜场。",
+              metro: "🚇 8号线4站回中华艺术宫 · 约 25 分钟"
+            },
+            {
+              time: "19:30 – 21:30", tag: "夜场", color: "gold",
+              title: "夜场演出（自己）→ 返回酒店",
+              desc: "演完直接坐 8 号线回成山路。",
+              metro: "🚇 8号线2站回酒店 · 约 25 分钟",
+              warn: "⚠️ 末班参考 23:10（周日请用大都会核对 22:55 常态时间）"
+            }
+          ]
+        },
+        {
+          id: "d3", tab: "D3 · 1/4", sub: "周一 扫谷",
+          title: "1月4日（周一）· 申花主场 + 南京东路 + 外滩",
+          date: "工作日错峰人少",
+          items: [
+            {
+              time: "09:30 出发", tag: "足球", color: "cyan",
+              title: "申花主场打卡（上海体育场）",
+              desc: "早起打卡球迷圣地。",
+              metro: "🚇 8号线3站→西藏南路换4号线4站→上海体育场 · 约 40 分钟"
+            },
+            {
+              time: "中午", tag: "二次元", color: "orange",
+              title: "人民广场 · 百米香榭 + 迪美 + 午饭莱莱小笼",
+              desc: "淘中古老物、逛地下赛博谷店，顺路吃蟹粉小笼。",
+              metro: "🚇 1号线6站→人民广场 · 约 30 分钟"
+            },
+            {
+              time: "下午", tag: "二次元", color: "gold",
+              title: "步行：百联 ZX 创趣场 + 第一百货 C 馆 + 新世界城",
+              desc: "南京东路—人民广场核心二次元连刷。"
+            },
+            {
+              time: "17:00 – 晚上", tag: "夜景", color: "cyan",
+              title: "南京东路步行街 → 外滩看亮灯 + 晚饭大壶春",
+              desc: "周一错峰看外滩夜景，吃老字号生煎后回酒店。",
+              metro: "🚇 8号线7站回酒店 · 约 35 分钟"
+            }
+          ]
+        },
+        {
+          id: "d4", tab: "D4 · 1/5", sub: "周二 动漫",
+          title: "1月5日（周二）· 大悦城 + 五角场 + B站总部",
+          date: "静安 + 杨浦二次元巡礼",
+          items: [
+            {
+              time: "10:30 – 13:30", tag: "二次元", color: "gold",
+              title: "静安大悦城 + 午饭米村拌饭",
+              desc: "逛快闪首站、谷子店，吃米村拌饭。",
+              metro: "🚇 8号线8站→曲阜路 · 约 40 分钟"
+            },
+            {
+              time: "下午", tag: "二次元", color: "cyan",
+              title: "五角场 · 百联 ZX 造趣场 + 合生汇",
+              desc: "打卡造趣场与合生汇商圈。",
+              metro: "🚇 8号线5站→四平路换10号线3站→五角场 · 约 35 分钟"
+            },
+            {
+              time: "傍晚 / 晚上", tag: "朝圣", color: "green",
+              title: "大学路逛街 + B站总部外观打卡",
+              desc: "大学路氛围极好，顺路打卡小电视总部外观后返程。",
+              metro: "🚇 10号线3站换8号线9站回酒店 · 约 55 分钟"
+            }
+          ]
+        },
+        {
+          id: "d5", tab: "D5 · 1/6", sub: "周三 返程",
+          title: "1月6日（周三）· 上午二选一 + 浦东返程",
+          date: "海航 HU7724 飞深圳",
+          isDay5: true,
+          items: [
+            {
+              time: "09:00", tag: "退房", color: "green",
+              title: "退房寄存行李",
+              desc: "轻装出门逛上午半天。"
+            },
+            d5Morning,
+            {
+              time: "12:30", tag: "午饭", color: "orange",
+              title: "回酒店取行李 + 吃午饭",
+              desc: "吃饱准备出发去浦东机场。"
+            },
+            {
+              time: "13:30 – 17:00", tag: "返程", color: "gold",
+              title: "前往浦东国际机场 → 17:00 海航 HU7724 飞深圳",
+              desc: "提前留足值机与安检时间（待购票，目标含税 ¥500–600）。",
+              metro: "🚇 8号线7站→人民广场换2号线→浦东国际机场 · 约 1 小时 50 分钟",
+              warn: "⚠️ 航班待购票"
+            }
+          ]
+        }
+      ];
     }
 
-    function getPlace(id) {
-      if (HOTELS[id]) return HOTELS[id];
-      var list = allPlaces();
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) return list[i];
+    function setTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      renderTabs();
+      renderItinerary();
+    }
+
+    function setDay5Choice(choice) {
+      state.day5Choice = choice;
+      saveState();
+      renderItinerary();
+      showToast(choice === "yuyuan" ? "已切换：豫园 + 城隍庙" : "已切换：美罗城 + TPY中心");
+    }
+
+    function toggleStamp(id) {
+      state.stamps[id] = !state.stamps[id];
+      saveState();
+      renderStamps();
+    }
+
+    function renderTabs() {
+      var days = getDays();
+      var html = '<button type="button" class="tab ' + (state.activeTab === "all" ? "active" : "") + '" onclick="setTab(\'all\')">全部 5 天<small>完整总览</small></button>';
+      for (var i = 0; i < days.length; i++) {
+        var d = days[i];
+        html += '<button type="button" class="tab ' + (state.activeTab === d.id ? "active" : "") + '" onclick="setTab(\'' + d.id + '\')">' +
+                d.tab + '<small>' + d.sub + '</small></button>';
       }
-      return null;
+      document.getElementById("dayTabs").innerHTML = html;
     }
 
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function haversineKm(a, b) {
-      var R = 6371;
-      var dLat = (b.lat - a.lat) * Math.PI / 180;
-      var dLng = (b.lng - a.lng) * Math.PI / 180;
-      var x = Math.pow(Math.sin(dLat / 2), 2) +
-              Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) *
-              Math.pow(Math.sin(dLng / 2), 2);
-      return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
-    }
-
-    function commonLine(a, b) {
-      var la = a.lines || [];
-      var lb = b.lines || [];
-      for (var i = 0; i < la.length; i++) {
-        for (var j = 0; j < lb.length; j++) {
-          if (la[i] === lb[j]) return la[i];
+    function renderItinerary() {
+      var days = getDays();
+      var list = [];
+      for (var i = 0; i < days.length; i++) {
+        if (state.activeTab === "all" || state.activeTab === days[i].id) {
+          list.push(days[i]);
         }
       }
-      return null;
-    }
+      var html = "";
+      for (var j = 0; j < list.length; j++) {
+        var d = list[j];
+        html += '<div class="day-block">' +
+                '<div class="day-header"><h3>' + d.title + '</h3><span class="day-date">' + d.date + '</span></div>';
 
-    var EXACT = {
-      "jinglai_sel|expo": { m: 24, t: "8号线直达 8站（西藏北路→中华艺术宫4号口）", type: "direct" },
-      "jinglai_sel|people_square": { m: 17, t: "8号线直达 3站（西藏北路→人民广场）", type: "direct" },
-      "jinglai_sel|joy_city": { m: 12, t: "8号线直达 2站（西藏北路→曲阜路）", type: "direct" },
-      "jinglai_sel|hongqiao": { m: 48, t: "2号线→人民广场换8号线（约8站）", type: "transfer" },
-      "jinglai_sel|bund": { m: 25, t: "8号线→人民广场换2号线至南京东路", type: "transfer" },
-      "jinglai_sel|nanjing_east": { m: 22, t: "8号线→人民广场换2号线至南京东路", type: "transfer" },
-      "jinglai_sel|bailian_zx": { m: 22, t: "8号线→人民广场换2号线至南京东路", type: "transfer" },
-      "jinglai_sel|lujiazui": { m: 28, t: "8号线→人民广场换2号线至陆家嘴", type: "transfer" },
-      "kyriad|expo": { m: 38, t: "1号线5站→人民广场换8号线5站（共10站）", type: "transfer" },
-      "kyriad|people_square": { m: 25, t: "1号线直达 5站（延长路→人民广场）", type: "direct" },
-      "kyriad|bund": { m: 32, t: "1号线→人民广场换2号线至南京东路", type: "transfer" },
-      "kyriad|hongqiao": { m: 54, t: "1号线→人民广场换2号线至虹桥T2", type: "transfer" },
-      "jinglai_lux|expo": { m: 30, t: "8号线直达 8站（西藏北路→中华艺术宫4号口）", type: "direct" },
-      "jinglai_lux|people_square": { m: 22, t: "8号线直达 3站（西藏北路→人民广场）", type: "direct" },
-      "jinglai_lux|joy_city": { m: 16, t: "8号线直达 2站（西藏北路→曲阜路）", type: "direct" },
-      "jinglai_lux|hongqiao": { m: 52, t: "2号线→人民广场换8号线（约8站）", type: "transfer" },
-      "people_square|expo": { m: 16, t: "8号线直达 5站（人民广场→中华艺术宫）", type: "direct" },
-      "joy_city|expo": { m: 19, t: "8号线直达 6站（曲阜路→中华艺术宫）", type: "direct" },
-      "bund|lujiazui": { m: 14, t: "2号线过江 1站（南京东路→陆家嘴）", type: "direct" }
-    };
-
-    function calcLeg(a, b) {
-      var straight = haversineKm(a, b);
-      var roadKm = Math.max(0.15, Math.round(straight * 1.28 * 10) / 10);
-      var sameRiver = (!!a.pudong) === (!!b.pudong);
-      var walkMin = Math.max(2, Math.round(roadKm * 13));
-      var bikeMin = sameRiver ? Math.max(3, Math.round(roadKm * 4.8)) : null;
-
-      var shared = commonLine(a, b);
-      var metroMin, metroText, metroType;
-      var k1 = a.id + "|" + b.id;
-      var k2 = b.id + "|" + a.id;
-
-      if (EXACT[k1] || EXACT[k2]) {
-        var e = EXACT[k1] || EXACT[k2];
-        metroMin = e.m;
-        metroText = "🚇 " + e.t;
-        metroType = e.type;
-      } else if (straight < 0.85 || (a.station && a.station === b.station)) {
-        metroMin = walkMin;
-        metroText = "🚶 步行即达（无需地铁）";
-        metroType = "walk";
-      } else {
-        var estStops = Math.max(1, Math.round(straight / 0.95));
-        var access = (a.walkMin || 4) + (b.walkMin || 4);
-        var ride = Math.round(estStops * 2.2 + 2);
-        if (shared !== null) {
-          metroMin = access + ride + 3;
-          metroText = "🚇 " + shared + "号线直达（约" + estStops + "站 · " + a.station + "→" + b.station + "）";
-          metroType = "direct";
-        } else {
-          metroMin = access + ride + 9;
-          metroText = "🚇 " + a.lines[0] + "号线换" + b.lines[0] + "号线（1次换乘 · 约" + (estStops + 1) + "站）";
-          metroType = "transfer";
+        if (d.isDay5) {
+          html += '<div class="day5-switch">' +
+                  '<button type="button" class="opt-btn ' + (state.day5Choice === "yuyuan" ? "active" : "") + '" onclick="setDay5Choice(\'yuyuan\')">选项 A：豫园 + 城隍庙<small>约 35 分钟</small></button>' +
+                  '<button type="button" class="opt-btn ' + (state.day5Choice === "xujiahui" ? "active" : "") + '" onclick="setDay5Choice(\'xujiahui\')">选项 B：美罗城 + TPY 中心<small>约 45 分钟 · 补齐二次元全套</small></button>' +
+                  '</div>';
         }
-      }
 
-      var primaryMin = metroMin;
-      var primaryLabel = metroText;
-      var badgeCls = metroType === "direct" ? "fast" : "";
-      var sub = "约 " + roadKm + " km · 步行" + walkMin + "分" + (bikeMin ? " · 骑行" + bikeMin + "分" : " · 跨江建议地铁");
-
-      if (state.mode === "walk") {
-        primaryMin = walkMin;
-        primaryLabel = "🚶 纯步行（约 " + roadKm + " km）";
-        badgeCls = walkMin <= 20 ? "fast" : "";
-        sub = "地铁：" + metroMin + "分" + (bikeMin ? " · 骑行：" + bikeMin + "分" : "");
-      } else if (state.mode === "bike") {
-        if (bikeMin) {
-          primaryMin = bikeMin;
-          primaryLabel = "🚲 共享单车（约 " + roadKm + " km）";
-          badgeCls = bikeMin <= 18 ? "fast" : "";
-          sub = "地铁：" + metroMin + "分 · 步行：" + walkMin + "分";
-        } else {
-          primaryMin = metroMin;
-          primaryLabel = "⚠️ 跨江不能骑 → " + metroText;
-          badgeCls = "warn";
-          sub = "先坐地铁1站过江再骑车更顺";
+        html += '<div class="timeline">';
+        for (var k = 0; k < d.items.length; k++) {
+          var it = d.items[k];
+          var bCls = it.color === "gold" ? "gold" : it.color === "green" ? "green" : it.color === "orange" ? "orange" : it.color === "red" ? "red" : "cyan";
+          html += '<div class="t-item ' + it.color + '">' +
+                  '<div class="t-top"><span class="t-time">' + it.time + '</span><span class="badge ' + bCls + '">' + it.tag + '</span></div>' +
+                  '<div class="t-title">' + it.title + '</div>' +
+                  '<div class="t-desc">' + it.desc + '</div>' +
+                  (it.metro ? '<span class="metro-chip">' + it.metro + '</span>' : '') +
+                  (it.warn ? '<span class="warn-chip">' + it.warn + '</span>' : '') +
+                  '</div>';
         }
-      } else if (state.mode === "smart") {
-        if (walkMin <= 15) {
-          primaryMin = walkMin;
-          primaryLabel = "🚶 很近，直接步行";
-          badgeCls = "fast";
-          sub = "约 " + roadKm + " km" + (bikeMin ? " · 骑行" + bikeMin + "分" : "");
-        } else if (!sameRiver) {
-          badgeCls = "warn";
+        html += '</div></div>';
+      }
+      document.getElementById("itineraryContent").innerHTML = html;
+    }
+
+    function renderStamps() {
+      var done = 0;
+      var html = "";
+      for (var i = 0; i < ACG_STAMPS.length; i++) {
+        var s = ACG_STAMPS[i];
+        var isDone = !!state.stamps[s.id];
+        if (isDone) done++;
+        html += '<button type="button" class="stamp-btn ' + (isDone ? "done" : "") + '" onclick="toggleStamp(\'' + s.id + '\')">' +
+                '<div><strong>' + s.name + '</strong><span>' + s.sub + '</span></div>' +
+                '<span class="stamp-mark">' + (isDone ? "☑" : "☐") + '</span></button>';
+      }
+      document.getElementById("stampGrid").innerHTML = html;
+      document.getElementById("stampCount").innerHTML = done + " / " + ACG_STAMPS.length;
+      document.getElementById("stampBar").style.width = Math.round((done / ACG_STAMPS.length) * 100) + "%";
+    }
+
+    function formatDaysText(days) {
+      var lines = [];
+      for (var i = 0; i < days.length; i++) {
+        var d = days[i];
+        lines.push("【" + d.title + "】");
+        for (var j = 0; j < d.items.length; j++) {
+          var it = d.items[j];
+          lines.push("- " + it.time + " | " + it.title + (it.metro ? " (" + it.metro.replace("🚇 ", "") + ")" : ""));
         }
+        lines.push("");
       }
-
-      return {
-        primaryMin: primaryMin,
-        primaryLabel: primaryLabel,
-        badgeCls: badgeCls,
-        sub: sub,
-        roadKm: roadKm,
-        bikeMin: bikeMin
-      };
+      return lines.join("\n");
     }
 
-    // ===== Actions (Global, 100% mobile-safe) =====
-    function selectHotel(id) {
-      state.hotelId = id;
-      saveState();
-      renderAll();
-      showToast("已切换：" + HOTELS[id].short);
-    }
-
-    function setMode(m) {
-      state.mode = m;
-      saveState();
-      renderModes();
-      renderRoute();
-      renderPool();
-    }
-
-    function setCat(c) {
-      state.cat = c;
-      saveState();
-      renderCats();
-      renderPool();
-    }
-
-    function addStop(id) {
-      state.stops.push(id);
-      saveState();
-      renderRoute();
-      renderPool();
-      var p = getPlace(id);
-      showToast("已加入：" + (p ? p.name : ""));
-    }
-
-    function removeStop(idx) {
-      state.stops.splice(idx, 1);
-      saveState();
-      renderRoute();
-      renderPool();
-    }
-
-    function moveStop(idx, dir) {
-      var target = idx + dir;
-      if (target < 0 || target >= state.stops.length) return;
-      var tmp = state.stops[idx];
-      state.stops[idx] = state.stops[target];
-      state.stops[target] = tmp;
-      saveState();
-      renderRoute();
-      renderPool();
-    }
-
-    function toggleReturn(checked) {
-      state.returnHotel = checked;
-      saveState();
-      renderRoute();
-    }
-
-    function clearRoute() {
-      state.stops = [];
-      saveState();
-      renderRoute();
-      renderPool();
-      showToast("已清空，重新点选吧");
-    }
-
-    function addCustomPlace() {
-      var nameEl = document.getElementById("cName");
-      var name = (nameEl.value || "").replace(/^\s+|\s+$/g, "");
-      if (!name) {
-        showToast("先输入店名或景点名");
-        return;
-      }
-      var cat = document.getElementById("cCat").value;
-      var nearId = document.getElementById("cNear").value;
-      var ref = getPlace(nearId) || getPlace("people_square");
-      var newId = "c_" + Date.now();
-      state.customPlaces.push({
-        id: newId,
-        name: name,
-        cat: cat,
-        lat: ref.lat + 0.0008,
-        lng: ref.lng + 0.0008,
-        station: ref.station,
-        lines: ref.lines,
-        walkMin: (ref.walkMin || 4) + 1,
-        pudong: ref.pudong
-      });
-      state.stops.push(newId);
-      nameEl.value = "";
-      saveState();
-      renderRoute();
-      renderPool();
-      showToast("已添加：" + name);
-    }
-
-    function copyRoute() {
-      var hotel = HOTELS[state.hotelId];
-      var lines = ["【上海自由路线】出发酒店：" + hotel.name];
-      var prev = hotel;
-      for (var i = 0; i < state.stops.length; i++) {
-        var p = getPlace(state.stops[i]);
-        if (!p) continue;
-        var leg = calcLeg(prev, p);
-        lines.push("  ↓ " + leg.primaryMin + "分钟 · " + leg.primaryLabel);
-        lines.push((i + 1) + ". " + p.name);
-        prev = p;
-      }
-      if (state.stops.length > 0 && state.returnHotel) {
-        var back = calcLeg(prev, hotel);
-        lines.push("  ↓ " + back.primaryMin + "分钟 · " + back.primaryLabel);
-        lines.push("返回：" + hotel.short);
-      }
-      var text = lines.join("\n");
+    function doCopy(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          showToast("已复制路线文本");
+          showToast("已复制到剪贴板");
         }, function () {
-          window.prompt("长按复制下面的路线：", text);
+          window.prompt("长按复制：", text);
         });
       } else {
-        window.prompt("长按复制下面的路线：", text);
+        window.prompt("长按复制：", text);
       }
     }
 
-    // ===== Renderers =====
-    function renderHotels() {
-      var keys = ["jinglai_sel", "kyriad", "jinglai_lux"];
-      var html = "";
-      for (var i = 0; i < keys.length; i++) {
-        var h = HOTELS[keys[i]];
-        var cls = state.hotelId === h.id ? "hotel-btn active" : "hotel-btn";
-        html += '<button type="button" class="' + cls + '" onclick="selectHotel(\'' + h.id + '\')">' +
-                '<strong>' + (state.hotelId === h.id ? "✓ " : "") + h.name + '</strong>' +
-                '<span>' + h.addr + ' · ' + h.metroDesc + '</span></button>';
+    function copyCurrent() {
+      var days = getDays();
+      var list = [];
+      for (var i = 0; i < days.length; i++) {
+        if (state.activeTab === "all" || state.activeTab === days[i].id) list.push(days[i]);
       }
-      document.getElementById("hotelList").innerHTML = html;
-      document.getElementById("hotelTag").innerHTML = HOTELS[state.hotelId].metroDesc;
+      doCopy(formatDaysText(list));
     }
 
-    function renderModes() {
-      var btns = document.getElementById("modeRow").getElementsByTagName("button");
-      var map = ["smart", "metro", "bike", "walk"];
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].className = state.mode === map[i] ? "mode-btn active" : "mode-btn";
-      }
+    function copyAll() {
+      doCopy(formatDaysText(getDays()));
     }
 
-    function renderCats() {
-      var btns = document.getElementById("catRow").getElementsByTagName("button");
-      var map = ["all", "show", "acg", "sight", "food"];
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].className = state.cat === map[i] ? "cat-btn active" : "cat-btn";
-      }
-    }
-
-    function renderRoute() {
-      var hotel = HOTELS[state.hotelId];
-      document.getElementById("returnChk").checked = !!state.returnHotel;
-      var html = "";
-      var totalMin = 0;
-      var totalKm = 0;
-      var validStops = [];
-
-      for (var i = 0; i < state.stops.length; i++) {
-        var sp = getPlace(state.stops[i]);
-        if (sp) validStops.push(sp);
-      }
-
-      html += '<div class="stop-box hotel">' +
-              '<div class="badge-num">酒</div>' +
-              '<div class="stop-text">' +
-              '<div class="stop-name">' + esc(hotel.name) + '</div>' +
-              '<div class="stop-meta">' + esc(hotel.addr) + ' · ' + esc(hotel.metroDesc) + '</div>' +
-              '</div></div>';
-
-      if (validStops.length === 0) {
-        html += '<div class="empty-hint">还没选地点，点下面第 3 步的景点或饭店就能自由拼路线！</div>';
-      }
-
-      var prev = hotel;
-      for (var j = 0; j < validStops.length; j++) {
-        var p = validStops[j];
-        var leg = calcLeg(prev, p);
-        totalMin += leg.primaryMin;
-        totalKm += leg.roadKm;
-
-        html += '<div class="leg-row">' +
-                '<div class="leg-info">' +
-                '<div class="leg-title">' + esc(leg.primaryLabel) + '</div>' +
-                '<div class="leg-sub">' + esc(leg.sub) + '</div>' +
-                '</div>' +
-                '<span class="leg-badge ' + leg.badgeCls + '">' + leg.primaryMin + ' 分钟</span>' +
-                '</div>';
-
-        html += '<div class="stop-box">' +
-                '<div class="badge-num">' + (j + 1) + '</div>' +
-                '<div class="stop-text">' +
-                '<div class="stop-name">' + esc(p.name) + '</div>' +
-                '<div class="stop-meta">近 ' + esc(p.station) + '站</div>' +
-                '</div>' +
-                '<div class="stop-btns">' +
-                '<button type="button" class="op-btn" onclick="moveStop(' + j + ', -1)">↑</button>' +
-                '<button type="button" class="op-btn" onclick="moveStop(' + j + ', 1)">↓</button>' +
-                '<button type="button" class="op-btn del" onclick="removeStop(' + j + ')">✕</button>' +
-                '</div></div>';
-        prev = p;
-      }
-
-      if (validStops.length > 0 && state.returnHotel) {
-        var back = calcLeg(prev, hotel);
-        totalMin += back.primaryMin;
-        totalKm += back.roadKm;
-        html += '<div class="leg-row">' +
-                '<div class="leg-info">' +
-                '<div class="leg-title">' + esc(back.primaryLabel) + '</div>' +
-                '<div class="leg-sub">' + esc(back.sub) + '</div>' +
-                '</div>' +
-                '<span class="leg-badge ' + back.badgeCls + '">' + back.primaryMin + ' 分钟</span>' +
-                '</div>' +
-                '<div class="stop-box hotel">' +
-                '<div class="badge-num">回</div>' +
-                '<div class="stop-text">' +
-                '<div class="stop-name">回到 ' + esc(hotel.short) + '</div>' +
-                '<div class="stop-meta">' + esc(hotel.metroDesc) + '</div>' +
-                '</div></div>';
-      }
-
-      document.getElementById("routeList").innerHTML = html;
-      document.getElementById("sumTime").innerHTML = totalMin + " 分";
-      document.getElementById("sumStops").innerHTML = validStops.length + " 个";
-      document.getElementById("sumKm").innerHTML = totalKm.toFixed(1) + " km";
-      document.getElementById("routeCountTag").innerHTML = validStops.length + " 站";
-    }
-
-    function renderPool() {
-      var hotel = HOTELS[state.hotelId];
-      var last = hotel;
-      if (state.stops.length > 0) {
-        var lp = getPlace(state.stops[state.stops.length - 1]);
-        if (lp) last = lp;
-      }
-      var list = allPlaces();
-      var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var p = list[i];
-        if (state.cat !== "all" && p.cat !== state.cat) continue;
-        var inList = state.stops.indexOf(p.id) !== -1;
-        var leg = calcLeg(last, p);
-        html += '<button type="button" class="pool-btn ' + (inList ? "added" : "") + '" onclick="addStop(\'' + p.id + '\')">' +
-                '<div style="min-width:0"><strong>' + esc(p.name) + '</strong>' +
-                '<span>' + esc(p.station) + ' · 距上一站 ' + leg.primaryMin + '分' + (leg.bikeMin ? ' / 骑' + leg.bikeMin + '分' : '') + '</span></div>' +
-                '<span class="pool-plus">' + (inList ? "已选" : "+ 加") + '</span></button>';
-      }
-      document.getElementById("poolList").innerHTML = html;
-    }
-
-    function renderAll() {
-      renderHotels();
-      renderModes();
-      renderCats();
-      renderRoute();
-      renderPool();
-    }
-
-    renderAll();
+    renderTabs();
+    renderItinerary();
+    renderStamps();
   </script>
 </body>
 </html>
