@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>上海《明日方舟：终末地》元旦 5天4晚 · 全程地铁行程</title>
+  <title>上海五日行程 · 2027年1月</title>
   <style>
+    /* Redesigned following heydamir/unslop (CC BY 4.0) 9-pass & CJK rules */
     :root {
-      --bg: #0f1216;
-      --surface: #171c23;
-      --surface-2: #1f2630;
-      --border: rgba(255, 255, 255, 0.085);
-      --text: #eef2f6;
-      --muted: #94a3b8;
-      --accent: #f5b700;
-      --accent-soft: rgba(245, 183, 0, 0.14);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --orange: #fb923c;
-      --orange-soft: rgba(251, 146, 60, 0.15);
-      --red: #fb7185;
-      --red-soft: rgba(251, 113, 133, 0.14);
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --bg: #0e1013;
+      --surface: #15181d;
+      --surface-raised: #1b1f26;
+      --surface-hover: #21262f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --text: #eceff4;
+      --text-2: #9aa3b0;
+      --text-3: #6b7482;
+      --accent: #f0b429;
+      --accent-dim: rgba(240, 180, 41, 0.12);
+      --accent-line: rgba(240, 180, 41, 0.35);
+      --danger: #e56b6f;
+      --danger-dim: rgba(229, 107, 111, 0.12);
+      --ok: #52b788;
+      --ok-dim: rgba(82, 183, 136, 0.13);
+      --r-panel: 16px;
+      --r-card: 10px;
+      --r-sm: 6px;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,479 +35,575 @@
     button { font-family: inherit; touch-action: manipulation; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-      background:
-        radial-gradient(900px 420px at 10% -5%, rgba(245, 183, 0, 0.11), transparent 60%),
-        radial-gradient(800px 420px at 95% 0%, rgba(56, 189, 248, 0.10), transparent 60%),
-        var(--bg);
+      font-family: var(--sans);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding: 18px 14px 64px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 16px 72px;
     }
 
-    .container { max-width: 920px; margin: 0 auto; }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(31,38,48,0.96), rgba(18,22,28,0.96));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
-      animation: fadeIn 0.35s ease;
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
     }
-    .hero::after {
-      content: "ENDFIELD · SHANGHAI 2027";
-      position: absolute;
-      right: 18px;
-      bottom: 10px;
-      font-size: 10.5px;
-      letter-spacing: 2px;
-      color: rgba(255,255,255,0.11);
+
+    /* Header — calm, asymmetric, zero chrome noise */
+    .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .title {
+      font-size: clamp(26px, 4.5vw, 34px);
       font-weight: 700;
-      pointer-events: none;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-wrap: balance;
     }
-    .hero-top {
+    .meta-line {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .countdown {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown strong {
+      display: block;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .countdown span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* Base Ledger Strip (varied rhythm: quiet horizontal table, not 3 bloated cards) */
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 28px;
+      overflow: hidden;
+      animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ledger-cell {
+      padding: 16px 18px;
+    }
+    .ledger-cell + .ledger-cell {
+      border-left: 1px solid var(--line);
+    }
+    .ledger-k {
+      font-size: 12px;
+      color: var(--text-3);
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 6px;
     }
-    .eyebrow {
+    .ledger-v {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ledger-s {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .state-dot {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      font-weight: 500;
     }
-    h1 {
-      font-size: clamp(21px, 4vw, 28px);
-      line-height: 1.25;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .state-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
     }
-    .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 7px; }
-    .countdown-box {
-      background: rgba(15,18,22,0.78);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 16px;
-      min-width: 122px;
-      text-align: center;
-    }
-    .countdown-num {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-    .countdown-label { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
-    .pill {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #d6dde6;
-    }
-    .pill.accent { border-color: rgba(245,183,0,0.36); color: var(--accent); }
-    .pill.cyan { border-color: rgba(56,189,248,0.36); color: var(--cyan); }
-    .pill.green { border-color: rgba(52,211,153,0.36); color: var(--green); }
+    .state-dot.ok { color: var(--ok); }
+    .state-dot.ok::before { background: var(--ok); }
+    .state-dot.warn { color: var(--danger); }
+    .state-dot.warn::before { background: var(--danger); }
+    .state-dot.base { color: var(--text-2); }
+    .state-dot.base::before { background: var(--accent); }
 
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
-      margin-bottom: 16px;
-      animation: fadeIn 0.35s ease;
-    }
-    .card-title {
+    /* Navigation Tabs */
+    .nav-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 13px;
+      gap: 12px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .badge.gold { background: var(--accent-soft); color: var(--accent); }
-    .badge.cyan { background: var(--cyan-soft); color: var(--cyan); }
-    .badge.green { background: var(--green-soft); color: var(--green); }
-    .badge.orange { background: var(--orange-soft); color: var(--orange); }
-    .badge.red { background: var(--red-soft); color: var(--red); }
-
-    /* Info Grid (Flights & Hotel) */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-    }
-    .mini-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 13px;
-    }
-    .mini-label { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
-    .mini-main { font-size: 14.5px; font-weight: 800; }
-    .mini-sub { font-size: 12px; color: #b8c2cf; margin-top: 3px; }
-
-    /* Day Tabs */
     .tabs {
       display: flex;
-      gap: 7px;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: var(--r-card);
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
       flex-shrink: 0;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
     }
     .tab:hover { color: var(--text); }
     .tab.active {
-      background: var(--cyan-soft);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      transform: translateY(-1px);
-    }
-    .tab small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; }
-
-    /* Day Timeline */
-    .day-block {
-      margin-bottom: 20px;
-      animation: fadeIn 0.25s ease;
-    }
-    .day-block:last-child { margin-bottom: 0; }
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .day-header h3 { font-size: 16px; font-weight: 800; color: #f8fafc; }
-    .day-date { font-size: 12px; color: var(--muted); }
-
-    .day5-switch {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .opt-btn {
-      flex: 1;
-      min-width: 170px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: #12171e;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s;
-      text-align: left;
-    }
-    .opt-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .opt-btn small { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
-
-    .timeline {
-      position: relative;
-      padding-left: 22px;
-      display: grid;
-      gap: 10px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 6px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: linear-gradient(180deg, rgba(245,183,0,0.45), rgba(56,189,248,0.35), rgba(52,211,153,0.35));
-    }
-    .t-item {
-      position: relative;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .t-item:hover { border-color: rgba(255,255,255,0.18); transform: translateX(2px); }
-    .t-item::before {
-      content: "";
-      position: absolute;
-      left: -20px;
-      top: 15px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 0 4px var(--surface);
-    }
-    .t-item.gold::before { background: var(--accent); }
-    .t-item.green::before { background: var(--green); }
-    .t-item.orange::before { background: var(--orange); }
-    .t-item.red::before { background: var(--red); }
-
-    .t-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-      flex-wrap: wrap;
-    }
-    .t-time { font-size: 12px; font-weight: 800; color: var(--accent); }
-    .t-title { font-size: 14px; font-weight: 700; }
-    .t-desc { font-size: 12.5px; color: #b8c2cf; margin-top: 3px; }
-    .metro-chip {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--cyan);
-      background: var(--cyan-soft);
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-    .warn-chip {
-      display: inline-block;
-      margin-top: 6px;
-      margin-left: 4px;
-      font-size: 11.5px;
-      color: var(--red);
-      background: var(--red-soft);
-      padding: 2px 8px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-
-    /* Toolbar */
-    .toolbar { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-    .btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface-raised);
+      border-color: var(--line-strong);
       color: var(--text);
-      font-size: 12.5px;
       font-weight: 700;
+    }
+    .copy-links {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--r-sm);
       cursor: pointer;
-      transition: 0.18s;
+      transition: border-color 0.16s, color 0.16s, background 0.16s;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #111; }
-    .btn.primary:hover { filter: brightness(1.06); color: #111; }
+    .btn:hover {
+      border-color: var(--line-strong);
+      color: var(--text);
+      background: var(--surface-raised);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111317;
+      font-weight: 700;
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
 
-    /* ACG Stamp Collector */
-    .progress-wrap {
-      height: 8px;
-      background: #0f141a;
-      border-radius: 999px;
+    /* Day Sheet — clean architectural split-rail ledger (NO weird floating dots) */
+    .day-sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      margin-bottom: 16px;
       overflow: hidden;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
+      animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .progress-bar {
+    .day-sheet.highlight {
+      border-color: var(--accent-line);
+    }
+    .day-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .day-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .day-meta {
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    /* Day 5 Switcher */
+    .d5-bar {
+      padding: 12px 20px 0;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .opt {
+      flex: 1;
+      min-width: 180px;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text-2);
+      padding: 9px 12px;
+      border-radius: var(--r-card);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .opt:hover { border-color: var(--line-strong); color: var(--text); }
+    .opt.active {
+      border-color: var(--accent-line);
+      background: var(--accent-dim);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .opt small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      font-weight: 400;
+    }
+    .opt.active small { color: #e2c574; }
+
+    /* Split-rail rows */
+    .row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+    }
+    .row + .row {
+      border-top: 1px solid var(--line);
+    }
+    .row-time {
+      padding: 16px 16px 16px 20px;
+      border-right: 1px solid var(--line);
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .row-time span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .row-body {
+      padding: 15px 20px 16px 18px;
+      min-width: 0;
+    }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .row-kind {
+      font-size: 11.5px;
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+    .row-desc {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    /* Transit Line Badges — the one authentic Shanghai color moment */
+    .transit {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .ln {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #fff;
+      line-height: 1.45;
+    }
+    .l1 { background: #e4002b; }
+    .l2 { background: #8cc220; color: #151f00; }
+    .l4 { background: #5f259f; }
+    .l8 { background: #009fe3; }
+    .l10 { background: #bfa2e0; color: #24133a; }
+    .l12 { background: #007b5f; }
+    .sep-arrow { color: var(--text-3); font-size: 11px; }
+    .dur { color: var(--text); font-weight: 500; }
+
+    .flag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--danger);
+      background: var(--danger-dim);
+      padding: 2px 8px;
+      border-radius: var(--r-sm);
+    }
+
+    /* ACG Checklist Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 30px 0 12px;
+      padding: 0 2px;
+    }
+    .section-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .section-head span {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-panel);
+      overflow: hidden;
+    }
+    .meter {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .meter-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--accent), var(--green));
+      background: var(--accent);
       transition: width 0.25s ease;
     }
     .stamp-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
     }
-    .stamp-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 11px;
-      color: var(--text);
-      cursor: pointer;
+    .stamp {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      transition: 0.18s;
+      gap: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 13px 18px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.14s;
     }
-    .stamp-btn strong { display: block; font-size: 13px; }
-    .stamp-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .stamp-btn.done {
-      border-color: var(--green);
-      background: var(--green-soft);
+    .stamp:nth-child(odd) {
+      border-right: 1px solid var(--line);
     }
-    .stamp-btn.done strong { color: var(--green); }
-    .stamp-mark { font-size: 16px; flex-shrink: 0; }
+    .stamp:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+    .stamp:hover { background: var(--surface-raised); }
+    .box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #111317;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .stamp.done .box {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .stamp strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .stamp.done strong {
+      color: var(--text-3);
+      text-decoration: line-through;
+    }
+    .stamp span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-3);
+    }
 
-    /* Alert */
-    .alert {
-      background: var(--accent-soft);
-      border: 1px solid rgba(245, 183, 0, 0.28);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 12.5px;
-      color: #f8dfa0;
-      margin-top: 12px;
+    /* Notes */
+    .notes {
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-2);
     }
-    .alert ul { margin-left: 16px; margin-top: 4px; }
-    .alert li { margin-bottom: 3px; }
+    .notes p + p { margin-top: 8px; }
+    .notes strong { color: var(--text); font-weight: 700; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 24px;
       transform: translateX(-50%);
-      background: var(--green);
-      color: #062118;
+      background: #eceff4;
+      color: #111317;
       font-size: 13px;
-      font-weight: 800;
-      padding: 9px 18px;
-      border-radius: 999px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--r-card);
       display: none;
       z-index: 99;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
 
-    .footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 24px;
+    }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+    @media (max-width: 640px) {
+      body { padding: 20px 12px 56px; }
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-cell + .ledger-cell { border-left: none; border-top: 1px solid var(--line); }
+      .row { grid-template-columns: 74px 1fr; }
+      .row-time { padding: 14px 12px 14px 12px; font-size: 12px; }
+      .row-body { padding: 13px 14px; }
+      .stamp-grid { grid-template-columns: 1fr; }
+      .stamp:nth-child(odd) { border-right: none; }
+      .stamp:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .stamp:last-child { border-bottom: none; }
+      .day-head { padding: 14px 14px; }
+      .d5-bar { padding: 10px 14px 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="eyebrow">✦ 全程地铁不打车 · 2027 元旦终末地之旅</div>
-          <h1>上海 5 天 4 晚动态行程</h1>
-          <p class="subtitle">2027年1月2日（周六）— 1月6日（周三） · 如家商旅（8号线成山路站）连住</p>
-        </div>
-        <div class="countdown-box">
-          <div class="countdown-num" id="cdNum">--</div>
-          <div class="countdown-label" id="cdLbl">距离出发</div>
-        </div>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1 class="title">上海《明日方舟：终末地》五日行程</h1>
+        <p class="meta-line">2027年1月2日（周六）至1月6日（周三） · 全程地铁不打车</p>
       </div>
-      <div class="pills">
-        <span class="pill accent">🎫 日场 + 夜场双刷</span>
-        <span class="pill cyan">🚇 8号线成山路直达世博 2 站</span>
-        <span class="pill green">🛍️ 二次元商场全套打卡</span>
-        <span class="pill">⚽ 申花主场 + B站总部</span>
+      <div class="countdown">
+        <strong id="cdNum">--</strong>
+        <span id="cdLbl">距离出发</span>
+      </div>
+    </header>
+
+    <section class="ledger" aria-label="航班与住宿">
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>去程 · 1月2日</span><span class="state-dot ok">已购</span></div>
+        <div class="ledger-v">吉祥航空 HO1882</div>
+        <div class="ledger-s">深圳 11:00 → 虹桥 13:55</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>住宿 · 4晚连住</span><span class="state-dot base">大本营</span></div>
+        <div class="ledger-v">如家商旅（成山路）</div>
+        <div class="ledger-s">8号线直达中华艺术宫 2站</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>返程 · 1月6日</span><span class="state-dot warn">待购</span></div>
+        <div class="ledger-v">海航 HU7724 · 17:00</div>
+        <div class="ledger-s">浦东 → 深圳，目标含税 500–600 元</div>
       </div>
     </section>
 
-    <!-- Core Base Info -->
-    <section class="card">
-      <div class="card-title">
-        <span>✈️ 航班与大本营</span>
-        <span class="badge cyan">全程地铁</span>
+    <div class="nav-row">
+      <div class="tabs" id="tabs"></div>
+      <div class="copy-links">
+        <button type="button" class="btn primary" onclick="copyCurrent()">复制当前</button>
+        <button type="button" class="btn" onclick="copyAll()">复制全部</button>
       </div>
-      <div class="info-grid">
-        <div class="mini-card">
-          <div class="mini-label"><span>去程航班 · 1/2（周六）</span><span class="badge green">已购</span></div>
-          <div class="mini-main">吉祥航空 HO1882</div>
-          <div class="mini-sub">深圳 11:00 → 上海虹桥 13:55</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-label"><span>住宿大本营 · 4 晚连住</span><span class="badge gold">8号线</span></div>
-          <div class="mini-main">如家商旅（成山路站）</div>
-          <div class="mini-sub">距中华艺术宫仅 2 站 · 约 25 分钟</div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-label"><span>回程航班 · 1/6（周三）</span><span class="badge red">待购票</span></div>
-          <div class="mini-main">海航 HU7724 · 17:00</div>
-          <div class="mini-sub">浦东国际机场 → 深圳（目标含税 ¥500–600）</div>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- Itinerary -->
-    <section class="card">
-      <div class="card-title">
-        <span>🗓️ 5 天 4 晚时间轴</span>
-        <span class="badge cyan">点击切换天数</span>
-      </div>
-      <div class="tabs" id="dayTabs"></div>
-      <div id="itineraryContent"></div>
-      <div class="toolbar">
-        <button type="button" class="btn primary" onclick="copyCurrent()">📋 复制当前展示行程</button>
-        <button type="button" class="btn" onclick="copyAll()">复制完整 5 天行程</button>
-      </div>
-      <div class="alert">
-        <strong>关键提醒：</strong>
-        <ul>
-          <li><strong>1/2 北外滩来福士</strong>：咖喱狗快闪为<strong>最后一天</strong>，放完行李直接冲！</li>
-          <li><strong>1/3 演出散场</strong>：你记录的 8 号线末班为 <strong>23:10</strong>，但周日常态末班约 22:55（请当天用 <strong>Metro大都会 App</strong> 复核是否元旦延时）。</li>
-          <li><strong>1/6 返程浦东机场</strong>：13:30 从酒店出发约 1 小时 50 分（~15:20 抵达），17:00 起飞海航 HU7724 国际/国内值机留足缓冲，注意提前线上值机。</li>
-        </ul>
-      </div>
-    </section>
+    <div id="days"></div>
 
-    <!-- ACG Stamp Checklist -->
-    <section class="card">
-      <div class="card-title">
-        <span>🛍️ 二次元商场全套打卡进度</span>
-        <span class="badge green" id="stampCount">0 / 8</span>
-      </div>
-      <div class="progress-wrap"><div class="progress-bar" id="stampBar"></div></div>
+    <div class="section-head">
+      <h3>二次元商场全套打卡</h3>
+      <span id="stampCount">0 / 8</span>
+    </div>
+    <div class="panel">
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
       <div class="stamp-grid" id="stampGrid"></div>
-    </section>
+    </div>
 
-    <p class="footer">纯单文件离线 HTML · 动效保留 · 打卡与 1/6 上午二选一状态自动保存在本地浏览器</p>
+    <div class="section-head">
+      <h3>关键提醒</h3>
+      <span>出行前复核</span>
+    </div>
+    <div class="panel">
+      <div class="notes">
+        <p><strong>1月2日快闪：</strong>北外滩来福士咖喱狗快闪为最后一天，放完行李直接前往。</p>
+        <p><strong>1月3日末班车：</strong>行程记录 8 号线末班为 23:10；周日常态末班约 22:55，请在演出当天用 Metro大都会 复核元旦是否延时。</p>
+        <p><strong>1月6日返程：</strong>13:30 从酒店出发赴浦东国际机场（约 1 小时 50 分），建议提前线上值机。</p>
+      </div>
+    </div>
+
+    <p class="footer">打卡进度与 1 月 6 日上午二选一自动保存在本机浏览器。</p>
   </div>
 
   <div class="toast" id="toast">已复制</div>
 
   <script>
-    // Countdown
     (function () {
       var target = new Date("2027-01-02T11:00:00+08:00");
       var diff = Math.ceil((target - new Date()) / 86400000);
@@ -511,36 +611,34 @@
       var lbl = document.getElementById("cdLbl");
       if (diff > 0) {
         num.innerHTML = diff + " 天";
-        lbl.innerHTML = "距离 1/2 起飞";
+        lbl.innerHTML = "距 1/2 起飞";
       } else if (diff === 0) {
         num.innerHTML = "今天";
-        lbl.innerHTML = "准备出发！";
+        lbl.innerHTML = "准备出发";
       } else {
         num.innerHTML = "已出发";
-        lbl.innerHTML = "祝玩得开心";
+        lbl.innerHTML = "旅途顺利";
       }
     })();
 
-    var STORE_KEY = "sh_endfield_final_v1";
+    var STORE_KEY = "sh_unslop_v1";
     var state = loadState();
     var toastTimer = null;
 
     function loadState() {
-      var def = { activeTab: "all", day5Choice: "yuyuan", stamps: {} };
+      var def = { tab: "all", d5: "yuyuan", stamps: {} };
       try {
         var raw = window.localStorage.getItem(STORE_KEY);
         if (raw) {
-          var obj = JSON.parse(raw);
-          if (obj && obj.stamps) return obj;
+          var p = JSON.parse(raw);
+          if (p && p.stamps) return p;
         }
       } catch (e) {}
       return def;
     }
 
     function saveState() {
-      try {
-        window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function showToast(msg) {
@@ -548,207 +646,209 @@
       el.innerHTML = msg;
       el.style.display = "block";
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        el.style.display = "none";
-      }, 1500);
+      toastTimer = setTimeout(function () { el.style.display = "none"; }, 1400);
     }
 
-    var ACG_STAMPS = [
-      { id: "zx_chuangqu", name: "百联 ZX 创趣场", sub: "D3 · 南京东路" },
-      { id: "zx_zaoqu", name: "百联 ZX 造趣场", sub: "D4 · 五角场" },
-      { id: "joy_city", name: "静安大悦城", sub: "D4 · 曲阜路" },
-      { id: "dimei", name: "迪美购物中心", sub: "D3 · 人民广场地下" },
-      { id: "baimi", name: "百米香榭", sub: "D3 · 人民广场" },
-      { id: "no1_dept", name: "第一百货 C 馆", sub: "D3 · 南京东路" },
-      { id: "new_world", name: "新世界城", sub: "D3 · 人民广场" },
-      { id: "metro_tpy", name: "美罗城 + TPY 中心", sub: "D5 备选 · 徐家汇" }
+    function ln(cls, txt) {
+      return '<span class="ln ' + cls + '">' + txt + '</span>';
+    }
+
+    var STAMPS = [
+      { id: "zx_c", name: "百联 ZX 创趣场", sub: "1月4日 · 南京东路" },
+      { id: "zx_z", name: "百联 ZX 造趣场", sub: "1月5日 · 五角场" },
+      { id: "joy", name: "静安大悦城", sub: "1月5日 · 曲阜路" },
+      { id: "dimei", name: "迪美购物中心", sub: "1月4日 · 人民广场地下" },
+      { id: "baimi", name: "百米香榭", sub: "1月4日 · 人民广场" },
+      { id: "no1", name: "第一百货 C 馆", sub: "1月4日 · 南京东路" },
+      { id: "nw", name: "新世界城", sub: "1月4日 · 人民广场" },
+      { id: "metro", name: "美罗城 / TPY 中心", sub: "1月6日备选 · 徐家汇" }
     ];
 
     function getDays() {
-      var d5Morning = state.day5Choice === "yuyuan"
+      var d5Morning = state.d5 === "yuyuan"
         ? {
-            time: "上午",
-            tag: "备选 A",
-            color: "green",
-            title: "豫园 + 城隍庙",
-            desc: "逛古典园林与老街，吃小吃留意避开高价游客店。",
-            metro: "🚇 8号线4站换10号线2站 · 约 35 分钟"
+            time: "上午", sub: "二选一 A", kind: "景点",
+            title: "豫园、城隍庙",
+            desc: "逛古典园林与老街。",
+            transit: ln("l8", "8号线") + ' 4站 <span class="sep-arrow">→</span> ' + ln("l10", "10号线") + ' 2站 <span class="dur">约35分钟</span>',
+            plain: "8号线4站换10号线2站，约35分钟"
           }
         : {
-            time: "上午",
-            tag: "备选 B",
-            color: "cyan",
+            time: "上午", sub: "二选一 B", kind: "二次元",
             title: "徐家汇美罗城 + TPY 中心",
-            desc: "补齐最后一块二次元拼图，逛 JUMP 三店综合体！",
-            metro: "🚇 8号线3站换4号线5站 · 约 45 分钟"
+            desc: "补齐最后一块二次元拼图。",
+            transit: ln("l8", "8号线") + ' 3站 <span class="sep-arrow">→</span> ' + ln("l4", "4号线") + ' 5站 <span class="dur">约45分钟</span>',
+            plain: "8号线3站换4号线5站，约45分钟"
           };
 
       return [
         {
-          id: "d1", tab: "D1 · 1/2", sub: "周六 抵达",
-          title: "1月2日（周六）· 抵达 + 北外滩",
-          date: "如家商旅（成山路）入住",
-          items: [
+          id: "d1", tab: "1/2", idx: "D1", title: "抵达与北外滩", meta: "1月2日 · 周六",
+          rows: [
             {
-              time: "13:55 – 15:30", tag: "抵达入住", color: "gold",
-              title: "虹桥落地 → 如家商旅（成山路站）放行李",
-              desc: "吉祥航空 HO1882 抵达虹桥后全程地铁前往酒店放行李。",
-              metro: "🚇 2号线10站→人民广场换8号线7站→成山路 · 约 80 分钟"
+              time: "13:55", sub: "15:30 到达", kind: "抵达",
+              title: "虹桥落地，赴如家商旅放行李",
+              desc: "全程地铁至成山路站。",
+              transit: ln("l2", "2号线") + ' 10站 人民广场 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 7站 成山路 <span class="dur">约80分钟</span>',
+              plain: "2号线10站→人民广场换8号线7站→成山路，约80分钟"
             },
             {
-              time: "15:30 – 17:00", tag: "出发", color: "cyan",
+              time: "15:30", sub: "出发", kind: "地铁",
               title: "前往北外滩来福士",
-              desc: "轻装直奔提篮桥。",
-              metro: "🚇 8号线8站→曲阜路换12号线3站→提篮桥 · 约 50 分钟"
+              desc: "放下行李直接出发。",
+              transit: ln("l8", "8号线") + ' 8站 曲阜路 <span class="sep-arrow">→</span> ' + ln("l12", "12号线") + ' 3站 提篮桥 <span class="dur">约50分钟</span>',
+              plain: "8号线8站→曲阜路换12号线3站→提篮桥，约50分钟"
             },
             {
-              time: "17:00 – 晚饭", tag: "快闪", color: "red",
-              title: "北外滩来福士 · 咖喱狗快闪 + 痛楼",
-              desc: "晚饭直接在来福士解决。",
-              metro: "",
-              warn: "⚠️ 快闪最后一天！"
+              time: "17:00", sub: "含晚饭", kind: "快闪",
+              title: "咖喱狗快闪与痛楼",
+              desc: "晚饭在北外滩来福士解决。",
+              flag: "快闪最后一天"
             },
             {
-              time: "晚上", tag: "夜景", color: "cyan",
+              time: "晚间", sub: "返程", kind: "夜景",
               title: "北外滩滨江、外白渡桥看陆家嘴夜景",
-              desc: "欣赏黄浦江对岸三件套夜景后返回酒店。",
-              metro: "🚇 12号线3站换8号线8站回酒店 · 约 50 分钟"
+              desc: "欣赏夜景后返回酒店。",
+              transit: ln("l12", "12号线") + ' 3站 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 8站 回酒店 <span class="dur">约50分钟</span>',
+              plain: "12号线3站换8号线8站回酒店，约50分钟"
             }
           ]
         },
         {
-          id: "d2", tab: "D2 · 1/3", sub: "周日 演出",
-          title: "1月3日（周日）· 演出日（日场 + 夜场）",
-          date: "终末地主战场",
-          items: [
+          id: "d2", tab: "1/3", idx: "D2", title: "终末地演出日", meta: "1月3日 · 周日", highlight: true,
+          rows: [
             {
-              time: "上午 · 10:40 出发", tag: "早餐", color: "green",
-              title: "睡懒觉，酒店附近早餐 → 前往中华艺术宫",
-              desc: "保存体力，轻装出门。",
-              metro: "🚇 8号线2站→中华艺术宫 · 约 25 分钟"
+              time: "10:40", sub: "出发", kind: "上午",
+              title: "睡懒觉，酒店附近早餐后前往中华艺术宫",
+              desc: "留足体力。",
+              transit: ln("l8", "8号线") + ' 2站 中华艺术宫 <span class="dur">约25分钟</span>',
+              plain: "8号线2站到中华艺术宫，约25分钟"
             },
             {
-              time: "12:00 – 14:00", tag: "日场", color: "gold",
-              title: "日场演出（和同学一起）",
-              desc: "记得提前备好电子票、身份证、充电宝。"
+              time: "12:00", sub: "至 14:00", kind: "日场",
+              title: "日场演出（和同学）",
+              desc: "备好身份证、电子票和充电宝。"
             },
             {
-              time: "下午", tag: "休息", color: "orange",
-              title: "前滩太古里吃午饭 + 逛茑屋书店休息",
-              desc: "两场演出间隙吹吹空调、吃顿好的回血。",
-              metro: "🚇 8号线4站→东方体育中心 · 约 25 分钟"
+              time: "下午", sub: "场间休息", kind: "午饭",
+              title: "前滩太古里午饭、逛茑屋书店",
+              desc: "场间放松休息。",
+              transit: ln("l8", "8号线") + ' 4站 东方体育中心 <span class="dur">约25分钟</span>',
+              plain: "8号线4站到东方体育中心，约25分钟"
             },
             {
-              time: "17:50 – 18:30", tag: "回场馆", color: "cyan",
-              title: "返回中华艺术宫 · 18:30 入场",
-              desc: "卡点顺畅进场准备夜场。",
-              metro: "🚇 8号线4站回中华艺术宫 · 约 25 分钟"
+              time: "17:50", sub: "18:30 入场", kind: "返场",
+              title: "返回中华艺术宫",
+              desc: "预留入场检票时间。",
+              transit: ln("l8", "8号线") + ' 4站 回中华艺术宫 <span class="dur">约25分钟</span>',
+              plain: "8号线4站回中华艺术宫，约25分钟"
             },
             {
-              time: "19:30 – 21:30", tag: "夜场", color: "gold",
-              title: "夜场演出（自己）→ 返回酒店",
-              desc: "演完直接坐 8 号线回成山路。",
-              metro: "🚇 8号线2站回酒店 · 约 25 分钟",
-              warn: "⚠️ 末班参考 23:10（周日请用大都会核对 22:55 常态时间）"
+              time: "19:30", sub: "至 21:30", kind: "夜场",
+              title: "夜场演出（自己），结束后回酒店",
+              desc: "乘 8 号线直接返回成山路。",
+              transit: ln("l8", "8号线") + ' 2站 回酒店 <span class="dur">约25分钟</span>',
+              flag: "末班 23:10（周日请用大都会核对 22:55 常态时间）",
+              plain: "8号线2站回酒店，约25分钟"
             }
           ]
         },
         {
-          id: "d3", tab: "D3 · 1/4", sub: "周一 扫谷",
-          title: "1月4日（周一）· 申花主场 + 南京东路 + 外滩",
-          date: "工作日错峰人少",
-          items: [
+          id: "d3", tab: "1/4", idx: "D3", title: "申花主场与南京东路", meta: "1月4日 · 周一",
+          rows: [
             {
-              time: "09:30 出发", tag: "足球", color: "cyan",
+              time: "09:30", sub: "出发", kind: "打卡",
               title: "申花主场打卡（上海体育场）",
-              desc: "早起打卡球迷圣地。",
-              metro: "🚇 8号线3站→西藏南路换4号线4站→上海体育场 · 约 40 分钟"
+              desc: "工作日早上出发。",
+              transit: ln("l8", "8号线") + ' 3站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l4", "4号线") + ' 4站 上海体育场 <span class="dur">约40分钟</span>',
+              plain: "8号线3站→西藏南路换4号线4站→上海体育场，约40分钟"
             },
             {
-              time: "中午", tag: "二次元", color: "orange",
-              title: "人民广场 · 百米香榭 + 迪美 + 午饭莱莱小笼",
-              desc: "淘中古老物、逛地下赛博谷店，顺路吃蟹粉小笼。",
-              metro: "🚇 1号线6站→人民广场 · 约 30 分钟"
+              time: "中午", sub: "含午饭", kind: "二次元",
+              title: "百米香榭、迪美，午饭莱莱小笼",
+              desc: "人民广场商圈。",
+              transit: ln("l1", "1号线") + ' 6站 人民广场 <span class="dur">约30分钟</span>',
+              plain: "1号线6站到人民广场，约30分钟"
             },
             {
-              time: "下午", tag: "二次元", color: "gold",
-              title: "步行：百联 ZX 创趣场 + 第一百货 C 馆 + 新世界城",
-              desc: "南京东路—人民广场核心二次元连刷。"
+              time: "下午", sub: "步行串联", kind: "二次元",
+              title: "百联 ZX 创趣场、第一百货 C 馆、新世界城",
+              desc: "步行顺逛，不走回头路。"
             },
             {
-              time: "17:00 – 晚上", tag: "夜景", color: "cyan",
-              title: "南京东路步行街 → 外滩看亮灯 + 晚饭大壶春",
-              desc: "周一错峰看外滩夜景，吃老字号生煎后回酒店。",
-              metro: "🚇 8号线7站回酒店 · 约 35 分钟"
+              time: "17:00", sub: "含晚饭", kind: "夜景",
+              title: "南京东路步行街至外滩亮灯，晚饭大壶春",
+              desc: "周一错峰人少。",
+              transit: ln("l8", "8号线") + ' 7站 回酒店 <span class="dur">约35分钟</span>',
+              plain: "8号线7站回酒店，约35分钟"
             }
           ]
         },
         {
-          id: "d4", tab: "D4 · 1/5", sub: "周二 动漫",
-          title: "1月5日（周二）· 大悦城 + 五角场 + B站总部",
-          date: "静安 + 杨浦二次元巡礼",
-          items: [
+          id: "d4", tab: "1/5", idx: "D4", title: "静安大悦城与五角场", meta: "1月5日 · 周二",
+          rows: [
             {
-              time: "10:30 – 13:30", tag: "二次元", color: "gold",
-              title: "静安大悦城 + 午饭米村拌饭",
-              desc: "逛快闪首站、谷子店，吃米村拌饭。",
-              metro: "🚇 8号线8站→曲阜路 · 约 40 分钟"
+              time: "10:30", sub: "至 13:30", kind: "二次元",
+              title: "静安大悦城，午饭米村拌饭",
+              desc: "逛到下午一点半。",
+              transit: ln("l8", "8号线") + ' 8站 曲阜路 <span class="dur">约40分钟</span>',
+              plain: "8号线8站到曲阜路，约40分钟"
             },
             {
-              time: "下午", tag: "二次元", color: "cyan",
-              title: "五角场 · 百联 ZX 造趣场 + 合生汇",
-              desc: "打卡造趣场与合生汇商圈。",
-              metro: "🚇 8号线5站→四平路换10号线3站→五角场 · 约 35 分钟"
+              time: "下午", sub: "五角场", kind: "二次元",
+              title: "百联 ZX 造趣场、合生汇",
+              desc: "前往杨浦区五角场商圈。",
+              transit: ln("l8", "8号线") + ' 5站 四平路 <span class="sep-arrow">→</span> ' + ln("l10", "10号线") + ' 3站 五角场 <span class="dur">约35分钟</span>',
+              plain: "8号线5站→四平路换10号线3站→五角场，约35分钟"
             },
             {
-              time: "傍晚 / 晚上", tag: "朝圣", color: "green",
-              title: "大学路逛街 + B站总部外观打卡",
-              desc: "大学路氛围极好，顺路打卡小电视总部外观后返程。",
-              metro: "🚇 10号线3站换8号线9站回酒店 · 约 55 分钟"
+              time: "傍晚", sub: "返程", kind: "打卡",
+              title: "大学路逛街与 B站总部外观打卡",
+              desc: "逛完乘地铁返回酒店。",
+              transit: ln("l10", "10号线") + ' 3站 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 9站 回酒店 <span class="dur">约55分钟</span>',
+              plain: "10号线3站换8号线9站回酒店，约55分钟"
             }
           ]
         },
         {
-          id: "d5", tab: "D5 · 1/6", sub: "周三 返程",
-          title: "1月6日（周三）· 上午二选一 + 浦东返程",
-          date: "海航 HU7724 飞深圳",
-          isDay5: true,
-          items: [
+          id: "d5", tab: "1/6", idx: "D5", title: "上午自由与返程", meta: "1月6日 · 周三", isD5: true,
+          rows: [
             {
-              time: "09:00", tag: "退房", color: "green",
-              title: "退房寄存行李",
-              desc: "轻装出门逛上午半天。"
+              time: "09:00", sub: "退房", kind: "住宿",
+              title: "退房并寄存行李",
+              desc: "轻装出门逛上午。"
             },
             d5Morning,
             {
-              time: "12:30", tag: "午饭", color: "orange",
-              title: "回酒店取行李 + 吃午饭",
-              desc: "吃饱准备出发去浦东机场。"
+              time: "12:30", sub: "午饭", kind: "准备",
+              title: "回酒店取行李、吃午饭",
+              desc: "餐后出发前往浦东机场。"
             },
             {
-              time: "13:30 – 17:00", tag: "返程", color: "gold",
-              title: "前往浦东国际机场 → 17:00 海航 HU7724 飞深圳",
-              desc: "提前留足值机与安检时间（待购票，目标含税 ¥500–600）。",
-              metro: "🚇 8号线7站→人民广场换2号线→浦东国际机场 · 约 1 小时 50 分钟",
-              warn: "⚠️ 航班待购票"
+              time: "13:30", sub: "17:00 起飞", kind: "返程",
+              title: "浦东国际机场，海航 HU7724 飞深圳",
+              desc: "目标含税 500–600 元。",
+              transit: ln("l8", "8号线") + ' 7站 人民广场 <span class="sep-arrow">→</span> ' + ln("l2", "2号线") + ' 浦东国际机场 <span class="dur">约1小时50分</span>',
+              flag: "机票待购",
+              plain: "8号线7站→人民广场换2号线→浦东国际机场，约1小时50分"
             }
           ]
         }
       ];
     }
 
-    function setTab(tabId) {
-      state.activeTab = tabId;
+    function setTab(id) {
+      state.tab = id;
       saveState();
       renderTabs();
-      renderItinerary();
+      renderDays();
     }
 
-    function setDay5Choice(choice) {
-      state.day5Choice = choice;
+    function setD5(choice) {
+      state.d5 = choice;
       saveState();
-      renderItinerary();
-      showToast(choice === "yuyuan" ? "已切换：豫园 + 城隍庙" : "已切换：美罗城 + TPY中心");
+      renderDays();
+      showToast(choice === "yuyuan" ? "已切换至豫园、城隍庙" : "已切换至美罗城 + TPY 中心");
     }
 
     function toggleStamp(id) {
@@ -759,87 +859,85 @@
 
     function renderTabs() {
       var days = getDays();
-      var html = '<button type="button" class="tab ' + (state.activeTab === "all" ? "active" : "") + '" onclick="setTab(\'all\')">全部 5 天<small>完整总览</small></button>';
+      var html = '<button type="button" class="tab ' + (state.tab === "all" ? "active" : "") + '" onclick="setTab(\'all\')">全部</button>';
       for (var i = 0; i < days.length; i++) {
-        var d = days[i];
-        html += '<button type="button" class="tab ' + (state.activeTab === d.id ? "active" : "") + '" onclick="setTab(\'' + d.id + '\')">' +
-                d.tab + '<small>' + d.sub + '</small></button>';
+        html += '<button type="button" class="tab ' + (state.tab === days[i].id ? "active" : "") + '" onclick="setTab(\'' + days[i].id + '\')">' + days[i].tab + '</button>';
       }
-      document.getElementById("dayTabs").innerHTML = html;
+      document.getElementById("tabs").innerHTML = html;
     }
 
-    function renderItinerary() {
+    function renderDays() {
       var days = getDays();
-      var list = [];
-      for (var i = 0; i < days.length; i++) {
-        if (state.activeTab === "all" || state.activeTab === days[i].id) {
-          list.push(days[i]);
-        }
-      }
       var html = "";
-      for (var j = 0; j < list.length; j++) {
-        var d = list[j];
-        html += '<div class="day-block">' +
-                '<div class="day-header"><h3>' + d.title + '</h3><span class="day-date">' + d.date + '</span></div>';
+      for (var i = 0; i < days.length; i++) {
+        var d = days[i];
+        if (state.tab !== "all" && state.tab !== d.id) continue;
 
-        if (d.isDay5) {
-          html += '<div class="day5-switch">' +
-                  '<button type="button" class="opt-btn ' + (state.day5Choice === "yuyuan" ? "active" : "") + '" onclick="setDay5Choice(\'yuyuan\')">选项 A：豫园 + 城隍庙<small>约 35 分钟</small></button>' +
-                  '<button type="button" class="opt-btn ' + (state.day5Choice === "xujiahui" ? "active" : "") + '" onclick="setDay5Choice(\'xujiahui\')">选项 B：美罗城 + TPY 中心<small>约 45 分钟 · 补齐二次元全套</small></button>' +
+        html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '">' +
+                '<div class="day-head">' +
+                '<div class="day-head-left"><span class="day-idx">' + d.idx + '</span><h2>' + d.title + '</h2></div>' +
+                '<span class="day-meta">' + d.meta + '</span></div>';
+
+        if (d.isD5) {
+          html += '<div class="d5-bar">' +
+                  '<button type="button" class="opt ' + (state.d5 === "yuyuan" ? "active" : "") + '" onclick="setD5(\'yuyuan\')">豫园 + 城隍庙<small>8号线4站换10号线2站 · 约35分钟</small></button>' +
+                  '<button type="button" class="opt ' + (state.d5 === "xujiahui" ? "active" : "") + '" onclick="setD5(\'xujiahui\')">美罗城 + TPY 中心<small>8号线3站换4号线5站 · 约45分钟</small></button>' +
                   '</div>';
         }
 
-        html += '<div class="timeline">';
-        for (var k = 0; k < d.items.length; k++) {
-          var it = d.items[k];
-          var bCls = it.color === "gold" ? "gold" : it.color === "green" ? "green" : it.color === "orange" ? "orange" : it.color === "red" ? "red" : "cyan";
-          html += '<div class="t-item ' + it.color + '">' +
-                  '<div class="t-top"><span class="t-time">' + it.time + '</span><span class="badge ' + bCls + '">' + it.tag + '</span></div>' +
-                  '<div class="t-title">' + it.title + '</div>' +
-                  '<div class="t-desc">' + it.desc + '</div>' +
-                  (it.metro ? '<span class="metro-chip">' + it.metro + '</span>' : '') +
-                  (it.warn ? '<span class="warn-chip">' + it.warn + '</span>' : '') +
-                  '</div>';
+        for (var j = 0; j < d.rows.length; j++) {
+          var r = d.rows[j];
+          html += '<div class="row">' +
+                  '<div class="row-time">' + r.time + (r.sub ? '<span>' + r.sub + '</span>' : '') + '</div>' +
+                  '<div class="row-body">' +
+                  '<div class="row-top"><span class="row-title">' + r.title + '</span><span class="row-kind">' + r.kind + '</span></div>' +
+                  '<p class="row-desc">' + r.desc + '</p>' +
+                  (r.transit ? '<div class="transit">' + r.transit + '</div>' : '') +
+                  (r.flag ? '<span class="flag">' + r.flag + '</span>' : '') +
+                  '</div></div>';
         }
-        html += '</div></div>';
+        html += '</section>';
       }
-      document.getElementById("itineraryContent").innerHTML = html;
+      document.getElementById("days").innerHTML = html;
     }
 
     function renderStamps() {
       var done = 0;
       var html = "";
-      for (var i = 0; i < ACG_STAMPS.length; i++) {
-        var s = ACG_STAMPS[i];
-        var isDone = !!state.stamps[s.id];
-        if (isDone) done++;
-        html += '<button type="button" class="stamp-btn ' + (isDone ? "done" : "") + '" onclick="toggleStamp(\'' + s.id + '\')">' +
+      for (var i = 0; i < STAMPS.length; i++) {
+        var s = STAMPS[i];
+        var ok = !!state.stamps[s.id];
+        if (ok) done++;
+        html += '<button type="button" class="stamp ' + (ok ? "done" : "") + '" onclick="toggleStamp(\'' + s.id + '\')">' +
+                '<span class="box">' + (ok ? "✓" : "") + '</span>' +
                 '<div><strong>' + s.name + '</strong><span>' + s.sub + '</span></div>' +
-                '<span class="stamp-mark">' + (isDone ? "☑" : "☐") + '</span></button>';
+                '</button>';
       }
       document.getElementById("stampGrid").innerHTML = html;
-      document.getElementById("stampCount").innerHTML = done + " / " + ACG_STAMPS.length;
-      document.getElementById("stampBar").style.width = Math.round((done / ACG_STAMPS.length) * 100) + "%";
+      document.getElementById("stampCount").innerHTML = done + " / " + STAMPS.length;
+      document.getElementById("meterFill").style.width = Math.round((done / STAMPS.length) * 100) + "%";
     }
 
-    function formatDaysText(days) {
-      var lines = [];
+    function buildText(onlyCurrent) {
+      var days = getDays();
+      var out = [];
       for (var i = 0; i < days.length; i++) {
         var d = days[i];
-        lines.push("【" + d.title + "】");
-        for (var j = 0; j < d.items.length; j++) {
-          var it = d.items[j];
-          lines.push("- " + it.time + " | " + it.title + (it.metro ? " (" + it.metro.replace("🚇 ", "") + ")" : ""));
+        if (onlyCurrent && state.tab !== "all" && state.tab !== d.id) continue;
+        out.push(d.idx + " " + d.title + "（" + d.meta + "）");
+        for (var j = 0; j < d.rows.length; j++) {
+          var r = d.rows[j];
+          out.push("- " + r.time + " " + r.title + (r.plain ? "（" + r.plain + "）" : ""));
         }
-        lines.push("");
+        out.push("");
       }
-      return lines.join("\n");
+      return out.join("\n");
     }
 
     function doCopy(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          showToast("已复制到剪贴板");
+          showToast("已复制");
         }, function () {
           window.prompt("长按复制：", text);
         });
@@ -848,21 +946,11 @@
       }
     }
 
-    function copyCurrent() {
-      var days = getDays();
-      var list = [];
-      for (var i = 0; i < days.length; i++) {
-        if (state.activeTab === "all" || state.activeTab === days[i].id) list.push(days[i]);
-      }
-      doCopy(formatDaysText(list));
-    }
-
-    function copyAll() {
-      doCopy(formatDaysText(getDays()));
-    }
+    function copyCurrent() { doCopy(buildText(true)); }
+    function copyAll() { doCopy(buildText(false)); }
 
     renderTabs();
-    renderItinerary();
+    renderDays();
     renderStamps();
   </script>
 </body>
