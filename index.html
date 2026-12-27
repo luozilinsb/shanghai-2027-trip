@@ -37,7 +37,9 @@
 
     body {
       font-family: var(--sans);
-      background: var(--bg);
+      background:
+        radial-gradient(640px 260px at 88% -40px, rgba(240, 180, 41, 0.10), transparent 70%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
       letter-spacing: 0;
@@ -205,12 +207,12 @@
     }
     .tab:hover { color: var(--text); }
     .tab.active {
-      background: var(--surface-raised);
-      color: var(--text);
+      background: var(--accent-dim);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    /* Day Sheet — split-rail ledger */
+    /* Day Sheet — split-rail ledger with subtle Shanghai Metro day accent */
     .day-sheet {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -222,6 +224,17 @@
     .day-sheet.highlight {
       border-color: var(--accent-line);
     }
+    .day-sheet[data-day="d1"] .day-head { border-left: 3px solid #00a87e; }
+    .day-sheet[data-day="d2"] .day-head { border-left: 3px solid #f0b429; background: linear-gradient(90deg, rgba(240,180,41,0.06), transparent 45%); }
+    .day-sheet[data-day="d3"] .day-head { border-left: 3px solid #e4485c; }
+    .day-sheet[data-day="d4"] .day-head { border-left: 3px solid #29b6f6; }
+    .day-sheet[data-day="d5"] .day-head { border-left: 3px solid #bfa2e0; }
+
+    .day-sheet[data-day="d1"] .day-idx { color: #34d399; }
+    .day-sheet[data-day="d2"] .day-idx { color: #f0b429; }
+    .day-sheet[data-day="d3"] .day-idx { color: #fb7185; }
+    .day-sheet[data-day="d4"] .day-idx { color: #38bdf8; }
+    .day-sheet[data-day="d5"] .day-idx { color: #c4b5fd; }
     .day-head {
       padding: 15px 20px;
       border-bottom: 1px solid var(--line);
@@ -340,10 +353,19 @@
       color: var(--text);
     }
     .row-kind {
-      font-size: 11.5px;
-      color: var(--text-3);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 7px;
+      border-radius: 5px;
       flex-shrink: 0;
     }
+    .row-kind.k-gold { color: #f0b429; background: rgba(240, 180, 41, 0.12); }
+    .row-kind.k-blue { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .row-kind.k-green { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+    .row-kind.k-rose { color: #fb7185; background: rgba(251, 113, 133, 0.12); }
+    .row-kind.k-violet { color: #c4b5fd; background: rgba(196, 181, 253, 0.12); }
     .row-desc {
       margin-top: 4px;
       font-size: 13.5px;
@@ -786,6 +808,15 @@
       document.getElementById("tabs").innerHTML = html;
     }
 
+    function kindClass(k) {
+      if (k === "日场" || k === "夜场" || k === "抵达" || k === "返程") return "k-gold";
+      if (k === "快闪") return "k-rose";
+      if (k === "夜景" || k === "地铁" || k === "返场") return "k-blue";
+      if (k === "二次元") return "k-violet";
+      if (k === "打卡" || k === "景点" || k === "午饭" || k === "上午") return "k-green";
+      return "";
+    }
+
     function renderDays() {
       var days = getDays();
       var html = "";
@@ -793,7 +824,7 @@
         var d = days[i];
         if (state.tab !== "all" && state.tab !== d.id) continue;
 
-        html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '">' +
+        html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '" data-day="' + d.id + '">' +
                 '<div class="day-head">' +
                 '<div class="day-head-left"><span class="day-idx">' + d.idx + '</span><h2>' + d.title + '</h2></div>' +
                 '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div>';
@@ -810,7 +841,7 @@
           html += '<div class="row">' +
                   '<div class="row-time">' + r.time + (r.sub ? '<span>' + r.sub + '</span>' : '') + '</div>' +
                   '<div class="row-body">' +
-                  '<div class="row-top"><span class="row-title">' + r.title + '</span><span class="row-kind">' + r.kind + '</span></div>' +
+                  '<div class="row-top"><span class="row-title">' + r.title + '</span><span class="row-kind ' + kindClass(r.kind) + '">' + r.kind + '</span></div>' +
                   '<p class="row-desc">' + r.desc + '</p>' +
                   (r.transit ? '<div class="transit">' + r.transit + '</div>' : '') +
                   (r.flag ? '<span class="flag">' + r.flag + '</span>' : '') +
