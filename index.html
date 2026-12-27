@@ -8,21 +8,21 @@
   <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含日场/夜场与每日地铁换乘" />
   <title>上海五日游</title>
   <style>
-    /* Gemini-inspired deep obsidian -> velvety sapphire atmosphere */
+    /* Gemini-inspired deep obsidian -> unmistakable sapphire glow */
     :root {
-      --bg: #05060a;
-      --surface: rgba(20, 27, 48, 0.54);
-      --surface-raised: rgba(42, 60, 112, 0.46);
-      --line: rgba(168, 196, 255, 0.11);
-      --line-strong: rgba(186, 210, 255, 0.22);
-      --text: #f3f6ff;
-      --text-2: #a5b4d4;
-      --text-3: #6f81a8;
-      --accent: #7aa7ff;
-      --accent-dim: rgba(122, 167, 255, 0.16);
-      --accent-line: rgba(122, 167, 255, 0.40);
+      --bg: #04050a;
+      --surface: rgba(16, 24, 54, 0.42);
+      --surface-raised: rgba(46, 70, 138, 0.48);
+      --line: rgba(160, 192, 255, 0.16);
+      --line-strong: rgba(186, 212, 255, 0.28);
+      --text: #f5f7ff;
+      --text-2: #aebce0;
+      --text-3: #7c90bd;
+      --accent: #82aeff;
+      --accent-dim: rgba(100, 148, 255, 0.22);
+      --accent-line: rgba(130, 174, 255, 0.48);
       --danger: #fb7185;
-      --danger-dim: rgba(244, 63, 94, 0.14);
+      --danger-dim: rgba(244, 63, 94, 0.16);
       --ok: #34d399;
       --r-panel: 18px;
       --r-card: 11px;
@@ -32,18 +32,26 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: #05060a; }
+    html { scroll-behavior: smooth; background: #04050a; }
     button { font-family: inherit; touch-action: manipulation; }
+
+    /* Dedicated fixed backdrop layer (works reliably on iOS Safari & WeChat) */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 58% at 50% 108%, rgba(52, 86, 196, 0.85) 0%, rgba(30, 52, 128, 0.56) 38%, rgba(12, 22, 58, 0.22) 66%, transparent 86%),
+        radial-gradient(75% 42% at 10% 72%, rgba(56, 88, 190, 0.36) 0%, transparent 72%),
+        radial-gradient(65% 38% at 92% 18%, rgba(62, 98, 210, 0.34) 0%, transparent 70%),
+        linear-gradient(180deg, #04050a 0%, #070d22 44%, #101e4d 78%, #1e357d 100%);
+    }
 
     body {
       font-family: var(--sans);
       min-height: 100vh;
-      background:
-        radial-gradient(95% 42% at 50% 100%, rgba(42, 72, 158, 0.58) 0%, rgba(20, 34, 82, 0.36) 42%, transparent 78%),
-        radial-gradient(60% 28% at 15% 65%, rgba(56, 86, 178, 0.22) 0%, transparent 70%),
-        radial-gradient(55% 26% at 88% 8%, rgba(48, 82, 168, 0.24) 0%, transparent 72%),
-        linear-gradient(180deg, #040508 0%, #070b18 52%, #13224d 100%);
-      background-attachment: fixed;
+      background: transparent;
       color: var(--text);
       line-height: 1.6;
       letter-spacing: 0;
@@ -503,6 +511,7 @@
   </style>
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
   <div class="wrap">
     <header class="top">
       <div>
