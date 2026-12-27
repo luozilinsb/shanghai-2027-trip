@@ -2,7 +2,10 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:title" content="上海《明日方舟：终末地》五日行程" />
+  <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含日场/夜场与二次元打卡清单" />
   <title>上海五日行程 · 2027年1月</title>
   <style>
     /* Redesigned following heydamir/unslop (CC BY 4.0) 9-pass & CJK rules */
@@ -42,7 +45,8 @@
       letter-spacing: 0;
       line-break: strict;
       -webkit-font-smoothing: antialiased;
-      padding: 28px 16px 72px;
+      -webkit-text-size-adjust: 100%;
+      padding: 28px 16px calc(72px + env(safe-area-inset-bottom));
     }
 
     .wrap {
