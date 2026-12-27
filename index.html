@@ -8,38 +8,42 @@
   <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含日场/夜场与每日地铁换乘" />
   <title>上海五日游</title>
   <style>
-    /* Polished with tinydesign-wq/chris-skills (de-ai-ui) + heydamir/unslop */
+    /* Gemini-inspired deep obsidian -> velvety sapphire atmosphere */
     :root {
-      --bg: #0c0c0e;
-      --surface: #151517;
-      --surface-raised: #1e1e21;
-      --line: rgba(255, 255, 255, 0.06);
-      --line-strong: rgba(255, 255, 255, 0.12);
-      --text: #fafafa;
-      --text-2: #a1a1aa;
-      --text-3: #71717a;
-      --accent: #f0b429;
-      --accent-dim: rgba(240, 180, 41, 0.11);
-      --accent-line: rgba(240, 180, 41, 0.30);
+      --bg: #05060a;
+      --surface: rgba(20, 27, 48, 0.54);
+      --surface-raised: rgba(42, 60, 112, 0.46);
+      --line: rgba(168, 196, 255, 0.11);
+      --line-strong: rgba(186, 210, 255, 0.22);
+      --text: #f3f6ff;
+      --text-2: #a5b4d4;
+      --text-3: #6f81a8;
+      --accent: #7aa7ff;
+      --accent-dim: rgba(122, 167, 255, 0.16);
+      --accent-line: rgba(122, 167, 255, 0.40);
       --danger: #fb7185;
-      --danger-dim: rgba(244, 63, 94, 0.12);
+      --danger-dim: rgba(244, 63, 94, 0.14);
       --ok: #34d399;
-      --r-panel: 16px;
-      --r-card: 10px;
+      --r-panel: 18px;
+      --r-card: 11px;
       --r-sm: 6px;
       --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "MiSans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: #05060a; }
     button { font-family: inherit; touch-action: manipulation; }
 
     body {
       font-family: var(--sans);
+      min-height: 100vh;
       background:
-        radial-gradient(640px 260px at 88% -40px, rgba(240, 180, 41, 0.10), transparent 70%),
-        var(--bg);
+        radial-gradient(95% 42% at 50% 100%, rgba(42, 72, 158, 0.58) 0%, rgba(20, 34, 82, 0.36) 42%, transparent 78%),
+        radial-gradient(60% 28% at 15% 65%, rgba(56, 86, 178, 0.22) 0%, transparent 70%),
+        radial-gradient(55% 26% at 88% 8%, rgba(48, 82, 168, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #040508 0%, #070b18 52%, #13224d 100%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
       letter-spacing: 0;
@@ -113,6 +117,8 @@
     /* Flights & Hotel Ledger */
     .ledger {
       background: var(--surface);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--line);
       border-radius: var(--r-panel);
       display: grid;
@@ -167,9 +173,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(12, 12, 14, 0.86);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 24, 0.68);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       padding: 12px 0;
       margin-bottom: 16px;
       border-bottom: 1px solid var(--line);
@@ -181,7 +187,8 @@
     .tabs {
       display: flex;
       gap: 4px;
-      background: var(--surface);
+      background: rgba(24, 34, 64, 0.56);
+      border: 1px solid var(--line);
       padding: 4px;
       border-radius: 999px;
       overflow-x: auto;
@@ -212,9 +219,11 @@
       font-weight: 700;
     }
 
-    /* Day Sheet — split-rail ledger with subtle Shanghai Metro day accent */
+    /* Day Sheet — frosted sapphire glass ledger (photos removed, ready to swap in later) */
     .day-sheet {
       background: var(--surface);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--line);
       border-radius: var(--r-panel);
       margin-bottom: 16px;
@@ -224,43 +233,20 @@
     .day-sheet.highlight {
       border-color: var(--accent-line);
     }
-    .day-sheet[data-day="d1"] .day-banner { border-left: 3px solid #00a87e; }
-    .day-sheet[data-day="d2"] .day-banner { border-left: 3px solid #f0b429; }
-    .day-sheet[data-day="d3"] .day-banner { border-left: 3px solid #e4485c; }
-    .day-sheet[data-day="d4"] .day-banner { border-left: 3px solid #29b6f6; }
-    .day-sheet[data-day="d5"] .day-banner { border-left: 3px solid #bfa2e0; }
+    .day-sheet[data-day="d1"] .day-head { border-left: 3px solid #34d399; }
+    .day-sheet[data-day="d2"] .day-head { border-left: 3px solid #7aa7ff; background: linear-gradient(90deg, rgba(122,167,255,0.12), transparent 55%); }
+    .day-sheet[data-day="d3"] .day-head { border-left: 3px solid #fb7185; }
+    .day-sheet[data-day="d4"] .day-head { border-left: 3px solid #38bdf8; }
+    .day-sheet[data-day="d5"] .day-head { border-left: 3px solid #c4b5fd; }
 
     .day-sheet[data-day="d1"] .day-idx { color: #34d399; }
-    .day-sheet[data-day="d2"] .day-idx { color: #f0b429; }
+    .day-sheet[data-day="d2"] .day-idx { color: #7aa7ff; }
     .day-sheet[data-day="d3"] .day-idx { color: #fb7185; }
     .day-sheet[data-day="d4"] .day-idx { color: #38bdf8; }
     .day-sheet[data-day="d5"] .day-idx { color: #c4b5fd; }
-    .day-banner {
-      position: relative;
-      height: 152px;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: flex-end;
-      border-bottom: 1px solid var(--line);
-    }
-    .day-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(12, 12, 14, 0.14) 0%,
-        rgba(12, 12, 14, 0.42) 52%,
-        rgba(21, 21, 23, 0.96) 100%
-      );
-      pointer-events: none;
-    }
     .day-head {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      padding: 16px 20px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -332,7 +318,7 @@
       color: var(--text-3);
       font-weight: 400;
     }
-    .opt.active small { color: #e2c574; }
+    .opt.active small { color: #b6ccff; }
 
     /* Rows */
     .row {
@@ -447,6 +433,8 @@
     .section-head span { font-size: 12px; color: var(--text-3); }
     .panel {
       background: var(--surface);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--line);
       border-radius: var(--r-panel);
       overflow: hidden;
@@ -500,8 +488,7 @@
       .row { grid-template-columns: 74px 1fr; }
       .row-time { padding: 14px 11px 14px 12px; font-size: 12px; }
       .row-body { padding: 13px 14px; }
-      .day-banner { height: 128px; }
-      .day-head { padding: 13px 14px; }
+      .day-head { padding: 14px; }
       .d5-bar { padding: 10px 14px 0; }
       .notes { grid-template-columns: 1fr; }
       .note-cell:nth-child(odd) { border-right: none; }
@@ -849,10 +836,9 @@
         if (state.tab !== "all" && state.tab !== d.id) continue;
 
         html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '" data-day="' + d.id + '">' +
-                '<div class="day-banner" style="background-image:url(\'assets/' + d.id + '.jpg\')">' +
                 '<div class="day-head">' +
                 '<div class="day-head-left"><span class="day-idx">' + d.idx + '</span><h2>' + d.title + '</h2></div>' +
-                '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div></div>';
+                '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div>';
 
         if (d.isD5) {
           html += '<div class="d5-bar">' +
