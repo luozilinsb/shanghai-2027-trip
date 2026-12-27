@@ -163,10 +163,7 @@
     }
     .nav-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
     .tabs {
       display: flex;
@@ -177,16 +174,19 @@
       border-radius: var(--r-card);
       overflow-x: auto;
       scrollbar-width: none;
+      width: 100%;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
+      flex: 1;
       flex-shrink: 0;
+      text-align: center;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-2);
       font-size: 13px;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: var(--r-sm);
       cursor: pointer;
       font-variant-numeric: tabular-nums;
@@ -199,31 +199,6 @@
       color: var(--text);
       font-weight: 700;
     }
-    .copy-links { display: flex; gap: 6px; }
-    .btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text-2);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 7px 11px;
-      border-radius: var(--r-sm);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.16s, color 0.16s, background 0.16s;
-    }
-    .btn:hover {
-      border-color: var(--line-strong);
-      color: var(--text);
-      background: var(--surface-raised);
-    }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #111317;
-      font-weight: 700;
-    }
-    .btn.primary:hover { filter: brightness(1.06); }
 
     /* Day Sheet — split-rail ledger */
     .day-sheet {
@@ -518,10 +493,6 @@
     <div class="sticky-wrap">
       <div class="nav-row">
         <div class="tabs" id="tabs"></div>
-        <div class="copy-links">
-          <button type="button" class="btn primary" onclick="copyCurrent()">复制当前</button>
-          <button type="button" class="btn" onclick="copyAll()">复制全部</button>
-        </div>
       </div>
     </div>
 
@@ -839,37 +810,6 @@
       }
       document.getElementById("days").innerHTML = html;
     }
-
-    function buildText(onlyCurrent) {
-      var days = getDays();
-      var out = [];
-      for (var i = 0; i < days.length; i++) {
-        var d = days[i];
-        if (onlyCurrent && state.tab !== "all" && state.tab !== d.id) continue;
-        out.push(d.idx + " " + d.title + "（" + d.meta + " · " + d.metroSum + "）");
-        for (var j = 0; j < d.rows.length; j++) {
-          var r = d.rows[j];
-          out.push("- " + r.time + " " + r.title + (r.plain ? "（" + r.plain + "）" : ""));
-        }
-        out.push("");
-      }
-      return out.join("\n");
-    }
-
-    function doCopy(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showToast("已复制");
-        }, function () {
-          window.prompt("长按复制：", text);
-        });
-      } else {
-        window.prompt("长按复制：", text);
-      }
-    }
-
-    function copyCurrent() { doCopy(buildText(true)); }
-    function copyAll() { doCopy(buildText(false)); }
 
     renderTabs();
     renderDays();
