@@ -414,6 +414,7 @@
     .l1 { background: #e4002b; }
     .l2 { background: #8cc220; color: #151f00; }
     .l4 { background: #5f259f; }
+    .l7 { background: #ff6900; }
     .l8 { background: #009fe3; }
     .l10 { background: #bfa2e0; color: #24133a; }
     .l12 { background: #007b5f; }
@@ -636,10 +637,10 @@
       var d5Morning = state.d5 === "yuyuan"
         ? {
             time: "上午", sub: "二选一 A", kind: "景点",
-            title: "豫园、城隍庙",
-            desc: "逛古典园林与老街。",
-            transit: ln("l8", "8号线") + ' 4站 <span class="sep-arrow">→</span> ' + ln("l10", "10号线") + ' 2站 <span class="dur">约35分钟</span>',
-            plain: "8号线4站换10号线2站，约35分钟"
+            title: "静安寺",
+            desc: "逛金顶古寺与周边商圈（静安公园、久光百货）。",
+            transit: ln("l8", "8号线") + ' 1站 耀华路 <span class="sep-arrow">→</span> ' + ln("l7", "7号线") + ' 7站 静安寺 <span class="dur">约35分钟</span>',
+            plain: "8号线1站→耀华路换7号线7站→静安寺，约35分钟"
           }
         : {
             time: "上午", sub: "二选一 B", kind: "二次元",
@@ -817,7 +818,7 @@
       state.d5 = choice;
       saveState();
       renderDays();
-      showToast(choice === "yuyuan" ? "已切换至豫园、城隍庙" : "已切换至美罗城 + TPY 中心");
+      showToast(choice === "yuyuan" ? "已切换至静安寺" : "已切换至美罗城 + TPY 中心");
     }
 
     function renderTabs() {
@@ -852,7 +853,7 @@
 
         if (d.isD5) {
           html += '<div class="d5-bar">' +
-                  '<button type="button" class="opt ' + (state.d5 === "yuyuan" ? "active" : "") + '" onclick="setD5(\'yuyuan\')">豫园 + 城隍庙<small>8号线4站换10号线2站 · 约35分钟</small></button>' +
+                  '<button type="button" class="opt ' + (state.d5 === "yuyuan" ? "active" : "") + '" onclick="setD5(\'yuyuan\')">静安寺<small>8号线1站换7号线7站 · 约35分钟</small></button>' +
                   '<button type="button" class="opt ' + (state.d5 === "xujiahui" ? "active" : "") + '" onclick="setD5(\'xujiahui\')">美罗城 + TPY 中心<small>8号线3站换4号线5站 · 约45分钟</small></button>' +
                   '</div>';
         }
