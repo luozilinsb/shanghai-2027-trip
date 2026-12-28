@@ -6,6 +6,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta property="og:title" content="上海五日游" />
   <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含终末地日场、CBA 与每日地铁换乘" />
+  <meta property="og:image" content="https://luozilinsb.github.io/shanghai-2027-trip/assets/hero-bund.jpg" />
   <title>上海五日游</title>
   <style>
     /* Gemini-inspired deep obsidian -> unmistakable sapphire glow */
@@ -73,16 +74,33 @@
       font-feature-settings: "tnum" 1, "lnum" 1;
     }
 
-    /* Header */
+    /* Header — real Lujiazui night skyline hero */
     .top {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 16px;
       align-items: end;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
+      min-height: clamp(185px, 28vw, 245px);
+      padding: 20px 22px 18px;
+      border-radius: var(--r-panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: #04050a url("assets/hero-bund.jpg") center 46% / cover no-repeat;
+      box-shadow: 0 12px 32px rgba(2, 6, 22, 0.36);
       margin-bottom: 16px;
-      animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .top::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 7, 18, 0.10) 0%, rgba(5, 9, 24, 0.38) 54%, rgba(6, 11, 30, 0.88) 100%);
+      pointer-events: none;
+    }
+    .top > * {
+      position: relative;
+      z-index: 1;
     }
     .title {
       font-size: clamp(24px, 4.4vw, 32px);
@@ -90,11 +108,13 @@
       letter-spacing: -0.02em;
       line-height: 1.2;
       text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(2, 5, 16, 0.78);
     }
     .meta-line {
-      margin-top: 8px;
-      font-size: 13.5px;
-      color: var(--text-2);
+      margin-top: 6px;
+      font-size: 13px;
+      color: #d6e0f5;
+      text-shadow: 0 1px 10px rgba(2, 5, 16, 0.82);
     }
     .countdown {
       text-align: right;
@@ -107,21 +127,23 @@
       font-size: 32px;
       font-weight: 700;
       line-height: 1.05;
-      color: var(--accent);
+      color: #9dc2ff;
       letter-spacing: -0.03em;
+      text-shadow: 0 2px 14px rgba(2, 5, 16, 0.78);
     }
     .countdown strong em {
       font-style: normal;
       font-size: 16px;
       font-weight: 500;
-      opacity: 0.55;
+      opacity: 0.72;
       margin-left: 3px;
     }
     .countdown span {
       display: block;
       margin-top: 4px;
       font-size: 12px;
-      color: var(--text-3);
+      color: #c2d0ee;
+      text-shadow: 0 1px 8px rgba(2, 5, 16, 0.82);
     }
 
     /* Flights & Hotel Ledger */
@@ -531,7 +553,8 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 20px 12px calc(52px + env(safe-area-inset-bottom)); }
+      body { padding: 14px 12px calc(52px + env(safe-area-inset-bottom)); }
+      .top { min-height: 190px; padding: 16px 16px 14px; }
       .ledger { grid-template-columns: 1fr; }
       .ledger-cell + .ledger-cell { border-left: none; border-top: 1px solid var(--line); }
       .row { grid-template-columns: 74px 1fr; }
