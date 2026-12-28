@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <meta property="og:title" content="上海五日游" />
-  <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含日场/夜场与每日地铁换乘" />
+  <meta property="og:description" content="2027年1月2日–6日 · 全程地铁不打车 · 含终末地日场、CBA 与每日地铁换乘" />
   <title>上海五日游</title>
   <style>
     /* Gemini-inspired deep obsidian -> unmistakable sapphire glow */
@@ -417,6 +417,7 @@
     .l7 { background: #ff6900; }
     .l8 { background: #009fe3; }
     .l10 { background: #bfa2e0; color: #24133a; }
+    .l11 { background: #822433; }
     .l12 { background: #007b5f; }
     .sep-arrow { color: var(--text-3); font-size: 11px; }
     .dur { color: var(--text); font-weight: 500; }
@@ -564,8 +565,8 @@
           北外滩来福士咖喱狗快闪为最后一天，放完行李直接前往。
         </div>
         <div class="note-cell">
-          <strong>1月3日末班车</strong>
-          记录为 23:10；周日常态末班约 22:55，当天用 Metro大都会 复核是否延时。
+          <strong>1月3日赛后返程</strong>
+          CBA 预计 21:30 左右结束，从上海体育馆乘 4 号线转 8 号线回酒店，当天用 Metro大都会 复核末班。
         </div>
         <div class="note-cell">
           <strong>1月6日浦东返程</strong>
@@ -686,7 +687,7 @@
           ]
         },
         {
-          id: "d2", tab: "1/3", idx: "D2", title: "终末地演出日", meta: "1月3日 · 周日", metroSum: "地铁合计 ~100 分", highlight: true,
+          id: "d2", tab: "1/3", idx: "D2", title: "终末地日场与 CBA", meta: "1月3日 · 周日", metroSum: "地铁合计 ~100 分", highlight: true,
           rows: [
             {
               time: "10:40", sub: "出发", kind: "上午",
@@ -708,19 +709,19 @@
               plain: "8号线4站到东方体育中心，约25分钟"
             },
             {
-              time: "17:50", sub: "18:30 入场", kind: "返场",
-              title: "返回中华艺术宫",
-              desc: "预留入场检票时间。",
-              transit: ln("l8", "8号线") + ' 4站 回中华艺术宫 <span class="dur">约25分钟</span>',
-              plain: "8号线4站回中华艺术宫，约25分钟"
+              time: "18:10", sub: "19:35 开球", kind: "地铁",
+              title: "前往上海体育馆（万体馆）",
+              desc: "夜场演出已退票；直达上海游泳馆站步行至场馆，预留安检入场。",
+              transit: ln("l11", "11号线") + ' 4站 上海游泳馆 <span class="dur">约20分钟</span>',
+              plain: "11号线4站到上海游泳馆，步行至上海体育馆，约20分钟"
             },
             {
-              time: "19:30", sub: "至 21:30", kind: "夜场",
-              title: "夜场演出（自己），结束后回酒店",
-              desc: "乘 8 号线直接返回成山路。",
-              transit: ln("l8", "8号线") + ' 2站 回酒店 <span class="dur">约25分钟</span>',
-              flag: "末班 23:10（周日请用大都会核对 22:55 常态时间）",
-              plain: "8号线2站回酒店，约25分钟"
+              time: "19:35", sub: "预计 21:30 结束", kind: "CBA",
+              title: "CBA 常规赛：上海久事 vs 广州",
+              desc: "主场上海体育馆（徐汇区漕溪北路 1111 号），赛后回成山路。",
+              transit: ln("l4", "4号线") + ' 5站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 3站 回酒店 <span class="dur">约30分钟</span>',
+              flag: "请用 Metro大都会 复核赛后末班时间",
+              plain: "4号线5站→西藏南路换8号线3站回酒店，约30分钟"
             }
           ]
         },
@@ -831,7 +832,7 @@
     }
 
     function kindClass(k) {
-      if (k === "日场" || k === "夜场" || k === "抵达" || k === "返程") return "k-gold";
+      if (k === "日场" || k === "夜场" || k === "CBA" || k === "抵达" || k === "返程") return "k-gold";
       if (k === "快闪") return "k-rose";
       if (k === "夜景" || k === "地铁" || k === "返场") return "k-blue";
       if (k === "二次元") return "k-violet";
