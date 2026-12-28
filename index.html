@@ -628,13 +628,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: calc(72px + env(safe-area-inset-top));
-      opacity: 0;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .splash.bp-active .bp-stage {
-      opacity: 1;
     }
     #flightCanvas {
       position: absolute;
@@ -643,33 +638,19 @@
       height: 100%;
       display: block;
       z-index: 1;
-      transition: filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
     }
-    .splash.bp-active #flightCanvas {
-      filter: blur(8px) brightness(0.42);
-      opacity: 0.78;
-      transform: scale(1.03);
-    }
-    .f-hud-top, .f-hud-bot {
+    .f-hud-top { display: none; }
+    .f-hud-bot {
       position: absolute;
       left: 18px;
       right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       z-index: 2;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       gap: 8px;
       pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-    .f-hud-top { top: calc(18px + env(safe-area-inset-top)); }
-    .f-hud-bot {
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      align-items: flex-end;
-    }
-    .splash.bp-active .f-hud-top,
-    .splash.bp-active .f-hud-bot {
-      opacity: 0;
     }
     .f-pill {
       display: inline-flex;
@@ -726,26 +707,21 @@
     .bp-card {
       position: relative;
       width: 100%;
-      max-width: 344px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(24, 38, 84, 0.78) 0%, rgba(12, 20, 48, 0.82) 100%);
-      -webkit-backdrop-filter: blur(24px);
-      backdrop-filter: blur(24px);
-      border: 1px solid rgba(180, 210, 255, 0.26);
+      max-width: 356px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(18, 30, 68, 0.70) 0%, rgba(9, 16, 40, 0.74) 100%);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(180, 210, 255, 0.24);
       box-shadow:
-        inset 0 1px 0 rgba(228, 240, 255, 0.24),
-        inset 0 -1px 0 rgba(90, 130, 220, 0.14),
-        0 32px 72px rgba(0, 0, 0, 0.62),
-        0 0 42px rgba(62, 110, 240, 0.16);
+        inset 0 1px 0 rgba(228, 240, 255, 0.22),
+        0 18px 46px rgba(0, 0, 0, 0.50);
       color: var(--text);
       overflow: hidden;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       will-change: transform, opacity;
-      opacity: 0;
-    }
-    .splash.bp-active .bp-card {
-      animation: bpIn3D 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: bpIn3D 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .bp-card::after {
       content: "";
@@ -757,16 +733,13 @@
       background: linear-gradient(90deg, transparent 0%, rgba(205, 226, 255, 0.08) 38%, rgba(235, 244, 255, 0.22) 50%, rgba(205, 226, 255, 0.06) 62%, transparent 100%);
       transform: skewX(-22deg) translateX(0);
       pointer-events: none;
-      opacity: 0;
-    }
-    .splash.bp-active .bp-card::after {
-      animation: bpSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+      animation: bpSheen 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
     }
     .splash.hide .bp-card {
       animation: bpLift3D 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .bp-main {
-      padding: 18px 22px 20px;
+      padding: 13px 18px 14px;
     }
     .bp-top {
       display: flex;
@@ -776,7 +749,7 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       color: #8ba4d6;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .bp-badge {
       display: inline-flex;
@@ -841,9 +814,7 @@
       background: linear-gradient(90deg, rgba(130, 174, 255, 0.12), rgba(157, 194, 255, 0.92));
       transform-origin: left center;
       transform: scaleX(0);
-    }
-    .splash.bp-active .bp-trail {
-      animation: bpTrail 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      animation: bpTrail 2.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
     }
     .bp-plane {
       position: absolute;
@@ -855,9 +826,7 @@
       color: #cfe0ff;
       filter: drop-shadow(0 0 6px rgba(130, 174, 255, 0.72));
       opacity: 0;
-    }
-    .splash.bp-active .bp-plane {
-      animation: bpPlane 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      animation: bpPlane 2.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
     }
     .bp-perf {
       position: relative;
@@ -881,7 +850,7 @@
     .bp-stub {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 13px 22px 15px;
+      padding: 10px 18px 11px;
       background: rgba(8, 14, 34, 0.34);
     }
     .bp-f-k {
@@ -903,11 +872,7 @@
     .bp-f.center { text-align: center; }
     .bp-f.right { text-align: right; }
     .bp-hint {
-      margin-top: 16px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: rgba(162, 184, 224, 0.56);
-      animation: bpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+      display: none;
     }
     .splash.hide .bp-hint { opacity: 0; transition: opacity 0.2s; }
 
@@ -1433,14 +1398,14 @@
           if (spDone) return;
           spDone = true;
           if (rafId && window.cancelAnimationFrame) window.cancelAnimationFrame(rafId);
-          sp.className = "splash bp-active hide";
+          sp.className = "splash hide";
           setTimeout(function () {
             if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
           }, 660);
         }
 
         var MAP_DUR = 3600;
-        var BP_HOLD = 2100;
+        var HOLD_AFTER = 700;
         var startTs = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
         function tick(now) {
           var tNow = typeof now === "number" ? now : Date.now();
@@ -1450,13 +1415,12 @@
             if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(tick);
             else setTimeout(function () { tick(Date.now()); }, 16);
           } else {
-            sp.className = "splash bp-active";
-            setTimeout(closeSplash, BP_HOLD);
+            setTimeout(closeSplash, HOLD_AFTER);
           }
         }
         if (window.addEventListener) window.addEventListener("resize", resizeMap);
         if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(tick);
-        else { drawFrame(1); sp.className = "splash bp-active"; setTimeout(closeSplash, BP_HOLD); }
+        else { drawFrame(1); setTimeout(closeSplash, HOLD_AFTER); }
       }
 
       var target = new Date("2027-01-02T11:00:00+08:00");
