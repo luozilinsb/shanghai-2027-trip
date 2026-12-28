@@ -613,7 +613,6 @@
         radial-gradient(60% 42% at 50% 48%, rgba(62, 108, 235, 0.26) 0%, rgba(22, 42, 110, 0.14) 48%, transparent 78%),
         radial-gradient(110% 56% at 50% 106%, rgba(52, 86, 196, 0.42) 0%, rgba(24, 44, 112, 0.24) 42%, transparent 78%),
         linear-gradient(180deg, #04050a 0%, #070d22 52%, #0e1a42 100%);
-      cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
     .splash.hide {
@@ -834,7 +833,7 @@
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
-  <div class="splash" id="splash" role="button" aria-label="跳过开场动画">
+  <div class="splash" id="splash" aria-hidden="true">
     <div class="bp-card">
       <div class="bp-main">
         <div class="bp-top">
@@ -875,7 +874,7 @@
         </div>
       </div>
     </div>
-    <span class="bp-hint">上海五日游 · 轻点跳过</span>
+    <span class="bp-hint">上海五日游</span>
   </div>
   <div class="wrap">
     <header class="top">
@@ -958,7 +957,6 @@
             if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
           }, 640);
         };
-        sp.onclick = closeSplash;
         setTimeout(closeSplash, 1800);
       }
 
