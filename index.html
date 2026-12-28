@@ -597,7 +597,7 @@
       .splash { display: none !important; }
     }
 
-    /* Boarding-Pass Opening Splash */
+    /* Boarding-Pass Opening Splash — Pure CSS 3D glass card */
     .splash {
       position: fixed;
       inset: 0;
@@ -607,7 +607,10 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
       background:
+        radial-gradient(60% 42% at 50% 48%, rgba(62, 108, 235, 0.26) 0%, rgba(22, 42, 110, 0.14) 48%, transparent 78%),
         radial-gradient(110% 56% at 50% 106%, rgba(52, 86, 196, 0.42) 0%, rgba(24, 44, 112, 0.24) 42%, transparent 78%),
         linear-gradient(180deg, #04050a 0%, #070d22 52%, #0e1a42 100%);
       cursor: pointer;
@@ -615,26 +618,43 @@
     }
     .splash.hide {
       pointer-events: none;
-      animation: splashOut 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: splashOut 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .bp-card {
       position: relative;
       width: 100%;
       max-width: 344px;
       border-radius: 18px;
-      background: rgba(16, 26, 58, 0.72);
-      -webkit-backdrop-filter: blur(22px);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(165, 198, 255, 0.22);
+      background: linear-gradient(145deg, rgba(24, 38, 84, 0.78) 0%, rgba(12, 20, 48, 0.80) 100%);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(180, 210, 255, 0.26);
       box-shadow:
-        inset 0 1px 0 rgba(215, 232, 255, 0.16),
-        0 24px 60px rgba(0, 0, 0, 0.52);
+        inset 0 1px 0 rgba(228, 240, 255, 0.24),
+        inset 0 -1px 0 rgba(90, 130, 220, 0.14),
+        0 32px 72px rgba(0, 0, 0, 0.62),
+        0 0 42px rgba(62, 110, 240, 0.16);
       color: var(--text);
       overflow: hidden;
-      animation: bpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      will-change: transform, opacity;
+      animation: bpIn3D 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .bp-card::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -65%;
+      width: 52%;
+      background: linear-gradient(90deg, transparent 0%, rgba(205, 226, 255, 0.08) 38%, rgba(235, 244, 255, 0.22) 50%, rgba(205, 226, 255, 0.06) 62%, transparent 100%);
+      transform: skewX(-22deg) translateX(0);
+      pointer-events: none;
+      animation: bpSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
     }
     .splash.hide .bp-card {
-      animation: bpLift 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: bpLift3D 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .bp-main {
       padding: 18px 22px 20px;
@@ -782,6 +802,16 @@
       from { opacity: 0; transform: translateY(14px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes bpIn3D {
+      0% { opacity: 0; transform: rotateX(22deg) rotateY(-14deg) translateY(30px) scale(0.90); }
+      55% { opacity: 1; transform: rotateX(-3deg) rotateY(4deg) translateY(-2px) scale(1.005); }
+      100% { opacity: 1; transform: rotateX(0deg) rotateY(0deg) translateY(0) scale(1); }
+    }
+    @keyframes bpSheen {
+      0% { transform: skewX(-22deg) translateX(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: skewX(-22deg) translateX(460%); opacity: 0; }
+    }
     @keyframes bpTrail {
       0% { transform: scaleX(0); opacity: 0.4; }
       15% { opacity: 1; }
@@ -792,9 +822,9 @@
       14% { opacity: 1; }
       100% { left: calc(100% - 18px); opacity: 1; }
     }
-    @keyframes bpLift {
-      from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(-22px) scale(0.975); }
+    @keyframes bpLift3D {
+      0% { opacity: 1; transform: rotateX(0deg) rotateY(0deg) translateY(0) scale(1); }
+      100% { opacity: 0; transform: rotateX(28deg) rotateY(6deg) translateY(-42px) scale(0.93); }
     }
     @keyframes splashOut {
       0% { opacity: 1; }
@@ -926,10 +956,10 @@
           sp.className = "splash hide";
           setTimeout(function () {
             if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-          }, 560);
+          }, 640);
         };
         sp.onclick = closeSplash;
-        setTimeout(closeSplash, 1650);
+        setTimeout(closeSplash, 1800);
       }
 
       var target = new Date("2027-01-02T11:00:00+08:00");
