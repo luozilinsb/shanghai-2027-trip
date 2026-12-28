@@ -594,11 +594,259 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
+      .splash { display: none !important; }
+    }
+
+    /* Boarding-Pass Opening Splash */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(110% 56% at 50% 106%, rgba(52, 86, 196, 0.42) 0%, rgba(24, 44, 112, 0.24) 42%, transparent 78%),
+        linear-gradient(180deg, #04050a 0%, #070d22 52%, #0e1a42 100%);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .splash.hide {
+      pointer-events: none;
+      animation: splashOut 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bp-card {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      border-radius: 18px;
+      background: rgba(16, 26, 58, 0.72);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(165, 198, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(215, 232, 255, 0.16),
+        0 24px 60px rgba(0, 0, 0, 0.52);
+      color: var(--text);
+      overflow: hidden;
+      animation: bpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .splash.hide .bp-card {
+      animation: bpLift 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bp-main {
+      padding: 18px 22px 20px;
+    }
+    .bp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #8ba4d6;
+      margin-bottom: 18px;
+    }
+    .bp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #b8ccf2;
+      font-weight: 600;
+    }
+    .bp-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #82aeff;
+      box-shadow: 0 0 8px rgba(130, 174, 255, 0.8);
+    }
+    .bp-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bp-ap {
+      min-width: 64px;
+    }
+    .bp-ap.right { text-align: right; }
+    .bp-code {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-ap.right .bp-code { color: #9dc2ff; }
+    .bp-city {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+    .bp-track {
+      position: relative;
+      flex: 1;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      margin: 0 4px;
+    }
+    .bp-dash {
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed rgba(160, 192, 255, 0.34);
+    }
+    .bp-trail {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      height: 1.5px;
+      width: 100%;
+      margin-top: -0.75px;
+      background: linear-gradient(90deg, rgba(130, 174, 255, 0.12), rgba(157, 194, 255, 0.92));
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: bpTrail 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .bp-plane {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      margin-top: -9px;
+      color: #cfe0ff;
+      filter: drop-shadow(0 0 6px rgba(130, 174, 255, 0.72));
+      opacity: 0;
+      animation: bpPlane 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .bp-perf {
+      position: relative;
+      height: 1px;
+      margin: 0 14px;
+      border-top: 1px dashed rgba(160, 192, 255, 0.22);
+    }
+    .bp-perf::before,
+    .bp-perf::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #070d22;
+      border: 1px solid rgba(165, 198, 255, 0.18);
+    }
+    .bp-perf::before { left: -24px; }
+    .bp-perf::after { right: -24px; }
+    .bp-stub {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 13px 22px 15px;
+      background: rgba(8, 14, 34, 0.34);
+    }
+    .bp-f-k {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-3);
+    }
+    .bp-f-v {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-f.center { text-align: center; }
+    .bp-f.right { text-align: right; }
+    .bp-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(162, 184, 224, 0.56);
+      animation: bpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+    .splash.hide .bp-hint { opacity: 0; transition: opacity 0.2s; }
+
+    @keyframes bpIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bpTrail {
+      0% { transform: scaleX(0); opacity: 0.4; }
+      15% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes bpPlane {
+      0% { left: 0; opacity: 0; }
+      14% { opacity: 1; }
+      100% { left: calc(100% - 18px); opacity: 1; }
+    }
+    @keyframes bpLift {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-22px) scale(0.975); }
+    }
+    @keyframes splashOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
     }
   </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="splash" id="splash" role="button" aria-label="跳过开场动画">
+    <div class="bp-card">
+      <div class="bp-main">
+        <div class="bp-top">
+          <span class="bp-badge">HO1882</span>
+          <span>BOARDING PASS</span>
+        </div>
+        <div class="bp-route">
+          <div class="bp-ap">
+            <span class="bp-code">SZX</span>
+            <span class="bp-city">深圳宝安</span>
+          </div>
+          <div class="bp-track">
+            <div class="bp-dash"></div>
+            <div class="bp-trail"></div>
+            <svg class="bp-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+            </svg>
+          </div>
+          <div class="bp-ap right">
+            <span class="bp-code">SHA</span>
+            <span class="bp-city">上海虹桥</span>
+          </div>
+        </div>
+      </div>
+      <div class="bp-perf"></div>
+      <div class="bp-stub">
+        <div class="bp-f">
+          <span class="bp-f-k">DATE</span>
+          <span class="bp-f-v">2027.01.02</span>
+        </div>
+        <div class="bp-f center">
+          <span class="bp-f-k">DEP</span>
+          <span class="bp-f-v">11:00</span>
+        </div>
+        <div class="bp-f right">
+          <span class="bp-f-k">TRIP</span>
+          <span class="bp-f-v">5D · 4N</span>
+        </div>
+      </div>
+    </div>
+    <span class="bp-hint">上海五日游 · 轻点跳过</span>
+  </div>
   <div class="wrap">
     <header class="top">
       <div>
@@ -669,6 +917,21 @@
 
   <script>
     (function () {
+      var sp = document.getElementById("splash");
+      if (sp) {
+        var spDone = false;
+        var closeSplash = function () {
+          if (spDone) return;
+          spDone = true;
+          sp.className = "splash hide";
+          setTimeout(function () {
+            if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+          }, 560);
+        };
+        sp.onclick = closeSplash;
+        setTimeout(closeSplash, 1650);
+      }
+
       var target = new Date("2027-01-02T11:00:00+08:00");
       var diff = Math.ceil((target - new Date()) / 86400000);
       var num = document.getElementById("cdNum");
