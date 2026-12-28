@@ -195,6 +195,7 @@
       align-items: center;
     }
     .tabs {
+      position: relative;
       display: flex;
       gap: 4px;
       background: rgba(24, 34, 64, 0.56);
@@ -206,7 +207,25 @@
       width: 100%;
     }
     .tabs::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 0;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(130, 174, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(210, 228, 255, 0.16);
+      pointer-events: none;
+      z-index: 0;
+      transform: translateX(0);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+      opacity: 0;
+    }
     .tab {
+      position: relative;
+      z-index: 1;
       flex: 1;
       flex-shrink: 0;
       text-align: center;
@@ -220,11 +239,11 @@
       cursor: pointer;
       font-variant-numeric: tabular-nums lining-nums;
       font-feature-settings: "tnum" 1, "lnum" 1;
-      transition: background 0.16s, color 0.16s;
+      transition: color 0.22s ease, transform 0.14s ease;
     }
+    .tab:active { transform: scale(0.95); }
     .tab:hover { color: var(--text); }
     .tab.active {
-      background: var(--accent-dim);
       color: var(--accent);
       font-weight: 700;
     }
@@ -238,8 +257,9 @@
       border-radius: var(--r-panel);
       margin-bottom: 16px;
       overflow: hidden;
-      animation: fadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .day-sheet.no-enter { animation: none; }
     .day-sheet.highlight {
       border-color: var(--accent-line);
     }
@@ -312,8 +332,9 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.16s;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s ease;
     }
+    .opt:active { transform: scale(0.97); }
     .opt:hover { border-color: var(--line-strong); color: var(--text); }
     .opt.active {
       border-color: var(--accent-line);
@@ -334,6 +355,16 @@
     .row {
       display: grid;
       grid-template-columns: 92px 1fr;
+    }
+    .row.row-enter {
+      animation: rowIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .row.row-swap {
+      animation: rowSwap 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pulse-meta {
+      display: inline-block;
+      animation: metaFlash 0.55s ease;
     }
     .row + .row { border-top: 1px solid var(--line); }
     .row-time {
@@ -475,15 +506,21 @@
       position: fixed;
       left: 50%;
       bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      background: #eceff4;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(236, 239, 244, 0.96);
       color: #111317;
       font-size: 13px;
       font-weight: 600;
       padding: 8px 16px;
-      border-radius: var(--r-card);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
       display: none;
+      opacity: 0;
       z-index: 99;
+    }
+    .toast.show {
+      display: block;
+      animation: toastPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .footer {
@@ -509,8 +546,31 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rowSwap {
+      0% { opacity: 0; transform: translateX(8px); background: rgba(110, 158, 255, 0.14); }
+      40% { opacity: 1; transform: translateX(0); background: rgba(110, 158, 255, 0.10); }
+      100% { opacity: 1; transform: translateX(0); background: transparent; }
+    }
+    @keyframes metaFlash {
+      0% { opacity: 0.4; transform: translateY(-2px); color: var(--accent); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -582,7 +642,7 @@
     <p class="footer">1 月 6 日上午二选一自动保存在本机浏览器。</p>
   </div>
 
-  <div class="toast" id="toast">已复制</div>
+  <div class="toast" id="toast">已切换</div>
 
   <script>
     (function () {
@@ -625,9 +685,11 @@
     function showToast(msg) {
       var el = document.getElementById("toast");
       el.innerHTML = msg;
-      el.style.display = "block";
+      el.className = "toast";
+      void el.offsetWidth;
+      el.className = "toast show";
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.style.display = "none"; }, 1400);
+      toastTimer = setTimeout(function () { el.className = "toast"; }, 1600);
     }
 
     function ln(cls, txt) {
@@ -808,27 +870,67 @@
       ];
     }
 
+    var tabsBuilt = false;
+
+    function moveTabPill() {
+      var wrap = document.getElementById("tabs");
+      var pill = document.getElementById("tabPill");
+      if (!wrap || !pill) return;
+      var btns = wrap.querySelectorAll(".tab");
+      var activeBtn = null;
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-tab") === state.tab) {
+          activeBtn = btns[i];
+          break;
+        }
+      }
+      if (!activeBtn) return;
+      pill.style.width = activeBtn.offsetWidth + "px";
+      pill.style.transform = "translateX(" + activeBtn.offsetLeft + "px)";
+      pill.style.opacity = "1";
+    }
+
     function setTab(id) {
+      if (state.tab === id) return;
       state.tab = id;
       saveState();
-      renderTabs();
-      renderDays();
+      updateTabsActive();
+      renderDays({ animateRows: true });
     }
 
     function setD5(choice) {
+      if (state.d5 === choice) return;
       state.d5 = choice;
       saveState();
-      renderDays();
+      renderDays({ swapD5: true });
       showToast(choice === "yuyuan" ? "已切换至静安寺" : "已切换至美罗城 + TPY 中心");
     }
 
+    function updateTabsActive() {
+      var wrap = document.getElementById("tabs");
+      if (!wrap) return;
+      var btns = wrap.querySelectorAll(".tab");
+      for (var i = 0; i < btns.length; i++) {
+        var isAct = btns[i].getAttribute("data-tab") === state.tab;
+        btns[i].className = "tab" + (isAct ? " active" : "");
+      }
+      moveTabPill();
+    }
+
     function renderTabs() {
+      if (tabsBuilt) {
+        updateTabsActive();
+        return;
+      }
       var days = getDays();
-      var html = '<button type="button" class="tab ' + (state.tab === "all" ? "active" : "") + '" onclick="setTab(\'all\')">全部</button>';
+      var html = '<div class="tab-pill" id="tabPill" aria-hidden="true"></div>' +
+                 '<button type="button" class="tab" data-tab="all" onclick="setTab(\'all\')">全部</button>';
       for (var i = 0; i < days.length; i++) {
-        html += '<button type="button" class="tab ' + (state.tab === days[i].id ? "active" : "") + '" onclick="setTab(\'' + days[i].id + '\')">' + days[i].tab + '</button>';
+        html += '<button type="button" class="tab" data-tab="' + days[i].id + '" onclick="setTab(\'' + days[i].id + '\')">' + days[i].tab + '</button>';
       }
       document.getElementById("tabs").innerHTML = html;
+      tabsBuilt = true;
+      updateTabsActive();
     }
 
     function kindClass(k) {
@@ -840,17 +942,22 @@
       return "";
     }
 
-    function renderDays() {
+    function renderDays(opts) {
+      opts = opts || {};
       var days = getDays();
       var html = "";
       for (var i = 0; i < days.length; i++) {
         var d = days[i];
         if (state.tab !== "all" && state.tab !== d.id) continue;
 
-        html += '<section class="day-sheet ' + (d.highlight ? "highlight" : "") + '" data-day="' + d.id + '">' +
+        var sheetCls = "day-sheet" + (d.highlight ? " highlight" : "") + (opts.swapD5 && d.isD5 ? " no-enter" : "");
+        var sheetStyle = (opts.animateRows && state.tab === "all") ? ' style="animation-delay:' + (i * 45) + 'ms"' : "";
+        var metaCls = (opts.swapD5 && d.isD5) ? ' class="pulse-meta"' : "";
+
+        html += '<section class="' + sheetCls + '" data-day="' + d.id + '"' + sheetStyle + '>' +
                 '<div class="day-head">' +
                 '<div class="day-head-left"><span class="day-idx">' + d.idx + '</span><h2>' + d.title + '</h2></div>' +
-                '<span class="day-meta">' + d.meta + '<strong>' + d.metroSum + '</strong></span></div>';
+                '<span class="day-meta">' + d.meta + '<strong' + metaCls + '>' + d.metroSum + '</strong></span></div>';
 
         if (d.isD5) {
           html += '<div class="d5-bar">' +
@@ -861,7 +968,15 @@
 
         for (var j = 0; j < d.rows.length; j++) {
           var r = d.rows[j];
-          html += '<div class="row">' +
+          var rowCls = "row";
+          var rowStyle = "";
+          if (opts.swapD5 && d.isD5 && j === 1) {
+            rowCls += " row-swap";
+          } else if (opts.animateRows && state.tab !== "all") {
+            rowCls += " row-enter";
+            rowStyle = ' style="animation-delay:' + (j * 45) + 'ms"';
+          }
+          html += '<div class="' + rowCls + '"' + rowStyle + '>' +
                   '<div class="row-time">' + r.time + (r.sub ? '<span>' + r.sub + '</span>' : '') + '</div>' +
                   '<div class="row-body">' +
                   '<div class="row-top"><span class="row-title">' + r.title + '</span><span class="row-kind ' + kindClass(r.kind) + '">' + r.kind + '</span></div>' +
@@ -875,8 +990,12 @@
       document.getElementById("days").innerHTML = html;
     }
 
+    if (window.addEventListener) {
+      window.addEventListener("resize", moveTabPill);
+    }
+
     renderTabs();
-    renderDays();
+    renderDays({ animateRows: true });
   </script>
 </body>
 </html>
