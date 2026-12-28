@@ -619,12 +619,114 @@
       pointer-events: none;
       animation: splashOut 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .bp-stage {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .splash.bp-active .bp-stage {
+      opacity: 1;
+    }
+    #flightCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      transition: filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
+    }
+    .splash.bp-active #flightCanvas {
+      filter: blur(8px) brightness(0.42);
+      opacity: 0.78;
+      transform: scale(1.03);
+    }
+    .f-hud-top, .f-hud-bot {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .f-hud-top { top: calc(18px + env(safe-area-inset-top)); }
+    .f-hud-bot {
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      align-items: flex-end;
+    }
+    .splash.bp-active .f-hud-top,
+    .splash.bp-active .f-hud-bot {
+      opacity: 0;
+    }
+    .f-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #e6eeff;
+      background: rgba(7, 13, 34, 0.68);
+      border: 1px solid rgba(165, 200, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(215, 232, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .f-dot-ho {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d92662;
+      box-shadow: 0 0 8px rgba(217, 38, 98, 0.85);
+    }
+    .f-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+    .f-sub {
+      font-size: 12px;
+      color: #b4c8f0;
+      margin-top: 2px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+    .f-prog {
+      width: 108px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(155, 192, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .f-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d92662, #f2c166, #a8cbff);
+      border-radius: 999px;
+    }
+
     .bp-card {
       position: relative;
       width: 100%;
       max-width: 344px;
       border-radius: 18px;
-      background: linear-gradient(145deg, rgba(24, 38, 84, 0.78) 0%, rgba(12, 20, 48, 0.80) 100%);
+      background: linear-gradient(145deg, rgba(24, 38, 84, 0.78) 0%, rgba(12, 20, 48, 0.82) 100%);
       -webkit-backdrop-filter: blur(24px);
       backdrop-filter: blur(24px);
       border: 1px solid rgba(180, 210, 255, 0.26);
@@ -638,7 +740,10 @@
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       will-change: transform, opacity;
-      animation: bpIn3D 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      opacity: 0;
+    }
+    .splash.bp-active .bp-card {
+      animation: bpIn3D 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .bp-card::after {
       content: "";
@@ -650,7 +755,10 @@
       background: linear-gradient(90deg, transparent 0%, rgba(205, 226, 255, 0.08) 38%, rgba(235, 244, 255, 0.22) 50%, rgba(205, 226, 255, 0.06) 62%, transparent 100%);
       transform: skewX(-22deg) translateX(0);
       pointer-events: none;
-      animation: bpSheen 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+      opacity: 0;
+    }
+    .splash.bp-active .bp-card::after {
+      animation: bpSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
     }
     .splash.hide .bp-card {
       animation: bpLift3D 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -731,7 +839,9 @@
       background: linear-gradient(90deg, rgba(130, 174, 255, 0.12), rgba(157, 194, 255, 0.92));
       transform-origin: left center;
       transform: scaleX(0);
-      animation: bpTrail 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .splash.bp-active .bp-trail {
+      animation: bpTrail 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
     .bp-plane {
       position: absolute;
@@ -743,7 +853,9 @@
       color: #cfe0ff;
       filter: drop-shadow(0 0 6px rgba(130, 174, 255, 0.72));
       opacity: 0;
-      animation: bpPlane 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .splash.bp-active .bp-plane {
+      animation: bpPlane 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
     .bp-perf {
       position: relative;
@@ -834,47 +946,64 @@
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="splash" id="splash" aria-hidden="true">
-    <div class="bp-card">
-      <div class="bp-main">
-        <div class="bp-top">
-          <span class="bp-badge">HO1882</span>
-          <span>BOARDING PASS</span>
-        </div>
-        <div class="bp-route">
-          <div class="bp-ap">
-            <span class="bp-code">SZX</span>
-            <span class="bp-city">深圳宝安</span>
-          </div>
-          <div class="bp-track">
-            <div class="bp-dash"></div>
-            <div class="bp-trail"></div>
-            <svg class="bp-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
-            </svg>
-          </div>
-          <div class="bp-ap right">
-            <span class="bp-code">SHA</span>
-            <span class="bp-city">上海虹桥</span>
-          </div>
-        </div>
+    <canvas id="flightCanvas"></canvas>
+    <div class="f-hud-top">
+      <span class="f-pill"><span class="f-dot-ho"></span>HO1882 · 吉祥航空 A321</span>
+      <span class="f-pill" id="fHudStatus">起飞</span>
+    </div>
+    <div class="f-hud-bot">
+      <div>
+        <div class="f-title">深圳 → 上海虹桥</div>
+        <div class="f-sub">2027年1月2日 · 11:00 起飞 · 约 1,210 km</div>
       </div>
-      <div class="bp-perf"></div>
-      <div class="bp-stub">
-        <div class="bp-f">
-          <span class="bp-f-k">DATE</span>
-          <span class="bp-f-v">2027.01.02</span>
-        </div>
-        <div class="bp-f center">
-          <span class="bp-f-k">DEP</span>
-          <span class="bp-f-v">11:00</span>
-        </div>
-        <div class="bp-f right">
-          <span class="bp-f-k">TRIP</span>
-          <span class="bp-f-v">5D · 4N</span>
-        </div>
+      <div style="text-align:right;">
+        <div class="f-prog"><div class="f-prog-fill" id="fProgFill"></div></div>
+        <span class="f-pill" id="fHudDist">0 km</span>
       </div>
     </div>
-    <span class="bp-hint">上海五日游</span>
+    <div class="bp-stage">
+      <div class="bp-card">
+        <div class="bp-main">
+          <div class="bp-top">
+            <span class="bp-badge">HO1882</span>
+            <span>BOARDING PASS</span>
+          </div>
+          <div class="bp-route">
+            <div class="bp-ap">
+              <span class="bp-code">SZX</span>
+              <span class="bp-city">深圳宝安</span>
+            </div>
+            <div class="bp-track">
+              <div class="bp-dash"></div>
+              <div class="bp-trail"></div>
+              <svg class="bp-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+              </svg>
+            </div>
+            <div class="bp-ap right">
+              <span class="bp-code">SHA</span>
+              <span class="bp-city">上海虹桥</span>
+            </div>
+          </div>
+        </div>
+        <div class="bp-perf"></div>
+        <div class="bp-stub">
+          <div class="bp-f">
+            <span class="bp-f-k">DATE</span>
+            <span class="bp-f-v">2027.01.02</span>
+          </div>
+          <div class="bp-f center">
+            <span class="bp-f-k">DEP</span>
+            <span class="bp-f-v">11:00</span>
+          </div>
+          <div class="bp-f right">
+            <span class="bp-f-k">TRIP</span>
+            <span class="bp-f-v">5D · 4N</span>
+          </div>
+        </div>
+      </div>
+      <span class="bp-hint">上海五日游</span>
+    </div>
   </div>
   <div class="wrap">
     <header class="top">
@@ -947,17 +1076,385 @@
   <script>
     (function () {
       var sp = document.getElementById("splash");
-      if (sp) {
+      var fCanvas = document.getElementById("flightCanvas");
+      if (sp && fCanvas && fCanvas.getContext) {
+        var ctx = fCanvas.getContext("2d");
+        var fHudStatus = document.getElementById("fHudStatus");
+        var fHudDist = document.getElementById("fHudDist");
+        var fProgFill = document.getElementById("fProgFill");
         var spDone = false;
-        var closeSplash = function () {
+        var rafId = null;
+
+        var W = 0, H = 0, dpr = 1;
+        function resizeMap() {
+          dpr = window.devicePixelRatio || 1;
+          W = window.innerWidth || 390;
+          H = window.innerHeight || 844;
+          fCanvas.width = W * dpr;
+          fCanvas.height = H * dpr;
+          if (ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeMap();
+
+        var MAINLAND = [
+          [17.0, 90.0], [45.0, 90.0], [45.0, 128.0], [41.5, 126.0], [40.0, 124.2],
+          [39.5, 122.8], [38.8, 121.6], [39.0, 121.2], [39.9, 121.6], [40.5, 122.2],
+          [41.0, 121.8], [40.7, 120.9], [40.1, 119.9], [39.6, 119.2], [39.2, 118.1],
+          [38.8, 117.7], [38.2, 117.9], [38.0, 118.7], [37.5, 119.0], [37.1, 119.3],
+          [37.4, 120.2], [37.6, 121.3], [37.5, 122.1], [37.3, 122.6], [36.8, 122.3],
+          [36.5, 120.9], [36.1, 120.4], [35.8, 120.0], [35.3, 119.5], [34.8, 119.3],
+          [34.4, 120.2], [33.8, 120.5], [33.1, 120.9], [32.5, 121.1], [32.1, 121.6],
+          [31.8, 121.9], [31.5, 121.8], [31.2, 121.9], [30.8, 121.8], [30.6, 121.4],
+          [30.3, 121.2], [30.1, 121.6], [29.9, 122.1], [29.4, 121.9], [28.8, 121.7],
+          [28.4, 121.5], [28.0, 121.1], [27.5, 120.6], [27.0, 120.4], [26.6, 120.1],
+          [26.1, 119.7], [25.6, 119.6], [25.2, 119.2], [24.7, 118.6], [24.4, 118.1],
+          [23.9, 117.7], [23.6, 117.1], [23.2, 116.6], [22.9, 116.1], [22.8, 115.6],
+          [22.7, 114.9], [22.6, 114.5], [22.5, 114.2], [22.5, 113.8], [22.3, 113.6],
+          [22.1, 113.2], [21.9, 112.6], [21.6, 111.8], [21.5, 111.1], [21.2, 110.4],
+          [20.7, 110.5], [20.2, 110.4], [20.3, 109.9], [20.9, 109.7], [21.4, 109.2],
+          [21.6, 108.6], [21.5, 108.0], [17.0, 104.0], [17.0, 90.0]
+        ];
+        var TAIWAN = [
+          [25.28, 121.52], [25.02, 121.96], [24.62, 121.84], [24.08, 121.64],
+          [23.38, 121.48], [22.76, 121.18], [22.02, 120.88], [22.08, 120.68],
+          [22.62, 120.28], [23.22, 120.12], [23.82, 120.24], [24.48, 120.56],
+          [25.02, 121.12], [25.28, 121.52]
+        ];
+        var HAINAN = [
+          [20.10, 110.22], [19.86, 110.88], [19.28, 110.68], [18.58, 110.18],
+          [18.22, 109.52], [18.52, 108.84], [19.24, 108.66], [19.86, 109.26],
+          [20.10, 110.22]
+        ];
+        var CLOUDS = [];
+        for (var ci = 0; ci < 12; ci++) {
+          CLOUDS.push({
+            x: ((ci * 37.3 + 11) % 100) / 100,
+            y: ((ci * 61.7 + 7) % 100) / 100,
+            len: 44 + (ci % 4) * 26,
+            w: 12 + (ci % 3) * 8,
+            a: 0.03 + (ci % 3) * 0.016,
+            spd: 0.35 + (ci % 4) * 0.22
+          });
+        }
+
+        var SZX = { lat: 22.54, lon: 114.06 };
+        var SHA = { lat: 31.23, lon: 121.47 };
+        var DEG = Math.PI / 180;
+        var COS_LAT = Math.cos(26.8 * DEG);
+
+        function toXY(lat, lon, scale, camLat, camLon, rotRad) {
+          var dx = (lon - camLon) * COS_LAT * scale;
+          var dy = -(lat - camLat) * scale;
+          var c = Math.cos(rotRad), s = Math.sin(rotRad);
+          return { x: W * 0.5 + (dx * c - dy * s), y: H * 0.5 + (dx * s + dy * c) };
+        }
+        function tracePoly(pts, scale, camLat, camLon, rotRad) {
+          ctx.beginPath();
+          for (var i = 0; i < pts.length; i++) {
+            var p = toXY(pts[i][0], pts[i][1], scale, camLat, camLon, rotRad);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.closePath();
+        }
+        function drawCoastLayered(pts, scale, camLat, camLon, rotRad, isMain) {
+          tracePoly(pts, scale, camLat, camLon, rotRad);
+          ctx.strokeStyle = "rgba(72, 134, 255, 0.14)";
+          ctx.lineWidth = isMain ? 16 : 10;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+
+          tracePoly(pts, scale, camLat, camLon, rotRad);
+          ctx.strokeStyle = "rgba(100, 162, 255, 0.22)";
+          ctx.lineWidth = isMain ? 6 : 4;
+          ctx.stroke();
+
+          tracePoly(pts, scale, camLat, camLon, rotRad);
+          var grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, "#14244d");
+          grad.addColorStop(0.55, "#192d5f");
+          grad.addColorStop(1, "#1e3772");
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(130, 184, 255, 0.72)";
+          ctx.lineWidth = isMain ? 1.6 : 1.3;
+          ctx.stroke();
+        }
+        function pillRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.arcTo(x + w, y, x + w, y + r, r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+          ctx.lineTo(x + r, y + h);
+          ctx.arcTo(x, y + h, x, y + h - r, r);
+          ctx.lineTo(x, y + r);
+          ctx.arcTo(x, y, x + r, y, r);
+          ctx.closePath();
+        }
+        function drawCityLabel(text, x, y, primary) {
+          ctx.font = (primary ? "700 13px " : "500 11.5px ") + "-apple-system, 'PingFang SC', sans-serif";
+          var tw = ctx.measureText(text).width;
+          var padX = primary ? 7 : 5;
+          var h = primary ? 20 : 17;
+          ctx.fillStyle = primary ? "rgba(6, 13, 34, 0.72)" : "rgba(6, 13, 34, 0.46)";
+          pillRect(x - padX, y - h / 2 - 1, tw + padX * 2, h, h / 2);
+          ctx.fill();
+          if (primary) {
+            ctx.strokeStyle = "rgba(165, 200, 255, 0.28)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+          ctx.fillStyle = primary ? "#f5f8ff" : "rgba(196, 214, 248, 0.78)";
+          ctx.fillText(text, x, y + 3.5);
+        }
+        function drawA321(x, y, angle, scaleF, isShadow) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(scaleF, scaleF);
+          if (isShadow) {
+            ctx.fillStyle = "rgba(2, 6, 18, 0.42)";
+            ctx.beginPath();
+            ctx.moveTo(28, 0); ctx.quadraticCurveTo(25, -4, 18, -4.1);
+            ctx.lineTo(-22, -3.9); ctx.lineTo(-29.5, 0); ctx.lineTo(-22, 3.9);
+            ctx.lineTo(18, 4.1); ctx.quadraticCurveTo(25, 4, 28, 0); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(7.5, -3.5); ctx.lineTo(-9, -24.2); ctx.lineTo(-13.8, -23.5); ctx.lineTo(-4, -3.5);
+            ctx.moveTo(7.5, 3.5); ctx.lineTo(-9, 24.2); ctx.lineTo(-13.8, 23.5); ctx.lineTo(-4, 3.5); ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(-20, -2); ctx.lineTo(-27.2, -10.5); ctx.lineTo(-30, -9.8); ctx.lineTo(-26, -1.5);
+            ctx.moveTo(-20, 2); ctx.lineTo(-27.2, 10.5); ctx.lineTo(-30, 9.8); ctx.lineTo(-26, 1.5); ctx.fill();
+            ctx.restore();
+            return;
+          }
+          ctx.shadowColor = "rgba(217, 38, 98, 0.40)";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#e8f0ff";
+          ctx.beginPath(); ctx.moveTo(7.8, -3.5); ctx.lineTo(-9.2, -24.6); ctx.lineTo(-13.6, -23.8); ctx.lineTo(-4.2, -3.5); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(7.8, 3.5); ctx.lineTo(-9.2, 24.6); ctx.lineTo(-13.6, 23.8); ctx.lineTo(-4.2, 3.5); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#b81d4e";
+          pillRect(-2.4, -12.4, 8.6, 3.6, 1.8); ctx.fill();
+          pillRect(-2.4, 8.8, 8.6, 3.6, 1.8); ctx.fill();
+          ctx.fillStyle = "#d92662";
+          ctx.beginPath(); ctx.moveTo(-9.2, -24.6); ctx.lineTo(-11.8, -26.3); ctx.lineTo(-14.4, -25.2); ctx.lineTo(-13.6, -23.8); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-9.2, 24.6); ctx.lineTo(-11.8, 26.3); ctx.lineTo(-14.4, 25.2); ctx.lineTo(-13.6, 23.8); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#c81e53";
+          ctx.beginPath(); ctx.moveTo(-19.5, -2.2); ctx.lineTo(-27.2, -10.8); ctx.lineTo(-30.2, -10.0); ctx.lineTo(-26, -1.5); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-19.5, 2.2); ctx.lineTo(-27.2, 10.8); ctx.lineTo(-30.2, 10.0); ctx.lineTo(-26, 1.5); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.moveTo(28.5, 0); ctx.quadraticCurveTo(25.2, -4.0, 18, -4.1);
+          ctx.lineTo(-21, -3.9); ctx.quadraticCurveTo(-26, -3.2, -29.5, 0); ctx.quadraticCurveTo(-26, 3.2, -21, 3.9);
+          ctx.lineTo(18, 4.1); ctx.quadraticCurveTo(25.2, 4.0, 28.5, 0); ctx.closePath(); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#c81e53";
+          ctx.beginPath(); ctx.moveTo(-12.5, -3.8); ctx.lineTo(-21, -3.8); ctx.quadraticCurveTo(-26, -3.2, -29.5, 0);
+          ctx.quadraticCurveTo(-26, 3.2, -21, 3.8); ctx.lineTo(-12.5, 3.8); ctx.quadraticCurveTo(-17.2, 0, -12.5, -3.8); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f2c166"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(-13.0, -3.4); ctx.quadraticCurveTo(-17.2, 0, -13.0, 3.4); ctx.stroke();
+          ctx.fillStyle = "#0b1a3d";
+          ctx.beginPath(); ctx.arc(21.4, 0, 2.5, -Math.PI * 0.44, Math.PI * 0.44); ctx.lineTo(20.6, 0); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f2c166"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(-18.5, 0); ctx.lineTo(-29.2, 0); ctx.stroke();
+          ctx.restore();
+        }
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function drawFrame(progress) {
+          ctx.clearRect(0, 0, W, H);
+          var isPortrait = H > W;
+          var ocean = ctx.createRadialGradient(W * 0.66, H * 0.58, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.86);
+          ocean.addColorStop(0, "#0c1f4a");
+          ocean.addColorStop(0.55, "#050d26");
+          ocean.addColorStop(1, "#020510");
+          ctx.fillStyle = ocean;
+          ctx.fillRect(0, 0, W, H);
+
+          var ce = easeInOutCubic(Math.min(1, progress));
+          // Portrait-first responsive framing so SZX -> SHA fills tall phone screens cleanly!
+          var baseScale = isPortrait ? Math.min(W / 11.2, H / 15.8) : Math.min(W, H) / 13.8;
+          var scale = baseScale * (isPortrait ? (1.02 + 0.14 * ce) : (1.06 + 0.14 * ce));
+          var camLat = SZX.lat + (SHA.lat - SZX.lat) * (0.20 + 0.62 * ce);
+          var camLon = SZX.lon + (SHA.lon - SZX.lon) * (0.20 + 0.62 * ce);
+          var rotRad = (isPortrait ? (-8 + 14 * ce) : (-16 + 24 * ce)) * DEG;
+
+          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = "rgba(115, 165, 255, 0.08)";
+          for (var lat = 14; lat <= 40; lat += 4) {
+            ctx.beginPath();
+            for (var lon = 98; lon <= 136; lon += 2) {
+              var p = toXY(lat, lon, scale, camLat, camLon, rotRad);
+              if (lon === 98) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          }
+          for (var lon = 100; lon <= 134; lon += 4) {
+            ctx.beginPath();
+            for (var lat = 14; lat <= 40; lat += 2) {
+              var p = toXY(lat, lon, scale, camLat, camLon, rotRad);
+              if (lat === 14) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+          }
+
+          drawCoastLayered(MAINLAND, scale, camLat, camLon, rotRad, true);
+          drawCoastLayered(TAIWAN, scale, camLat, camLon, rotRad, false);
+          drawCoastLayered(HAINAN, scale, camLat, camLon, rotRad, false);
+
+          var refs = [
+            { name: "广州", lat: 23.13, lon: 113.26, dx: -42, dy: -10 },
+            { name: "厦门", lat: 24.48, lon: 118.09, dx: 9, dy: 2 },
+            { name: "杭州", lat: 30.27, lon: 120.15, dx: -44, dy: 4 },
+            { name: "台北", lat: 25.03, lon: 121.56, dx: 9, dy: 2 }
+          ];
+          for (var r = 0; r < refs.length; r++) {
+            var rp = toXY(refs[r].lat, refs[r].lon, scale, camLat, camLon, rotRad);
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(198, 220, 255, 0.56)";
+            ctx.fill();
+            drawCityLabel(refs[r].name, rp.x + refs[r].dx, rp.y + refs[r].dy, false);
+          }
+
+          var pSZX = toXY(SZX.lat, SZX.lon, scale, camLat, camLon, rotRad);
+          var pSHA = toXY(SHA.lat, SHA.lon, scale, camLat, camLon, rotRad);
+          var ctrl = {
+            x: (pSZX.x + pSHA.x) * 0.5 + (isPortrait ? 38 : 42),
+            y: (pSZX.y + pSHA.y) * 0.5 - (isPortrait ? 18 : 26)
+          };
+          function bezier(t) {
+            var u = 1 - t;
+            return { x: u * u * pSZX.x + 2 * u * t * ctrl.x + t * t * pSHA.x, y: u * u * pSZX.y + 2 * u * t * ctrl.y + t * t * pSHA.y };
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(pSZX.x, pSZX.y);
+          ctx.quadraticCurveTo(ctrl.x, ctrl.y, pSHA.x, pSHA.y);
+          ctx.setLineDash([4, 6]);
+          ctx.strokeStyle = "rgba(205, 226, 255, 0.30)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          var fp = Math.max(0, Math.min(1, (progress - 0.05) / 0.80));
+          var fe = easeInOutCubic(fp);
+          var altArc = Math.sin(fe * Math.PI);
+          if (fHudDist) fHudDist.innerHTML = Math.round(fe * 1210) + " km";
+          if (fProgFill) fProgFill.style.width = (fe * 100).toFixed(1) + "%";
+          if (fHudStatus) fHudStatus.innerHTML = fp >= 0.98 ? "已抵达虹桥" : (fp < 0.14 ? "起飞" : (fp > 0.82 ? "进近" : "巡航 " + Math.round(fe * 100) + "%"));
+
+          if (fe > 0.01) {
+            ctx.beginPath();
+            var steps = 46;
+            for (var i = 0; i <= steps; i++) {
+              var pt = bezier((i / steps) * fe);
+              if (i === 0) ctx.moveTo(pt.x, pt.y);
+              else ctx.lineTo(pt.x, pt.y);
+            }
+            var spineGrad = ctx.createLinearGradient(pSZX.x, pSZX.y, bezier(fe).x, bezier(fe).y);
+            spineGrad.addColorStop(0, "rgba(217, 38, 98, 0.18)");
+            spineGrad.addColorStop(0.55, "rgba(242, 193, 102, 0.45)");
+            spineGrad.addColorStop(1, "rgba(186, 214, 255, 0.78)");
+            ctx.strokeStyle = spineGrad;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            var trailStart = Math.max(0, fe - 0.34);
+            var segs = 24;
+            for (var sg = 0; sg < segs; sg++) {
+              var t0 = trailStart + (fe - trailStart) * (sg / segs);
+              var t1 = trailStart + (fe - trailStart) * ((sg + 1) / segs);
+              var p0 = bezier(t0), p1 = bezier(t1);
+              var angT = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+              var nx = -Math.sin(angT) * 9.2, ny = Math.cos(angT) * 9.2;
+              ctx.strokeStyle = "rgba(232, 242, 255, " + (Math.pow(sg / segs, 1.8) * 0.52).toFixed(3) + ")";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(p0.x + nx, p0.y + ny); ctx.lineTo(p1.x + nx, p1.y + ny);
+              ctx.moveTo(p0.x - nx, p0.y - ny); ctx.lineTo(p1.x - nx, p1.y - ny);
+              ctx.stroke();
+            }
+          }
+
+          for (var ci = 0; ci < CLOUDS.length; ci++) {
+            var cl = CLOUDS[ci];
+            var cxPos = ((cl.x - progress * 0.12 * cl.spd + 1) % 1) * W;
+            var cyPos = ((cl.y + progress * 0.18 * cl.spd) % 1) * H;
+            ctx.fillStyle = "rgba(205, 224, 255, " + (cl.a * (0.45 + 0.55 * altArc)).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.ellipse(cxPos, cyPos, cl.len, cl.w, -0.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(pSZX.x, pSZX.y, 4.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#d92662"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+          ctx.fill(); ctx.stroke();
+          drawCityLabel("深圳 SZX", pSZX.x - 24, pSZX.y + 24, true);
+
+          if (fp >= 0.88) {
+            var rp = Math.min(1, (progress - 0.76) / 0.24);
+            for (var k = 0; k < 2; k++) {
+              var rk = Math.max(0, Math.min(1, (rp - k * 0.24) / 0.76));
+              if (rk > 0) {
+                ctx.beginPath();
+                ctx.arc(pSHA.x, pSHA.y, 7 + rk * (38 - k * 10), 0, Math.PI * 2);
+                ctx.strokeStyle = (k === 0 ? "rgba(182, 214, 255, " : "rgba(52, 211, 153, ") + (0.78 * (1 - rk)).toFixed(3) + ")";
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.beginPath();
+          ctx.arc(pSHA.x, pSHA.y, 5.2, 0, Math.PI * 2);
+          ctx.fillStyle = fp >= 0.96 ? "#34d399" : "#9dc2ff";
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+          ctx.fill(); ctx.stroke();
+          drawCityLabel("上海虹桥 SHA", isPortrait ? pSHA.x - 86 : pSHA.x + 14, isPortrait ? pSHA.y - 22 : pSHA.y - 2, true);
+
+          if (fe > 0) {
+            var pHead = bezier(fe);
+            var pPrev = bezier(Math.max(0, fe - 0.02));
+            var ang = Math.atan2(pHead.y - pPrev.y, pHead.x - pPrev.x);
+            var shOff = 5 + 14 * altArc;
+            drawA321(pHead.x + shOff, pHead.y + shOff, ang, 0.92, true);
+            drawA321(pHead.x, pHead.y, ang, 0.95, false);
+          }
+        }
+
+        function closeSplash() {
           if (spDone) return;
           spDone = true;
-          sp.className = "splash hide";
+          if (rafId && window.cancelAnimationFrame) window.cancelAnimationFrame(rafId);
+          sp.className = "splash bp-active hide";
           setTimeout(function () {
             if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-          }, 640);
-        };
-        setTimeout(closeSplash, 1800);
+          }, 660);
+        }
+
+        var MAP_DUR = 2500;
+        var BP_HOLD = 1450;
+        var startTs = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+        function tick(now) {
+          var tNow = typeof now === "number" ? now : Date.now();
+          var p = Math.min(1, (tNow - startTs) / MAP_DUR);
+          drawFrame(p);
+          if (p < 1) {
+            if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(tick);
+            else setTimeout(function () { tick(Date.now()); }, 16);
+          } else {
+            sp.className = "splash bp-active";
+            setTimeout(closeSplash, BP_HOLD);
+          }
+        }
+        if (window.addEventListener) window.addEventListener("resize", resizeMap);
+        if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(tick);
+        else { drawFrame(1); sp.className = "splash bp-active"; setTimeout(closeSplash, BP_HOLD); }
       }
 
       var target = new Date("2027-01-02T11:00:00+08:00");
