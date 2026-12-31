@@ -444,16 +444,197 @@
       color: var(--text-2);
     }
 
-    /* Official Shanghai Metro Line Badges */
-    .transit {
+    /* Official Shanghai Metro Line Badges & In-Place Expandable Route Card */
+    .transit-card {
       margin-top: 9px;
+      border: 1px solid rgba(145, 186, 255, 0.20);
+      background: rgba(20, 32, 70, 0.40);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: background 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .transit-card.open {
+      background: rgba(14, 24, 58, 0.78);
+      border-color: rgba(142, 188, 255, 0.44);
+      box-shadow: 0 10px 26px rgba(4, 10, 32, 0.38), inset 0 1px 0 rgba(210, 228, 255, 0.14);
+    }
+    .transit-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      color: var(--text-2);
+      font-size: 12px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .transit-trigger:hover { background: rgba(130, 174, 255, 0.08); }
+    .transit-trigger:active { background: rgba(130, 174, 255, 0.14); }
+    .transit-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.5;
+    }
+    .transit-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .transit-chev {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .transit-card.open .transit-chev { transform: rotate(180deg); }
+    .drawer-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .transit-card.open .drawer-grid { grid-template-rows: 1fr; }
+    .drawer-inner { overflow: hidden; }
+    .drawer-content {
+      padding: 2px 12px 13px;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.28s ease 0.04s, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+    }
+    .transit-card.open .drawer-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .leg { margin-top: 10px; }
+    .leg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .leg-head-l {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      color: var(--text-2);
+    }
+    .dir-pill {
+      font-size: 11.5px;
+      color: #d4e2ff;
+      background: rgba(130, 174, 255, 0.14);
+      border: 1px solid rgba(130, 174, 255, 0.24);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .leg-dur {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9dc2ff;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stops {
+      position: relative;
+      padding-left: 22px;
+    }
+    .rail {
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 3.5px;
+      border-radius: 999px;
+      transform-origin: top center;
+      transform: scaleY(0);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
+    .transit-card.open .rail { transform: scaleY(1); }
+    .stop {
+      position: relative;
+      padding: 3.5px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #b4c4e6;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .transit-card.open .stop {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .stop.end {
+      color: #f5f8ff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 4px 0;
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -18.5px;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      background: #0e183b;
+      border: 2px solid var(--lc, #82aeff);
+    }
+    .stop.end::before {
+      left: -20px;
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      background: #ffffff;
+      border: 2.5px solid var(--lc, #82aeff);
+      box-shadow: 0 0 8px var(--lc, #82aeff);
+    }
+    .stop-tag { font-size: 11.5px; color: var(--text-3); }
+    .transfer-bar {
+      margin: 10px 0 2px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(130, 174, 255, 0.11);
+      border: 1px dashed rgba(155, 192, 255, 0.30);
+      font-size: 12px;
+      color: #d6e4ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .walk-note {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(155, 182, 238, 0.12);
+      font-size: 11.5px;
+      color: var(--text-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .ln {
       display: inline-block;
@@ -1229,21 +1410,189 @@
       return '<span class="ln ' + cls + '">' + txt + '</span>';
     }
 
+    var ROUTE_DETAILS = {
+      d1_arrive: {
+        dur: "约80分",
+        note: "总耗时含虹桥进站、候车与出站步行至酒店",
+        legs: [
+          { line: "2号线", cls: "l2", color: "#8cc220", dir: "往 浦东1号2号航站楼 方向", segDur: "9站 · 约26分", stops: ["虹桥2号航站楼", "淞虹路", "北新泾", "威宁路", "娄山关路", "中山公园", "江苏路", "静安寺", "南京西路", "人民广场"] },
+          { transfer: "人民广场站 · 站内换乘 8 号线", dur: "约5分" },
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "7站 · 约18分", stops: ["人民广场", "大世界", "老西门", "陆家浜路", "西藏南路", "中华艺术宫", "耀华路", "成山路"] }
+        ]
+      },
+      to_venue: {
+        dur: "约25分",
+        note: "含酒店步行进站、候车与出站至场馆",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "2站 · 约6分", stops: ["成山路", "耀华路", "中华艺术宫"] }
+        ]
+      },
+      d1_bund: {
+        dur: "约40分",
+        note: "人民广场站下车，沿南京东路步行至外滩约 18–20 分",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "5站 · 约13分", stops: ["中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场"] }
+        ]
+      },
+      ps_back: {
+        dur: "约35分",
+        note: "含步行进站、候车与成山路出站回酒店",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "7站 · 约18分", stops: ["人民广场", "大世界", "老西门", "陆家浜路", "西藏南路", "中华艺术宫", "耀华路", "成山路"] }
+        ]
+      },
+      d2_taikooli: {
+        dur: "约25分",
+        note: "东方体育中心站出站直达前滩太古里",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "4站 · 约11分", stops: ["中华艺术宫", "耀华路", "成山路", "杨思", "东方体育中心"] }
+        ]
+      },
+      d2_cba: {
+        dur: "约20分",
+        note: "上海游泳馆站出站步行至上海体育场 / 体育馆约 6–8 分",
+        legs: [
+          { line: "11号线", cls: "l11", color: "#822433", dir: "往 嘉定北 / 花桥 方向", segDur: "4站 · 约11分", stops: ["东方体育中心", "龙耀路", "云锦路", "龙华", "上海游泳馆"] }
+        ]
+      },
+      d2_back: {
+        dur: "约30分",
+        note: "上海体育馆站进站，赛后客流大请预留进站时间",
+        legs: [
+          { line: "4号线", cls: "l4", color: "#5f259f", dir: "往 西藏南路 / 南浦大桥 方向", segDur: "5站 · 约12分", stops: ["上海体育馆", "上海体育场", "东安路", "大木桥路", "鲁班路", "西藏南路"] },
+          { transfer: "西藏南路站 · 站内换乘 8 号线", dur: "约4分" },
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "3站 · 约8分", stops: ["西藏南路", "中华艺术宫", "耀华路", "成山路"] }
+        ]
+      },
+      d3_go: {
+        dur: "约35分",
+        note: "含酒店步行进站、候车与出站至人民广场商圈",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "7站 · 约18分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场"] }
+        ]
+      },
+      d4_joy: {
+        dur: "约40分",
+        note: "曲阜路站出站直通静安大悦城",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "8站 · 约21分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场", "曲阜路"] }
+        ]
+      },
+      d4_wjc: {
+        dur: "约35分",
+        note: "五角场站出站步行至百联 ZX 造趣场 / 合生汇",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "5站 · 约13分", stops: ["曲阜路", "中兴路", "西藏北路", "虹口足球场", "曲阳路", "四平路"] },
+          { transfer: "四平路站 · 站内换乘 10 号线", dur: "约4分" },
+          { line: "10号线", cls: "l10", color: "#bfa2e0", dir: "往 基隆路 方向", segDur: "3站 · 约7分", stops: ["四平路", "同济大学", "国权路", "五角场"] }
+        ]
+      },
+      d4_back: {
+        dur: "约55分",
+        note: "含五角场进站、换乘与成山路步行回酒店",
+        legs: [
+          { line: "10号线", cls: "l10", color: "#bfa2e0", dir: "往 虹桥火车站 / 航中路 方向", segDur: "3站 · 约7分", stops: ["五角场", "国权路", "同济大学", "四平路"] },
+          { transfer: "四平路站 · 站内换乘 8 号线", dur: "约4分" },
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "13站 · 约32分", stops: ["四平路", "曲阳路", "虹口足球场", "西藏北路", "中兴路", "曲阜路", "人民广场", "大世界", "老西门", "陆家浜路", "西藏南路", "中华艺术宫", "耀华路", "成山路"] }
+        ]
+      },
+      d5_jingan: {
+        dur: "约35分",
+        note: "静安寺站出站即达静安寺、久光百货与静安公园",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "1站 · 约3分", stops: ["成山路", "耀华路"] },
+          { transfer: "耀华路站 · 站内换乘 7 号线", dur: "约4分" },
+          { line: "7号线", cls: "l7", color: "#ff6900", dir: "往 美兰湖 方向", segDur: "7站 · 约18分", stops: ["耀华路", "长清路", "后滩", "龙华中路", "东安路", "肇嘉浜路", "常熟路", "静安寺"] }
+        ]
+      },
+      d5_xjh: {
+        dur: "约45分",
+        note: "上海体育馆站出站步行至美罗城 / TPY 中心约 10–12 分",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "3站 · 约8分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路"] },
+          { transfer: "西藏南路站 · 站内换乘 4 号线", dur: "约4分" },
+          { line: "4号线", cls: "l4", color: "#5f259f", dir: "往 鲁班路 / 上海体育馆 方向", segDur: "5站 · 约12分", stops: ["西藏南路", "鲁班路", "大木桥路", "东安路", "上海体育场", "上海体育馆"] }
+        ]
+      },
+      d5_pvg: {
+        dur: "约1小时50分",
+        note: "2号线直达浦东1号2号航站楼，含换乘及进出站候车",
+        legs: [
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "7站 · 约18分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场"] },
+          { transfer: "人民广场站 · 站内换乘 2 号线", dur: "约6分" },
+          { line: "2号线", cls: "l2", color: "#8cc220", dir: "往 浦东1号2号航站楼 方向", segDur: "18站 · 约68分", stops: ["人民广场", "南京东路", "陆家嘴", "浦东南路", "世纪大道", "上海科技馆", "世纪公园", "龙阳路", "张江高科", "金科路", "广兰路", "唐镇", "创新中路", "华夏东路", "川沙", "凌空路", "远东大道", "海天三路", "浦东1号2号航站楼"] }
+        ]
+      }
+    };
+
+    var CHEV_SVG = '<svg class="transit-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5L10 12.5L15 7.5"/></svg>';
+
+    function toggleRoute(uid) {
+      var card = document.getElementById("rc_" + uid);
+      if (!card) return;
+      if (card.className.indexOf("open") >= 0) {
+        card.className = "transit-card";
+      } else {
+        card.className = "transit-card open";
+      }
+    }
+
+    function renderTransitCard(summaryHtml, routeKey, uid) {
+      var data = ROUTE_DETAILS[routeKey];
+      if (!data) return '<div class="transit">' + summaryHtml + '</div>';
+      var legsHtml = "";
+      var idx = 0;
+      for (var i = 0; i < data.legs.length; i++) {
+        var lg = data.legs[i];
+        if (lg.transfer) {
+          legsHtml += '<div class="transfer-bar"><span>换乘 · ' + lg.transfer + '</span><span style="color:#9dc2ff;font-weight:600;white-space:nowrap;">' + lg.dur + '</span></div>';
+          continue;
+        }
+        legsHtml += '<div class="leg">' +
+                    '<div class="leg-head">' +
+                      '<div class="leg-head-l"><span class="ln ' + lg.cls + '">' + lg.line + '</span><span class="dir-pill">' + lg.dir + '</span></div>' +
+                      '<span class="leg-dur">' + lg.segDur + '</span>' +
+                    '</div>' +
+                    '<div class="stops" style="--lc:' + lg.color + ';"><div class="rail" style="background:' + lg.color + ';"></div>';
+        for (var j = 0; j < lg.stops.length; j++) {
+          var isEnd = (j === 0 || j === lg.stops.length - 1);
+          var tag = j === 0 ? "上车" : (j === lg.stops.length - 1 ? "下车" : "");
+          var delay = Math.min(360, 50 + idx * 16);
+          legsHtml += '<div class="stop ' + (isEnd ? "end" : "") + '" style="transition-delay:' + delay + 'ms">' +
+                      '<span>' + lg.stops[j] + '</span>' +
+                      (tag ? '<span class="stop-tag">' + tag + '</span>' : '') +
+                      '</div>';
+          idx++;
+        }
+        legsHtml += '</div></div>';
+      }
+      if (data.note) {
+        legsHtml += '<div class="walk-note"><span>' + data.note + '</span></div>';
+      }
+      return '<div class="transit-card" id="rc_' + uid + '">' +
+               '<button type="button" class="transit-trigger" onclick="toggleRoute(\'' + uid + '\')">' +
+                 '<span class="transit-left">' + summaryHtml + '</span>' +
+                 '<span class="transit-right"><span>' + data.dur + '</span>' + CHEV_SVG + '</span>' +
+               '</button>' +
+               '<div class="drawer-grid"><div class="drawer-inner"><div class="drawer-content">' + legsHtml + '</div></div></div>' +
+             '</div>';
+    }
+
     function getDays() {
       var d5Morning = state.d5 === "yuyuan"
         ? {
             time: "上午", sub: "二选一 A", kind: "景点",
             title: "静安寺",
             desc: "逛金顶古寺与周边商圈（静安公园、久光百货）。",
-            transit: ln("l8", "8号线") + ' 1站 耀华路 <span class="sep-arrow">→</span> ' + ln("l7", "7号线") + ' 7站 静安寺 <span class="dur">约35分钟</span>',
-            plain: "8号线1站→耀华路换7号线7站→静安寺，约35分钟"
+            routeKey: "d5_jingan",
+            transit: ln("l8", "8号线") + ' 1站 耀华路 <span class="sep-arrow">→</span> ' + ln("l7", "7号线") + ' 7站 静安寺'
           }
         : {
             time: "上午", sub: "二选一 B", kind: "二次元",
             title: "徐家汇美罗城 + TPY 中心",
             desc: "逛 JUMP 三店与周边。",
-            transit: ln("l8", "8号线") + ' 3站 <span class="sep-arrow">→</span> ' + ln("l4", "4号线") + ' 5站 <span class="dur">约45分钟</span>',
-            plain: "8号线3站换4号线5站，约45分钟"
+            routeKey: "d5_xjh",
+            transit: ln("l8", "8号线") + ' 3站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l4", "4号线") + ' 5站 上海体育馆'
           };
 
       var d5MetroSum = state.d5 === "yuyuan" ? "地铁合计 ~180 分" : "地铁合计 ~200 分";
@@ -1256,29 +1605,29 @@
               time: "13:55", sub: "15:30 到达", kind: "抵达",
               title: "虹桥落地，赴如家商旅放行李",
               desc: "全程地铁至成山路站。",
-              transit: ln("l2", "2号线") + ' 10站 人民广场 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 7站 成山路 <span class="dur">约80分钟</span>',
-              plain: "2号线10站→人民广场换8号线7站→成山路，约80分钟"
+              routeKey: "d1_arrive",
+              transit: ln("l2", "2号线") + ' 9站 人民广场 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 7站 成山路'
             },
             {
               time: "15:30", sub: "踩点", kind: "打卡",
               title: "去演出场馆旁边踩点（中华艺术宫 / 世博一带）",
               desc: "认一下明天日场入场口与周边环境，顺逛一圈。",
-              transit: ln("l8", "8号线") + ' 2站 中华艺术宫 <span class="dur">约25分钟</span>',
-              plain: "8号线2站到中华艺术宫，约25分钟"
+              routeKey: "to_venue",
+              transit: ln("l8", "8号线") + ' 2站 中华艺术宫'
             },
             {
               time: "傍晚", sub: "含晚饭", kind: "夜景",
               title: "外滩旁边转一圈、晚饭与陆家嘴夜景",
               desc: "人民广场站下车步行至外滩江边，逛完回酒店。",
-              transit: ln("l8", "8号线") + ' 5站 人民广场（步行至外滩）<span class="dur">约40分钟</span>',
-              plain: "8号线5站到人民广场步行至外滩，约40分钟"
+              routeKey: "d1_bund",
+              transit: ln("l8", "8号线") + ' 5站 人民广场（步行至外滩）'
             },
             {
               time: "晚间", sub: "返程", kind: "地铁",
               title: "返回如家商旅（成山路）",
               desc: "第一天早点休息，养足精神看明天演出和球赛。",
-              transit: ln("l8", "8号线") + ' 7站 成山路 <span class="dur">约35分钟</span>',
-              plain: "8号线7站回成山路，约35分钟"
+              routeKey: "ps_back",
+              transit: ln("l8", "8号线") + ' 7站 成山路'
             }
           ]
         },
@@ -1289,8 +1638,8 @@
               time: "10:40", sub: "出发", kind: "上午",
               title: "睡懒觉，酒店附近早餐后前往中华艺术宫",
               desc: "留足体力。",
-              transit: ln("l8", "8号线") + ' 2站 中华艺术宫 <span class="dur">约25分钟</span>',
-              plain: "8号线2站到中华艺术宫，约25分钟"
+              routeKey: "to_venue",
+              transit: ln("l8", "8号线") + ' 2站 中华艺术宫'
             },
             {
               time: "12:00", sub: "至 14:00", kind: "日场",
@@ -1301,23 +1650,23 @@
               time: "下午", sub: "场间休息", kind: "午饭",
               title: "前滩太古里午饭、逛茑屋书店",
               desc: "场间放松休息。",
-              transit: ln("l8", "8号线") + ' 4站 东方体育中心 <span class="dur">约25分钟</span>',
-              plain: "8号线4站到东方体育中心，约25分钟"
+              routeKey: "d2_taikooli",
+              transit: ln("l8", "8号线") + ' 4站 东方体育中心'
             },
             {
               time: "18:00", sub: "19:35 开球", kind: "打卡",
               title: "前往徐家汇体育公园，顺路打卡申花主场",
               desc: "上海体育场就在上海体育馆旁，外观打卡后直接安检入场看球。",
-              transit: ln("l11", "11号线") + ' 4站 上海游泳馆 <span class="dur">约20分钟</span>',
-              plain: "11号线4站到上海游泳馆，步行至上海体育场/体育馆，约20分钟"
+              routeKey: "d2_cba",
+              transit: ln("l11", "11号线") + ' 4站 上海游泳馆'
             },
             {
               time: "19:35", sub: "已购票", kind: "CBA",
               title: "CBA 常规赛：上海久事 vs 广州",
               desc: "主场上海体育馆（徐汇区漕溪北路 1111 号），预计 21:30 左右结束，赛后回成山路。",
-              transit: ln("l4", "4号线") + ' 5站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 3站 回酒店 <span class="dur">约30分钟</span>',
-              flag: "请用 Metro大都会 复核赛后末班时间",
-              plain: "4号线5站→西藏南路换8号线3站回酒店，约30分钟"
+              routeKey: "d2_back",
+              transit: ln("l4", "4号线") + ' 5站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 3站 回酒店',
+              flag: "请用 Metro大都会 复核赛后末班时间"
             }
           ]
         },
@@ -1328,8 +1677,8 @@
               time: "10:30", sub: "出发", kind: "上午",
               title: "睡懒觉出发，直奔人民广场商圈",
               desc: "昨晚已顺路打卡申花主场，今天省下一趟往返地铁。",
-              transit: ln("l8", "8号线") + ' 7站 人民广场 <span class="dur">约35分钟</span>',
-              plain: "8号线7站到人民广场，约35分钟"
+              routeKey: "d3_go",
+              transit: ln("l8", "8号线") + ' 7站 人民广场'
             },
             {
               time: "中午", sub: "含午饭", kind: "二次元",
@@ -1345,8 +1694,8 @@
               time: "17:00", sub: "含晚饭", kind: "夜景",
               title: "南京东路步行街至外滩亮灯，晚饭大壶春",
               desc: "周一错峰人少。",
-              transit: ln("l8", "8号线") + ' 7站 回酒店 <span class="dur">约35分钟</span>',
-              plain: "8号线7站回酒店，约35分钟"
+              routeKey: "ps_back",
+              transit: ln("l8", "8号线") + ' 7站 回酒店'
             }
           ]
         },
@@ -1357,22 +1706,22 @@
               time: "10:30", sub: "至 13:30", kind: "二次元",
               title: "静安大悦城，午饭米村拌饭",
               desc: "逛到下午一点半。",
-              transit: ln("l8", "8号线") + ' 8站 曲阜路 <span class="dur">约40分钟</span>',
-              plain: "8号线8站到曲阜路，约40分钟"
+              routeKey: "d4_joy",
+              transit: ln("l8", "8号线") + ' 8站 曲阜路'
             },
             {
               time: "下午", sub: "五角场", kind: "二次元",
               title: "百联 ZX 造趣场、合生汇",
               desc: "前往杨浦区五角场商圈。",
-              transit: ln("l8", "8号线") + ' 5站 四平路 <span class="sep-arrow">→</span> ' + ln("l10", "10号线") + ' 3站 五角场 <span class="dur">约35分钟</span>',
-              plain: "8号线5站→四平路换10号线3站→五角场，约35分钟"
+              routeKey: "d4_wjc",
+              transit: ln("l8", "8号线") + ' 5站 四平路 <span class="sep-arrow">→</span> ' + ln("l10", "10号线") + ' 3站 五角场'
             },
             {
               time: "傍晚", sub: "返程", kind: "打卡",
               title: "大学路逛街与 B站总部外观打卡",
               desc: "逛完乘地铁返回酒店。",
-              transit: ln("l10", "10号线") + ' 3站 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 9站 回酒店 <span class="dur">约55分钟</span>',
-              plain: "10号线3站换8号线9站回酒店，约55分钟"
+              routeKey: "d4_back",
+              transit: ln("l10", "10号线") + ' 3站 四平路 <span class="sep-arrow">→</span> ' + ln("l8", "8号线") + ' 13站 回酒店'
             }
           ]
         },
@@ -1394,8 +1743,8 @@
               time: "13:30", sub: "17:00 起飞", kind: "返程",
               title: "浦东国际机场，海南航空 HU7724 飞深圳",
               desc: "已购 · 浦东 17:00 → 深圳 19:45。",
-              transit: ln("l8", "8号线") + ' 7站 人民广场 <span class="sep-arrow">→</span> ' + ln("l2", "2号线") + ' 浦东国际机场 <span class="dur">约1小时50分</span>',
-              plain: "8号线7站→人民广场换2号线→浦东国际机场，约1小时50分"
+              routeKey: "d5_pvg",
+              transit: ln("l8", "8号线") + ' 7站 人民广场 <span class="sep-arrow">→</span> ' + ln("l2", "2号线") + ' 18站 浦东机场'
             }
           ]
         }
@@ -1513,7 +1862,7 @@
                   '<div class="row-body">' +
                   '<div class="row-top"><span class="row-title">' + r.title + '</span><span class="row-kind ' + kindClass(r.kind) + '">' + r.kind + '</span></div>' +
                   '<p class="row-desc">' + r.desc + '</p>' +
-                  (r.transit ? '<div class="transit">' + r.transit + '</div>' : '') +
+                  (r.transit ? renderTransitCard(r.transit, r.routeKey, d.id + '_' + j) : '') +
                   (r.flag ? '<span class="flag">' + r.flag + '</span>' : '') +
                   '</div></div>';
         }
