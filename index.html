@@ -554,64 +554,120 @@
     }
     .stops {
       position: relative;
-      padding-left: 22px;
+      padding-left: 28px;
     }
-    .rail {
+    .rail-bg {
       position: absolute;
-      left: 6px;
-      top: 8px;
-      bottom: 8px;
-      width: 3.5px;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 999px;
+      opacity: 0.24;
+    }
+    .rail-lit {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
       border-radius: 999px;
       transform-origin: top center;
       transform: scaleY(0);
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+      will-change: transform;
     }
-    .transit-card.open .rail { transform: scaleY(1); }
+    .metro-train {
+      position: absolute;
+      left: 5px;
+      top: 0;
+      width: 14px;
+      height: 28px;
+      border-radius: 5px 5px 6px 6px;
+      background: linear-gradient(180deg, #e8eefc 0%, #ffffff 45%, #dfe8fa 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 12px var(--lc, #82aeff);
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.22s ease;
+    }
+    .metro-train.active { opacity: 1; }
+    .metro-train::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      top: 6px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--lc, #82aeff);
+      opacity: 0.92;
+    }
+    .metro-train::after {
+      content: "";
+      position: absolute;
+      left: 2.5px;
+      right: 2.5px;
+      bottom: 3px;
+      height: 5px;
+      border-radius: 1.5px 1.5px 3.5px 3.5px;
+      background: #0c1736;
+      box-shadow: 0 5px 9px 2px var(--lc, #82aeff);
+    }
     .stop {
       position: relative;
-      padding: 3.5px 0;
+      padding: 4.5px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12.5px;
-      color: #b4c4e6;
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .transit-card.open .stop {
-      opacity: 1;
-      transform: translateX(0);
+      color: #8fa4cf;
+      transition: color 0.22s ease, transform 0.22s ease;
     }
     .stop.end {
-      color: #f5f8ff;
+      color: #cddbff;
       font-weight: 700;
       font-size: 13.5px;
-      padding: 4px 0;
+    }
+    .stop.passed { color: #dbe6ff; }
+    .stop.now {
+      color: #ffffff;
+      font-weight: 700;
+      transform: translateX(3px);
     }
     .stop::before {
       content: "";
       position: absolute;
-      left: -18.5px;
+      left: -20px;
       top: 50%;
-      width: 7px;
-      height: 7px;
-      margin-top: -3.5px;
+      width: 8px;
+      height: 8px;
+      margin-top: -4px;
       border-radius: 50%;
-      background: #0e183b;
+      background: #0d1636;
       border: 2px solid var(--lc, #82aeff);
+      z-index: 2;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, box-shadow 0.2s;
+    }
+    .stop.passed::before {
+      background: var(--lc, #82aeff);
+    }
+    .stop.now::before {
+      background: #ffffff;
+      transform: scale(1.45);
+      box-shadow: 0 0 10px var(--lc, #82aeff);
     }
     .stop.end::before {
-      left: -20px;
+      left: -21px;
       width: 10px;
       height: 10px;
       margin-top: -5px;
-      background: #ffffff;
-      border: 2.5px solid var(--lc, #82aeff);
-      box-shadow: 0 0 8px var(--lc, #82aeff);
+      border-width: 2.5px;
     }
     .stop-tag { font-size: 11.5px; color: var(--text-3); }
+    .stop.now .stop-tag { color: #9dc2ff; }
     .transfer-bar {
       margin: 10px 0 2px;
       padding: 7px 10px;
@@ -624,6 +680,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .transfer-bar.active {
+      background: rgba(110, 162, 255, 0.24);
+      border-color: rgba(165, 204, 255, 0.65);
+      box-shadow: 0 0 16px rgba(100, 155, 255, 0.28);
     }
     .walk-note {
       margin-top: 9px;
@@ -633,9 +695,23 @@
       color: var(--text-3);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
+    .replay-train {
+      border: 1px solid rgba(155, 192, 255, 0.28);
+      background: rgba(100, 148, 255, 0.16);
+      color: #a8cbff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s, transform 0.12s;
+    }
+    .replay-train:active { transform: scale(0.94); }
     .ln {
       display: inline-block;
       font-size: 11px;
@@ -1526,14 +1602,125 @@
     };
 
     var CHEV_SVG = '<svg class="transit-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5L10 12.5L15 7.5"/></svg>';
+    var metroAnims = {};
+
+    function stopMetroAnim(uid) {
+      if (metroAnims[uid]) {
+        if (metroAnims[uid].raf && window.cancelAnimationFrame) window.cancelAnimationFrame(metroAnims[uid].raf);
+        if (metroAnims[uid].t) clearTimeout(metroAnims[uid].t);
+        metroAnims[uid] = null;
+      }
+    }
+
+    function stopAllMetroAnims() {
+      for (var k in metroAnims) {
+        if (metroAnims.hasOwnProperty(k)) stopMetroAnim(k);
+      }
+    }
+
+    function runMetroTrain(uid) {
+      var card = document.getElementById("rc_" + uid);
+      if (!card) return;
+      stopMetroAnim(uid);
+
+      var legs = card.querySelectorAll(".leg");
+      var xfers = card.querySelectorAll(".transfer-bar");
+      var allStops = card.querySelectorAll(".stop");
+
+      for (var a = 0; a < allStops.length; a++) {
+        allStops[a].className = allStops[a].getAttribute("data-base") || "stop";
+      }
+      for (var b = 0; b < xfers.length; b++) xfers[b].className = "transfer-bar";
+      for (var c = 0; c < legs.length; c++) {
+        var rLit = legs[c].querySelector(".rail-lit");
+        var tr = legs[c].querySelector(".metro-train");
+        if (rLit) rLit.style.transform = "scaleY(0)";
+        if (tr) { tr.className = "metro-train"; tr.style.transform = "translate3d(0,0,0)"; }
+      }
+
+      var anim = { raf: null, t: null };
+      metroAnims[uid] = anim;
+
+      function runLeg(legIdx) {
+        if (legIdx >= legs.length) return;
+        var legEl = legs[legIdx];
+        var stopEls = legEl.querySelectorAll(".stop");
+        var railLit = legEl.querySelector(".rail-lit");
+        var train = legEl.querySelector(".metro-train");
+        if (!stopEls.length || !train) return;
+
+        var ys = [];
+        for (var i = 0; i < stopEls.length; i++) {
+          ys.push((stopEls[i].offsetTop || 0) + (stopEls[i].offsetHeight || 24) * 0.5);
+        }
+        var yStart = ys[0];
+        var yEnd = ys[ys.length - 1];
+        var totalDist = Math.max(1, yEnd - yStart);
+        var segCount = Math.max(1, ys.length - 1);
+        var dur = Math.min(3600, Math.max(900, segCount * 270));
+        var startTs = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+
+        train.className = "metro-train active";
+
+        function step(now) {
+          var tNow = typeof now === "number" ? now : Date.now();
+          var raw = Math.min(1, (tNow - startTs) / dur);
+          var scaled = raw * segCount;
+          var idx = Math.min(segCount - 1, Math.floor(scaled));
+          var frac = scaled - idx;
+          var easedFrac = frac - Math.sin(frac * Math.PI * 2) * 0.08;
+          var y = ys[idx] + (ys[idx + 1] - ys[idx]) * easedFrac;
+          var prog = Math.max(0, Math.min(1, (y - yStart) / totalDist));
+
+          train.style.transform = "translate3d(0," + (y - 14).toFixed(2) + "px,0)";
+          if (railLit) railLit.style.transform = "scaleY(" + prog.toFixed(4) + ")";
+
+          for (var s = 0; s < stopEls.length; s++) {
+            var base = stopEls[s].getAttribute("data-base") || "stop";
+            if (Math.abs(y - ys[s]) < 11) {
+              stopEls[s].className = base + " passed now";
+            } else if (y > ys[s]) {
+              stopEls[s].className = base + " passed";
+            } else {
+              stopEls[s].className = base;
+            }
+          }
+
+          if (raw < 1) {
+            if (window.requestAnimationFrame) anim.raf = window.requestAnimationFrame(step);
+          } else {
+            var lastBase = stopEls[stopEls.length - 1].getAttribute("data-base") || "stop end";
+            stopEls[stopEls.length - 1].className = lastBase + " passed now";
+            if (railLit) railLit.style.transform = "scaleY(1)";
+            if (legIdx + 1 < legs.length) {
+              if (xfers[legIdx]) xfers[legIdx].className = "transfer-bar active";
+              anim.t = setTimeout(function () {
+                train.className = "metro-train";
+                if (xfers[legIdx]) xfers[legIdx].className = "transfer-bar";
+                runLeg(legIdx + 1);
+              }, 420);
+            }
+          }
+        }
+        if (window.requestAnimationFrame) anim.raf = window.requestAnimationFrame(step);
+        else {
+          if (railLit) railLit.style.transform = "scaleY(1)";
+          train.style.transform = "translate3d(0," + (yEnd - 14).toFixed(2) + "px,0)";
+        }
+      }
+
+      anim.t = setTimeout(function () { runLeg(0); }, 240);
+    }
 
     function toggleRoute(uid) {
       var card = document.getElementById("rc_" + uid);
       if (!card) return;
       if (card.className.indexOf("open") >= 0) {
+        stopMetroAnim(uid);
         card.className = "transit-card";
       } else {
         card.className = "transit-card open";
+        runMetroTrain(uid);
       }
     }
 
@@ -1541,7 +1728,6 @@
       var data = ROUTE_DETAILS[routeKey];
       if (!data) return '<div class="transit">' + summaryHtml + '</div>';
       var legsHtml = "";
-      var idx = 0;
       for (var i = 0; i < data.legs.length; i++) {
         var lg = data.legs[i];
         if (lg.transfer) {
@@ -1553,22 +1739,22 @@
                       '<div class="leg-head-l"><span class="ln ' + lg.cls + '">' + lg.line + '</span><span class="dir-pill">' + lg.dir + '</span></div>' +
                       '<span class="leg-dur">' + lg.segDur + '</span>' +
                     '</div>' +
-                    '<div class="stops" style="--lc:' + lg.color + ';"><div class="rail" style="background:' + lg.color + ';"></div>';
+                    '<div class="stops" style="--lc:' + lg.color + ';">' +
+                      '<div class="rail-bg" style="background:' + lg.color + ';"></div>' +
+                      '<div class="rail-lit" style="background:' + lg.color + ';box-shadow:0 0 8px ' + lg.color + ';"></div>' +
+                      '<div class="metro-train" style="--lc:' + lg.color + ';"></div>';
         for (var j = 0; j < lg.stops.length; j++) {
           var isEnd = (j === 0 || j === lg.stops.length - 1);
+          var baseCls = isEnd ? "stop end" : "stop";
           var tag = j === 0 ? "上车" : (j === lg.stops.length - 1 ? "下车" : "");
-          var delay = Math.min(360, 50 + idx * 16);
-          legsHtml += '<div class="stop ' + (isEnd ? "end" : "") + '" style="transition-delay:' + delay + 'ms">' +
+          legsHtml += '<div class="' + baseCls + '" data-base="' + baseCls + '">' +
                       '<span>' + lg.stops[j] + '</span>' +
                       (tag ? '<span class="stop-tag">' + tag + '</span>' : '') +
                       '</div>';
-          idx++;
         }
         legsHtml += '</div></div>';
       }
-      if (data.note) {
-        legsHtml += '<div class="walk-note"><span>' + data.note + '</span></div>';
-      }
+      legsHtml += '<div class="walk-note"><span>' + (data.note || '') + '</span><button type="button" class="replay-train" onclick="runMetroTrain(\'' + uid + '\')">重播列车</button></div>';
       return '<div class="transit-card" id="rc_' + uid + '">' +
                '<button type="button" class="transit-trigger" onclick="toggleRoute(\'' + uid + '\')">' +
                  '<span class="transit-left">' + summaryHtml + '</span>' +
@@ -1773,6 +1959,7 @@
 
     function setTab(id) {
       if (state.tab === id) return;
+      stopAllMetroAnims();
       state.tab = id;
       saveState();
       updateTabsActive();
@@ -1781,6 +1968,7 @@
 
     function setD5(choice) {
       if (state.d5 === choice) return;
+      stopAllMetroAnims();
       state.d5 = choice;
       saveState();
       renderDays({ swapD5: true });
