@@ -282,6 +282,12 @@
       animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .day-sheet.no-enter { animation: none; }
+    .day-sheet.enter-next { animation: slideFromRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .day-sheet.enter-prev { animation: slideFromLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #days {
+      touch-action: pan-y;
+      will-change: transform;
+    }
     .day-sheet.highlight {
       border-color: var(--accent-line);
     }
@@ -833,6 +839,14 @@
       from { opacity: 0; transform: translateY(10px) scale(0.992); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translate3d(28px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
     @keyframes rowIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1052,7 +1066,7 @@
       </div>
     </div>
 
-    <p class="footer">1 月 6 日上午二选一自动保存在本机浏览器。</p>
+    <p class="footer">左右滑动可切换日期 · 1 月 6 日上午二选一自动保存在本机浏览器。</p>
   </div>
 
   <div class="toast" id="toast">已切换</div>
@@ -1973,13 +1987,34 @@
       pill.style.opacity = "1";
     }
 
-    function setTab(id) {
+    var TAB_ORDER = ["all", "d1", "d2", "d3", "d4", "d5"];
+
+    function tabIndex(id) {
+      for (var i = 0; i < TAB_ORDER.length; i++) {
+        if (TAB_ORDER[i] === id) return i;
+      }
+      return 0;
+    }
+
+    function setTab(id, fromSwipe) {
       if (state.tab === id) return;
+      var oldIdx = tabIndex(state.tab);
+      var newIdx = tabIndex(id);
+      var dir = newIdx > oldIdx ? "next" : "prev";
       stopAllMetroAnims();
       state.tab = id;
       saveState();
       updateTabsActive();
-      renderDays({ animateRows: true });
+      renderDays({ animateRows: true, dir: dir });
+      if (fromSwipe) {
+        var nav = document.querySelector(".sticky-wrap");
+        if (nav && nav.getBoundingClientRect && window.scrollY > 0) {
+          var topY = nav.getBoundingClientRect().top;
+          if (topY < 0 && window.scrollTo) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + topY - 4), behavior: "smooth" });
+          }
+        }
+      }
     }
 
     function setD5(choice) {
@@ -2035,8 +2070,12 @@
         var d = days[i];
         if (state.tab !== "all" && state.tab !== d.id) continue;
 
-        var sheetCls = "day-sheet" + (d.highlight ? " highlight" : "") + (opts.swapD5 && d.isD5 ? " no-enter" : "");
-        var sheetStyle = (opts.animateRows && state.tab === "all") ? ' style="animation-delay:' + (i * 45) + 'ms"' : "";
+        var enterCls = "";
+        if (opts.swapD5 && d.isD5) enterCls = " no-enter";
+        else if (opts.dir === "next") enterCls = " enter-next";
+        else if (opts.dir === "prev") enterCls = " enter-prev";
+        var sheetCls = "day-sheet" + (d.highlight ? " highlight" : "") + enterCls;
+        var sheetStyle = (opts.animateRows && state.tab === "all" && !opts.dir) ? ' style="animation-delay:' + (i * 45) + 'ms"' : "";
         var metaCls = (opts.swapD5 && d.isD5) ? ' class="pulse-meta"' : "";
 
         html += '<section class="' + sheetCls + '" data-day="' + d.id + '"' + sheetStyle + '>' +
@@ -2078,6 +2117,87 @@
     if (window.addEventListener) {
       window.addEventListener("resize", moveTabPill);
     }
+
+    /* Mobile Left/Right Swipe to Switch Days (ignores vertical scroll & iOS edge back-swipe) */
+    (function () {
+      var daysEl = document.getElementById("days");
+      if (!daysEl || !daysEl.addEventListener) return;
+      var sx = 0, sy = 0, dx = 0, st = 0;
+      var mode = ""; // "", "h", "v"
+
+      function resetDrag() {
+        daysEl.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+        daysEl.style.transform = "translate3d(0,0,0)";
+        setTimeout(function () {
+          daysEl.style.transition = "";
+          daysEl.style.transform = "";
+        }, 250);
+      }
+
+      daysEl.addEventListener("touchstart", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        var t = e.touches[0];
+        var vw = window.innerWidth || 390;
+        if (t.clientX < 24 || t.clientX > vw - 24) {
+          mode = "v";
+          return;
+        }
+        sx = t.clientX;
+        sy = t.clientY;
+        dx = 0;
+        st = Date.now();
+        mode = "";
+        daysEl.style.transition = "";
+      }, { passive: true });
+
+      daysEl.addEventListener("touchmove", function (e) {
+        if (!e.touches || e.touches.length !== 1 || mode === "v") return;
+        var t = e.touches[0];
+        var curDx = t.clientX - sx;
+        var curDy = t.clientY - sy;
+        if (!mode) {
+          if (Math.abs(curDy) > 12 && Math.abs(curDy) >= Math.abs(curDx)) {
+            mode = "v";
+            return;
+          }
+          if (Math.abs(curDx) > 14 && Math.abs(curDx) > Math.abs(curDy) * 1.35) {
+            mode = "h";
+          } else {
+            return;
+          }
+        }
+        dx = curDx;
+        var curIdx = tabIndex(state.tab);
+        var atEdge = (dx > 0 && curIdx === 0) || (dx < 0 && curIdx === TAB_ORDER.length - 1);
+        var damp = atEdge ? 0.08 : 0.22;
+        var shift = Math.max(-64, Math.min(64, dx * damp));
+        daysEl.style.transform = "translate3d(" + shift.toFixed(1) + "px,0,0)";
+      }, { passive: true });
+
+      function finishSwipe() {
+        if (mode !== "h") { mode = ""; return; }
+        var dt = Date.now() - st;
+        var fast = dt < 240;
+        var curIdx = tabIndex(state.tab);
+        var nextIdx = curIdx;
+        if (dx < -52 || (fast && dx < -28)) {
+          nextIdx = Math.min(TAB_ORDER.length - 1, curIdx + 1);
+        } else if (dx > 52 || (fast && dx > 28)) {
+          nextIdx = Math.max(0, curIdx - 1);
+        }
+        mode = "";
+        if (nextIdx !== curIdx) {
+          daysEl.style.transition = "";
+          daysEl.style.transform = "";
+          setTab(TAB_ORDER[nextIdx], true);
+        } else {
+          resetDrag();
+        }
+      }
+
+      daysEl.addEventListener("touchend", finishSwipe, { passive: true });
+      daysEl.addEventListener("touchcancel", resetDrag, { passive: true });
+    })();
 
     renderTabs();
     renderDays({ animateRows: true });
