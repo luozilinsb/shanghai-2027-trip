@@ -559,8 +559,8 @@
     .rail-bg {
       position: absolute;
       left: 10px;
-      top: 10px;
-      bottom: 10px;
+      top: 14px;
+      bottom: 14px;
       width: 4px;
       border-radius: 999px;
       opacity: 0.24;
@@ -568,8 +568,8 @@
     .rail-lit {
       position: absolute;
       left: 10px;
-      top: 10px;
-      bottom: 10px;
+      top: 14px;
+      bottom: 14px;
       width: 4px;
       border-radius: 999px;
       transform-origin: top center;
@@ -624,7 +624,11 @@
       align-items: center;
       font-size: 12.5px;
       color: #8fa4cf;
-      transition: color 0.22s ease, transform 0.22s ease;
+      transition: color 0.22s ease;
+    }
+    .stop > span:first-child {
+      display: inline-block;
+      transition: transform 0.22s ease;
     }
     .stop.end {
       color: #cddbff;
@@ -635,20 +639,22 @@
     .stop.now {
       color: #ffffff;
       font-weight: 700;
+    }
+    .stop.now > span:first-child {
       transform: translateX(3px);
     }
     .stop::before {
       content: "";
       position: absolute;
-      left: -20px;
+      left: -16px;
       top: 50%;
       width: 8px;
       height: 8px;
-      margin-top: -4px;
       border-radius: 50%;
       background: #0d1636;
       border: 2px solid var(--lc, #82aeff);
       z-index: 2;
+      transform: translate(-50%, -50%);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, box-shadow 0.2s;
     }
     .stop.passed::before {
@@ -656,14 +662,12 @@
     }
     .stop.now::before {
       background: #ffffff;
-      transform: scale(1.45);
+      transform: translate(-50%, -50%) scale(1.4);
       box-shadow: 0 0 10px var(--lc, #82aeff);
     }
     .stop.end::before {
-      left: -21px;
       width: 10px;
       height: 10px;
-      margin-top: -5px;
       border-width: 2.5px;
     }
     .stop-tag { font-size: 11.5px; color: var(--text-3); }
@@ -1632,8 +1636,17 @@
       }
       for (var b = 0; b < xfers.length; b++) xfers[b].className = "transfer-bar";
       for (var c = 0; c < legs.length; c++) {
+        var rBg = legs[c].querySelector(".rail-bg");
         var rLit = legs[c].querySelector(".rail-lit");
         var tr = legs[c].querySelector(".metro-train");
+        var legStops = legs[c].querySelectorAll(".stop");
+        if (legStops.length >= 2) {
+          var y0 = (legStops[0].offsetTop || 0) + (legStops[0].offsetHeight || 24) * 0.5;
+          var y1 = (legStops[legStops.length - 1].offsetTop || 0) + (legStops[legStops.length - 1].offsetHeight || 24) * 0.5;
+          var railH = Math.max(0, y1 - y0);
+          if (rBg) { rBg.style.top = y0 + "px"; rBg.style.bottom = "auto"; rBg.style.height = railH + "px"; }
+          if (rLit) { rLit.style.top = y0 + "px"; rLit.style.bottom = "auto"; rLit.style.height = railH + "px"; }
+        }
         if (rLit) rLit.style.transform = "scaleY(0)";
         if (tr) { tr.className = "metro-train"; tr.style.transform = "translate3d(0,0,0)"; }
       }
@@ -1656,6 +1669,9 @@
         var yStart = ys[0];
         var yEnd = ys[ys.length - 1];
         var totalDist = Math.max(1, yEnd - yStart);
+        var railBg = legEl.querySelector(".rail-bg");
+        if (railBg) { railBg.style.top = yStart + "px"; railBg.style.bottom = "auto"; railBg.style.height = totalDist + "px"; }
+        if (railLit) { railLit.style.top = yStart + "px"; railLit.style.bottom = "auto"; railLit.style.height = totalDist + "px"; }
         var segCount = Math.max(1, ys.length - 1);
         var dur = Math.min(3600, Math.max(900, segCount * 270));
         var startTs = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
