@@ -74,21 +74,21 @@
       font-feature-settings: "tnum" 1, "lnum" 1;
     }
 
-    /* Header — real Lujiazui night skyline hero */
+    /* Header — real Lujiazui night skyline hero (compact so schedule leads first screen) */
     .top {
       position: relative;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 16px;
+      gap: 14px;
       align-items: end;
-      min-height: clamp(185px, 28vw, 245px);
-      padding: 20px 22px 18px;
+      min-height: clamp(128px, 20vw, 172px);
+      padding: 16px 20px 14px;
       border-radius: var(--r-panel);
       border: 1px solid var(--line);
       overflow: hidden;
       background: #04050a url("assets/hero-bund.jpg") center 46% / cover no-repeat;
       box-shadow: 0 12px 32px rgba(2, 6, 22, 0.36);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .top::before {
@@ -208,8 +208,8 @@
       background: rgba(7, 11, 24, 0.68);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
-      padding: 12px 0;
-      margin-bottom: 16px;
+      padding: 8px 0;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     .nav-row {
@@ -824,8 +824,8 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 14px 12px calc(52px + env(safe-area-inset-bottom)); }
-      .top { min-height: 190px; padding: 16px 16px 14px; }
+      body { padding: 12px 12px calc(52px + env(safe-area-inset-bottom)); }
+      .top { min-height: 122px; padding: 14px 15px 12px; }
       .ledger { grid-template-columns: 1fr; }
       .ledger-cell + .ledger-cell { border-left: none; border-top: 1px solid var(--line); }
       .row { grid-template-columns: 74px 1fr; }
@@ -1019,24 +1019,6 @@
       </div>
     </header>
 
-    <section class="ledger" aria-label="航班与住宿">
-      <div class="ledger-cell">
-        <div class="ledger-k"><span>去程 · 1月2日</span><span class="state-dot ok">已购</span></div>
-        <div class="ledger-v">吉祥航空 HO1882</div>
-        <div class="ledger-s">深圳 11:00 → 虹桥 13:55</div>
-      </div>
-      <div class="ledger-cell">
-        <div class="ledger-k"><span>住宿 · 4晚连住</span><span class="state-dot base">大本营</span></div>
-        <div class="ledger-v">如家商旅（成山路）</div>
-        <div class="ledger-s">8号线直达中华艺术宫 2站</div>
-      </div>
-      <div class="ledger-cell">
-        <div class="ledger-k"><span>返程 · 1月6日</span><span class="state-dot ok">已购</span></div>
-        <div class="ledger-v">海南航空 HU7724</div>
-        <div class="ledger-s">浦东 17:00 → 深圳 19:45</div>
-      </div>
-    </section>
-
     <div class="sticky-wrap">
       <div class="nav-row">
         <div class="tabs" id="tabs"></div>
@@ -1069,6 +1051,28 @@
         </div>
       </div>
     </div>
+
+    <div class="section-head">
+      <h3>已定机酒</h3>
+      <span>随时备查</span>
+    </div>
+    <section class="ledger" aria-label="航班与住宿">
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>去程 · 1月2日</span><span class="state-dot ok">已购</span></div>
+        <div class="ledger-v">吉祥航空 HO1882</div>
+        <div class="ledger-s">深圳 11:00 → 虹桥 13:55</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>住宿 · 4晚连住</span><span class="state-dot base">大本营</span></div>
+        <div class="ledger-v">如家商旅（成山路）</div>
+        <div class="ledger-s">8号线直达中华艺术宫 2站</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-k"><span>返程 · 1月6日</span><span class="state-dot ok">已购</span></div>
+        <div class="ledger-v">海南航空 HU7724</div>
+        <div class="ledger-s">浦东 17:00 → 深圳 19:45</div>
+      </div>
+    </section>
 
     <p class="footer">左右滑动可切换日期 · 1 月 6 日上午备选自动保存在本机浏览器。</p>
   </div>
