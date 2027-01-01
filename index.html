@@ -350,7 +350,7 @@
     }
     .opt {
       flex: 1;
-      min-width: 180px;
+      min-width: 136px;
       text-align: left;
       border: 1px solid var(--line);
       background: rgba(10, 20, 56, 0.44);
@@ -736,9 +736,13 @@
     .l4 { background: #5f259f; }
     .l7 { background: #ff6900; }
     .l8 { background: #009fe3; }
+    .l9 { background: #71c5e8; color: #0a2533; }
     .l10 { background: #bfa2e0; color: #24133a; }
     .l11 { background: #822433; }
     .l12 { background: #007b5f; }
+    .l13 { background: #ef95cf; color: #38122b; }
+    .l14 { background: #827a04; }
+    .l18 { background: #d6a461; color: #2e1e08; }
     .sep-arrow { color: var(--text-3); font-size: 11px; }
     .dur { color: var(--text); font-weight: 500; }
 
@@ -1056,17 +1060,17 @@
           CBA 票已购，预计 21:30 左右结束；赛后从上海体育馆乘 4 号线转 8 号线回酒店，用 Metro大都会 复核末班。
         </div>
         <div class="note-cell">
-          <strong>1月6日浦东返程</strong>
-          13:30 从酒店出发赴浦东机场（约 1 小时 50 分），建议提前线上值机。
+          <strong>1月5–6日展馆提醒</strong>
+          中共一大纪念馆、四行仓库免费免预约（周一闭馆）；上海科技馆（1/6 上午）需提前在「上海科技馆」公众号实名购票。
         </div>
         <div class="note-cell">
-          <strong>天气与随身</strong>
-          1 月初上海气温约 0–8°C，江边与夜景风大，备防风外套、身份证与充电宝。
+          <strong>1月6日浦东返程</strong>
+          13:30 从酒店出发赴浦东机场（约 1 小时 50 分），建议提前线上值机。
         </div>
       </div>
     </div>
 
-    <p class="footer">左右滑动可切换日期 · 1 月 6 日上午二选一自动保存在本机浏览器。</p>
+    <p class="footer">左右滑动可切换日期 · 1 月 6 日上午备选自动保存在本机浏览器。</p>
   </div>
 
   <div class="toast" id="toast">已切换</div>
@@ -1470,12 +1474,12 @@
       }
     })();
 
-    var STORE_KEY = "sh_unslop_v2";
+    var STORE_KEY = "sh_unslop_v3";
     var state = loadState();
     var toastTimer = null;
 
     function loadState() {
-      var def = { tab: "all", d5: "yuyuan" };
+      var def = { tab: "all", d5: "tech" };
       try {
         var raw = window.localStorage.getItem(STORE_KEY);
         if (raw) {
@@ -1558,18 +1562,41 @@
           { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "3站 · 约8分", stops: ["西藏南路", "中华艺术宫", "耀华路", "成山路"] }
         ]
       },
-      d3_go: {
-        dur: "约35分",
-        note: "含酒店步行进站、候车与出站至人民广场商圈",
+      d3_port: {
+        dur: "约50分",
+        note: "浦东足球场站 3 号口出站，打卡海港主场「白玉碗」外观",
         legs: [
-          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "7站 · 约18分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场"] }
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "6站 · 约16分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界"] },
+          { transfer: "大世界站 · 站内换乘 14 号线", dur: "约5分" },
+          { line: "14号线", cls: "l14", color: "#827a04", dir: "往 桂桥路 方向", segDur: "12站 · 约24分", stops: ["大世界", "豫园", "陆家嘴", "浦东南路", "浦东大道", "源深路", "昌邑路", "歇浦路", "云山路", "蓝天路", "黄杨路", "云顺路", "浦东足球场"] }
         ]
       },
-      d4_joy: {
-        dur: "约40分",
-        note: "曲阜路站出站直通静安大悦城",
+      d3_to_ps: {
+        dur: "约35分",
+        note: "14号线直达大世界站，出站步行约 8 分钟即达人民广场 / 莱莱小笼",
         legs: [
-          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "8站 · 约21分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路", "老西门", "大世界", "人民广场", "曲阜路"] }
+          { line: "14号线", cls: "l14", color: "#827a04", dir: "往 封浜 方向", segDur: "12站 · 约24分", stops: ["浦东足球场", "云顺路", "黄杨路", "蓝天路", "云山路", "歇浦路", "昌邑路", "源深路", "浦东大道", "浦东南路", "陆家嘴", "豫园", "大世界"] }
+        ]
+      },
+      d4_yida: {
+        dur: "约25分",
+        note: "13号线直达一大会址·新天地站，出站步行约 5 分钟，免费免预约",
+        legs: [
+          { line: "13号线", cls: "l13", color: "#ef95cf", dir: "往 金运路 方向", segDur: "5站 · 约13分", stops: ["成山路", "长清路", "世博大道", "世博会博物馆", "马当路", "一大会址·新天地"] }
+        ]
+      },
+      d4_edg: {
+        dur: "约35分",
+        note: "上海马戏城站 4 号口出站，步行/骑车约 10 分钟至灵石路 695 号珠江创意中心（外观打卡）",
+        legs: [
+          { line: "1号线", cls: "l1", color: "#e4002b", dir: "往 富锦路 方向", segDur: "7站 · 约18分", stops: ["一大会址·黄陂南路", "人民广场", "新闸路", "汉中路", "上海火车站", "中山北路", "延长路", "上海马戏城"] }
+        ]
+      },
+      d4_sihang: {
+        dur: "约25分",
+        note: "汉中路站出站步行约 8 分钟至四行仓库（免费免预约），逛完隔壁走 5 分钟即静安大悦城",
+        legs: [
+          { line: "1号线", cls: "l1", color: "#e4002b", dir: "往 莘庄 方向", segDur: "4站 · 约10分", stops: ["上海马戏城", "延长路", "中山北路", "上海火车站", "汉中路"] }
         ]
       },
       d4_wjc: {
@@ -1590,6 +1617,15 @@
           { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 沈杜公路 方向", segDur: "13站 · 约32分", stops: ["四平路", "曲阳路", "虹口足球场", "西藏北路", "中兴路", "曲阜路", "人民广场", "大世界", "老西门", "陆家浜路", "西藏南路", "中华艺术宫", "耀华路", "成山路"] }
         ]
       },
+      d5_tech: {
+        dur: "约30分",
+        note: "迎春路站出站步行约 5 分钟即达上海科技馆（对面是上博东馆）",
+        legs: [
+          { line: "13号线", cls: "l13", color: "#ef95cf", dir: "往 张江路 方向", segDur: "6站 · 约14分", stops: ["成山路", "东明路", "华鹏路", "下南路", "北蔡", "陈春路", "莲溪路"] },
+          { transfer: "莲溪路站 · 站内换乘 18 号线", dur: "约4分" },
+          { line: "18号线", cls: "l18", color: "#d6a461", dir: "往 康文路 方向", segDur: "4站 · 约9分", stops: ["莲溪路", "北中路", "芳芯路", "龙阳路", "迎春路"] }
+        ]
+      },
       d5_jingan: {
         dur: "约35分",
         note: "静安寺站出站即达静安寺、久光百货与静安公园",
@@ -1600,12 +1636,12 @@
         ]
       },
       d5_xjh: {
-        dur: "约45分",
-        note: "上海体育馆站出站步行至美罗城 / TPY 中心约 10–12 分",
+        dur: "约35分",
+        note: "直达徐家汇站，站内即终末地主题痛站，出站连美罗城与 TPY 中心",
         legs: [
-          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "3站 · 约8分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路"] },
-          { transfer: "西藏南路站 · 站内换乘 4 号线", dur: "约4分" },
-          { line: "4号线", cls: "l4", color: "#5f259f", dir: "往 鲁班路 / 上海体育馆 方向", segDur: "5站 · 约12分", stops: ["西藏南路", "鲁班路", "大木桥路", "东安路", "上海体育场", "上海体育馆"] }
+          { line: "8号线", cls: "l8", color: "#009fe3", dir: "往 市光路 方向", segDur: "4站 · 约11分", stops: ["成山路", "耀华路", "中华艺术宫", "西藏南路", "陆家浜路"] },
+          { transfer: "陆家浜路站 · 站内换乘 9 号线", dur: "约4分" },
+          { line: "9号线", cls: "l9", color: "#71c5e8", dir: "往 上海松江站 方向", segDur: "5站 · 约12分", stops: ["陆家浜路", "马当路", "打浦桥", "嘉善路", "肇嘉浜路", "徐家汇"] }
         ]
       },
       d5_pvg: {
@@ -1795,23 +1831,37 @@
     }
 
     function getDays() {
-      var d5Morning = state.d5 === "yuyuan"
-        ? {
-            time: "上午", sub: "二选一 A", kind: "景点",
-            title: "静安寺",
-            desc: "逛金顶古寺与周边商圈（静安公园、久光百货）。",
-            routeKey: "d5_jingan",
-            transit: ln("l8", "8号线") + ' 1站 耀华路 <span class="sep-arrow">→</span> ' + ln("l7", "7号线") + ' 7站 静安寺'
-          }
-        : {
-            time: "上午", sub: "二选一 B", kind: "二次元",
-            title: "徐家汇美罗城 + TPY 中心",
-            desc: "逛 JUMP 三店与周边。",
-            routeKey: "d5_xjh",
-            transit: ln("l8", "8号线") + ' 3站 西藏南路 <span class="sep-arrow">→</span> ' + ln("l4", "4号线") + ' 5站 上海体育馆'
-          };
-
-      var d5MetroSum = state.d5 === "yuyuan" ? "地铁合计 ~180 分" : "地铁合计 ~200 分";
+      var d5Morning;
+      var d5MetroSum;
+      if (state.d5 === "jingan") {
+        d5Morning = {
+          time: "上午", sub: "备选 B", kind: "景点",
+          title: "静安寺",
+          desc: "逛金顶古寺与周边商圈（静安公园、久光百货）。",
+          routeKey: "d5_jingan",
+          transit: ln("l8", "8号线") + ' 1站 耀华路 <span class="sep-arrow">→</span> ' + ln("l7", "7号线") + ' 7站 静安寺'
+        };
+        d5MetroSum = "地铁合计 ~180 分";
+      } else if (state.d5 === "xujiahui") {
+        d5Morning = {
+          time: "上午", sub: "备选 C", kind: "二次元",
+          title: "徐家汇终末地痛站 + 美罗城 / TPY 中心",
+          desc: "打卡站内终末地主题布置，出站顺逛美罗城与 JUMP 三店。",
+          routeKey: "d5_xjh",
+          transit: ln("l8", "8号线") + ' 4站 陆家浜路 <span class="sep-arrow">→</span> ' + ln("l9", "9号线") + ' 5站 徐家汇'
+        };
+        d5MetroSum = "地铁合计 ~180 分";
+      } else {
+        d5Morning = {
+          time: "上午", sub: "主打 A", kind: "展馆",
+          title: "上海科技馆（2026 焕新重开）",
+          desc: "逛全新十大展区（明日行者、飞行探秘等），对面即上博东馆。",
+          routeKey: "d5_tech",
+          transit: ln("l13", "13号线") + ' 6站 莲溪路 <span class="sep-arrow">→</span> ' + ln("l18", "18号线") + ' 4站 迎春路',
+          flag: "需提前在「上海科技馆」公众号实名购票预约"
+        };
+        d5MetroSum = "地铁合计 ~170 分";
+      }
 
       return [
         {
@@ -1887,19 +1937,21 @@
           ]
         },
         {
-          id: "d3", tab: "1/4", idx: "D3", title: "人民广场与南京东路", meta: "1月4日 · 周一", metroSum: "地铁合计 ~70 分",
+          id: "d3", tab: "1/4", idx: "D3", title: "海港主场与南京东路", meta: "1月4日 · 周一", metroSum: "地铁合计 ~120 分",
           rows: [
             {
-              time: "10:30", sub: "出发", kind: "上午",
-              title: "睡懒觉出发，直奔人民广场商圈",
-              desc: "昨晚已顺路打卡申花主场，今天省下一趟往返地铁。",
-              routeKey: "d3_go",
-              transit: ln("l8", "8号线") + ' 7站 人民广场'
+              time: "09:30", sub: "出发", kind: "打卡",
+              title: "海港主场打卡（上汽浦东足球场）",
+              desc: "拍「白玉碗」外观，收齐上海双主场（周一不闭馆）。",
+              routeKey: "d3_port",
+              transit: ln("l8", "8号线") + ' 6站 大世界 <span class="sep-arrow">→</span> ' + ln("l14", "14号线") + ' 12站 浦东足球场'
             },
             {
               time: "中午", sub: "含午饭", kind: "二次元",
               title: "百米香榭、迪美，午饭莱莱小笼",
-              desc: "人民广场商圈。"
+              desc: "14号线直达大世界站步行至人民广场商圈。",
+              routeKey: "d3_to_ps",
+              transit: ln("l14", "14号线") + ' 12站 大世界（步行至人民广场）'
             },
             {
               time: "下午", sub: "步行串联", kind: "二次元",
@@ -1916,14 +1968,28 @@
           ]
         },
         {
-          id: "d4", tab: "1/5", idx: "D4", title: "静安大悦城与五角场", meta: "1月5日 · 周二", metroSum: "地铁合计 ~130 分",
+          id: "d4", tab: "1/5", idx: "D4", title: "中共一大、EDG 与五角场", meta: "1月5日 · 周二", metroSum: "地铁合计 ~175 分",
           rows: [
             {
-              time: "10:30", sub: "至 13:30", kind: "二次元",
-              title: "静安大悦城，午饭米村拌饭",
-              desc: "逛到下午一点半。",
-              routeKey: "d4_joy",
-              transit: ln("l8", "8号线") + ' 8站 曲阜路'
+              time: "09:15", sub: "免费免约", kind: "展馆",
+              title: "中共一大纪念馆",
+              desc: "13号线 5 站直达，逛石库门会址与主展厅（约 1 小时）。",
+              routeKey: "d4_yida",
+              transit: ln("l13", "13号线") + ' 5站 一大会址·新天地'
+            },
+            {
+              time: "10:40", sub: "外观打卡", kind: "打卡",
+              title: "EDG 基地外观打卡（珠江创意中心）",
+              desc: "灵石路 695 号「宇宙电竞中心」打卡留念（内部不开放）。",
+              routeKey: "d4_edg",
+              transit: ln("l1", "1号线") + ' 7站 上海马戏城'
+            },
+            {
+              time: "12:00", sub: "含午饭", kind: "二次元",
+              title: "四行仓库抗战纪念馆 + 静安大悦城",
+              desc: "四行仓库免费免预约，逛完隔壁走 5 分钟到大悦城吃米村拌饭。",
+              routeKey: "d4_sihang",
+              transit: ln("l1", "1号线") + ' 4站 汉中路（步行至四行仓库）'
             },
             {
               time: "下午", sub: "五角场", kind: "二次元",
@@ -2023,7 +2089,8 @@
       state.d5 = choice;
       saveState();
       renderDays({ swapD5: true });
-      showToast(choice === "yuyuan" ? "已切换至静安寺" : "已切换至美罗城 + TPY 中心");
+      var msg = choice === "tech" ? "已切换至上海科技馆" : (choice === "jingan" ? "已切换至静安寺" : "已切换至徐家汇终末地痛站 + 美罗城");
+      showToast(msg);
     }
 
     function updateTabsActive() {
@@ -2058,7 +2125,7 @@
       if (k === "快闪") return "k-rose";
       if (k === "夜景" || k === "地铁" || k === "返场") return "k-blue";
       if (k === "二次元") return "k-violet";
-      if (k === "打卡" || k === "景点" || k === "午饭" || k === "上午") return "k-green";
+      if (k === "打卡" || k === "景点" || k === "展馆" || k === "午饭" || k === "上午") return "k-green";
       return "";
     }
 
@@ -2084,9 +2151,11 @@
                 '<span class="day-meta">' + d.meta + '<strong' + metaCls + '>' + d.metroSum + '</strong></span></div>';
 
         if (d.isD5) {
+          var isTech = (state.d5 !== "jingan" && state.d5 !== "xujiahui");
           html += '<div class="d5-bar">' +
-                  '<button type="button" class="opt ' + (state.d5 === "yuyuan" ? "active" : "") + '" onclick="setD5(\'yuyuan\')">静安寺<small>8号线1站换7号线7站 · 约35分钟</small></button>' +
-                  '<button type="button" class="opt ' + (state.d5 === "xujiahui" ? "active" : "") + '" onclick="setD5(\'xujiahui\')">美罗城 + TPY 中心<small>8号线3站换4号线5站 · 约45分钟</small></button>' +
+                  '<button type="button" class="opt ' + (isTech ? "active" : "") + '" onclick="setD5(\'tech\')">上海科技馆<small>13号线6站换18号线4站 · 约30分</small></button>' +
+                  '<button type="button" class="opt ' + (state.d5 === "jingan" ? "active" : "") + '" onclick="setD5(\'jingan\')">静安寺<small>8号线1站换7号线7站 · 约35分</small></button>' +
+                  '<button type="button" class="opt ' + (state.d5 === "xujiahui" ? "active" : "") + '" onclick="setD5(\'xujiahui\')">徐家汇痛站 + 美罗城<small>8号线4站换9号线5站 · 约35分</small></button>' +
                   '</div>';
         }
 
